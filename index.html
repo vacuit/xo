@@ -3,2236 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>xo — Sovereign All-in-One Discord Bot</title>
-<meta name="description" content="xo — Sovereign all-in-one Discord bot for moderation, lossless music with synced lyrics, leveling, AI tools, and server themes.">
-<link rel="icon" type="image/png" href="icon.png?v=2">
+<title>xo — All-in-One Discord Bot</title>
+<meta name="description" content="xo — All-in-one Discord bot with synced lyrics, automated moderation and bait traps, live server themes, XP leveling, AI tools, and 430+ commands across 16 categories.">
+<link rel="icon" type="image/png" href="icon.png?v=3">
 <link rel="canonical" href="https://vacuit.github.io/xo/">
 
 <!-- Open Graph / Discord Embed Metadata -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="xo">
-<meta property="og:title" content="xo — Sovereign Discord Bot">
-<meta property="og:description" content="Sovereign of all-in-one Discord bots. 420+ commands, synced lyrics, anti-nuke, custom profiles, and server themes.">
-<meta property="og:image" content="icon.png">
-<meta name="theme-color" content="#06070a">
+<meta property="og:title" content="xo — All-in-One Discord Bot">
+<meta property="og:description" content="Music with synced lyrics, automated moderation, live server themes, XP leveling, and 430+ commands across 16 categories.">
+<meta property="og:image" content="icon.png?v=3">
+<meta name="theme-color" content="#050609">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="xo — Sovereign Discord Bot">
-<meta name="twitter:description" content="Sovereign of all-in-one Discord bots. 420+ commands, synced lyrics, anti-nuke, custom profiles.">
-<meta name="twitter:image" content="icon.png">
+<meta name="twitter:title" content="xo — All-in-One Discord Bot">
+<meta name="twitter:description" content="Music with synced lyrics, automated moderation, live server themes, XP leveling, and 430+ commands across 16 categories.">
+<meta name="twitter:image" content="icon.png?v=3">
 
 <!-- Fonts: Outfit + Plus Jakarta Sans + JetBrains Mono -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-<style>
-/* ══════════════════════════════════════════════════════════════════
-   DESIGN SYSTEM — Silver Angelic & Celestial Obsidian
-   Engineered for 120fps desktop & mobile scrolling
-   ══════════════════════════════════════════════════════════════════ */
-:root {
-  --bg:             #050609;
-  --bg-1:           #090b10;
-  --bg-2:           #0e1017;
-  --bg-3:           #141722;
-  --bg-4:           #1c202e;
-  --bg-5:           #262b3d;
-
-  /* Opaque/Semi-opaque card surfaces (Zero per-card backdrop-filter lag) */
-  --card-bg:        #0b0d13;
-  --card-bg-hover:  #11141e;
-  --surface:        rgba(14, 16, 24, 0.82);
-  --surface-hi:     rgba(22, 25, 36, 0.94);
-
-  /* Angelic Silver, Pearl & Crimson Seraph Accents */
-  --primary:        #e2e8f0;
-  --primary-hi:     #ffffff;
-  --primary-lo:     rgba(226, 232, 240, 0.10);
-  --primary-glow:   rgba(226, 232, 240, 0.22);
-
-  --seraph-rose:    #f43f5e;
-  --seraph-glow:    rgba(244, 63, 94, 0.22);
-  --accent-ice:     #bae6fd;
-  --accent-emerald: #10b981;
-
-  /* Borders — Crisp metallic specular edges */
-  --border:         rgba(226, 232, 240, 0.07);
-  --border-md:      rgba(226, 232, 240, 0.14);
-  --border-hi:      rgba(255, 255, 255, 0.28);
-
-  /* Typography Colors */
-  --text:           #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted:     #8892a6;
-  --text-dim:       #525b6e;
-
-  /* Celestial Gradients */
-  --title-grad:     linear-gradient(135deg, #ffffff 0%, #f1f5f9 32%, #94a3b8 68%, #f8fafc 100%);
-  --halo-grad:      linear-gradient(135deg, #ffffff 0%, #e2e8f0 55%, #fda4af 100%);
-  --btn-silver:     linear-gradient(180deg, #ffffff 0%, #dbe3ee 100%);
-  --card-sheen:     linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-
-  /* Fonts */
-  --font-display:   'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-ui:        'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono:      'JetBrains Mono', monospace;
-
-  /* Radii */
-  --radius-xs:      6px;
-  --radius-sm:      10px;
-  --radius-md:      16px;
-  --radius-lg:      22px;
-  --radius-xl:      30px;
-
-  /* Motion Easing */
-  --ease-out:       cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  --shadow-lg:      0 24px 64px rgba(0, 0, 0, 0.75);
-  --shadow-md:      0 12px 32px rgba(0, 0, 0, 0.5);
-  --shadow-sm:      0 4px 14px rgba(0, 0, 0, 0.3);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-[hidden] { display: none !important; }
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
-  -webkit-tap-highlight-color: transparent;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-}
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--font-ui);
-  font-size: 14.5px;
-  line-height: 1.6;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* ── CELESTIAL BACKGROUND & STARFIELD (Zero Scroll Repaint) ── */
-#star-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.85;
-}
-.bg-canvas {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse 75% 48% at 50% -12%, rgba(226, 232, 240, 0.13) 0%, rgba(186, 230, 253, 0.04) 45%, transparent 75%),
-    radial-gradient(ellipse 45% 35% at 85% 15%, rgba(244, 63, 94, 0.045) 0%, transparent 70%),
-    radial-gradient(ellipse 55% 40% at 15% 90%, rgba(148, 163, 184, 0.05) 0%, transparent 70%);
-}
-.bg-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 0%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, black 0%, transparent 75%);
-}
-
-/* ── APP SHELL ── */
-#app {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding-top: 70px;
-}
-
-/* ── FLOATING SILVER DOCK NAVBAR ── */
-#nav {
-  position: fixed;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 32px);
-  max-width: 1120px;
-  height: 56px;
-  display: flex;
-  align-items: center;
-  padding: 0 18px;
-  border-radius: 100px;
-  border: 1px solid var(--border-md);
-  background: rgba(9, 11, 16, 0.80);
-  backdrop-filter: blur(20px) saturate(1.5);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  z-index: 1000;
-  transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), max-width 0.35s var(--ease-out);
-}
-#nav.scrolled {
-  max-width: 980px;
-  background: rgba(7, 9, 14, 0.92);
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  flex-shrink: 0;
-  padding-left: 4px;
-}
-.nav-avatar-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.nav-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  object-fit: cover;
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.12);
-  transition: transform 0.25s var(--ease-spring);
-}
-.nav-brand:hover .nav-avatar {
-  transform: scale(1.08) rotate(-4deg);
-}
-.nav-name {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  background: var(--title-grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.nav-tag-pill {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f1f5f9;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  letter-spacing: 0.4px;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: 24px;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 4px;
-  border-radius: 100px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-.nav-links a {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-decoration: none;
-  padding: 6px 15px;
-  border-radius: 100px;
-  transition: color 0.18s, background 0.18s, box-shadow 0.18s;
-}
-.nav-links a:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
-}
-.nav-links a.active {
-  color: #06070a;
-  background: var(--btn-silver);
-  box-shadow: 0 2px 12px rgba(255, 255, 255, 0.25);
-  font-weight: 700;
-}
-
-.nav-right {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ── HAMBURGER & MOBILE DRAWER ── */
-.nav-hamburger {
-  display: none;
-  width: 38px;
-  height: 38px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-md);
-  border-radius: 10px;
-  cursor: pointer;
-  padding: 10px 9px;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  flex-shrink: 0;
-  margin-left: auto;
-}
-.nav-hamburger span {
-  display: block;
-  width: 18px;
-  height: 2px;
-  background: var(--text);
-  border-radius: 2px;
-  transition: transform 0.28s var(--ease-out), opacity 0.18s;
-}
-.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-.nav-menu {
-  display: none;
-  position: fixed;
-  top: 74px;
-  left: 16px;
-  right: 16px;
-  background: #0e1017;
-  border: 1px solid var(--border-md);
-  border-radius: 20px;
-  flex-direction: column;
-  padding: 12px;
-  gap: 4px;
-  z-index: 1001;
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.85);
-  opacity: 0;
-  transform: translateY(-10px) scale(0.98);
-  pointer-events: none;
-  transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out);
-}
-.nav-menu.open {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-}
-.nav-menu-link {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-decoration: none;
-  padding: 12px 16px;
-  border-radius: 12px;
-  transition: color 0.15s, background 0.15s;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.nav-menu-link:hover, .nav-menu-link:active {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.06);
-}
-.nav-menu-link.primary {
-  color: #050609;
-  font-weight: 700;
-  background: var(--btn-silver);
-  margin-top: 6px;
-  justify-content: center;
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
-}
-
-/* ── BUTTONS & PILLS (Chrome & Obsidian Craft) ── */
-.glass-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-family: var(--font-ui);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: none;
-  cursor: pointer;
-  padding: 8px 18px;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-md);
-  transition: background 0.2s, border-color 0.2s, transform 0.18s var(--ease-spring), box-shadow 0.2s;
-  white-space: nowrap;
-}
-.glass-btn:hover {
-  background: rgba(255, 255, 255, 0.10);
-  border-color: var(--border-hi);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-}
-.glass-btn:active { transform: scale(0.97); }
-.glass-btn.primary {
-  background: var(--btn-silver);
-  border-color: #ffffff;
-  color: #06070a;
-  font-weight: 700;
-  box-shadow: 0 4px 22px rgba(226, 232, 240, 0.25), inset 0 1px 0 #ffffff;
-}
-.glass-btn.primary:hover {
-  background: #ffffff;
-  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.4), 0 0 16px rgba(244, 63, 94, 0.2);
-}
-.glass-btn.lg {
-  font-size: 15px;
-  padding: 13px 28px;
-}
-
-.count-pill {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-md);
-  padding: 5px 13px;
-  border-radius: 100px;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
-}
-.count-pill:hover {
-  border-color: var(--border-hi);
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
-}
-.count-pill strong { color: #fff; font-weight: 700; }
-
-.icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-md);
-  color: var(--text-secondary);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s var(--ease-spring);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-}
-.icon-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  border-color: var(--border-hi);
-}
-.icon-btn:active { transform: scale(0.92); }
-
-/* ══════════════════════════════════════════════════════════════════
-   HOME VIEW — Angelic Mascot Halo, Hero, Live Synced Showcase
-   ══════════════════════════════════════════════════════════════════ */
-.hero {
-  min-height: calc(100svh - 70px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 48px 24px 56px;
-  position: relative;
-}
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 850px;
-  margin: 0 auto;
-}
-
-/* Floating Angelic Mascot & Halo Emblem */
-.seraph-emblem {
-  position: relative;
-  width: 88px;
-  height: 88px;
-  margin-bottom: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: seraph-float 5s ease-in-out infinite;
-}
-@keyframes seraph-float {
-  0%, 100% { transform: translateY(0px); }
-  50%      { transform: translateY(-7px); }
-}
-.seraph-halo-ring {
-  position: absolute;
-  top: -12px;
-  width: 72px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 0 16px rgba(255, 255, 255, 0.7), inset 0 0 8px rgba(255, 255, 255, 0.4);
-  transform: rotateX(65deg);
-  pointer-events: none;
-  animation: halo-shimmer 3.5s ease-in-out infinite;
-}
-@keyframes halo-shimmer {
-  0%, 100% { opacity: 0.75; transform: rotateX(65deg) scale(0.96); }
-  50%      { opacity: 1; transform: rotateX(65deg) scale(1.04); }
-}
-.seraph-avatar-glow {
-  position: absolute;
-  inset: -8px;
-  border-radius: 28px;
-  background: radial-gradient(circle, rgba(226, 232, 240, 0.24) 0%, rgba(244, 63, 94, 0.12) 55%, transparent 75%);
-  filter: blur(12px);
-  z-index: -1;
-}
-.seraph-avatar {
-  width: 76px;
-  height: 76px;
-  border-radius: 22px;
-  object-fit: cover;
-  border: 1.5px solid rgba(255, 255, 255, 0.32);
-  background: var(--bg-2);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  padding: 6px 16px;
-  border-radius: 100px;
-  margin-bottom: 22px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 0 28px rgba(226, 232, 240, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-.badge-star {
-  color: #ffffff;
-  font-size: 12px;
-  text-shadow: 0 0 10px #ffffff;
-  animation: star-spin 6s linear infinite;
-  display: inline-block;
-}
-@keyframes star-spin {
-  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
-  50%      { transform: scale(1.2) rotate(180deg); opacity: 1; }
-}
-.badge-dot-crimson {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--seraph-rose);
-  box-shadow: 0 0 10px var(--seraph-rose);
-}
-
-.hero-h1 {
-  font-family: var(--font-display);
-  font-size: clamp(36px, 6.2vw, 72px);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -2px;
-  color: #fff;
-  margin-bottom: 20px;
-}
-.hero-chrome {
-  background: var(--halo-grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.14));
-}
-.hero-p {
-  font-size: clamp(15px, 1.8vw, 18px);
-  font-weight: 400;
-  color: var(--text-muted);
-  max-width: 610px;
-  line-height: 1.65;
-  margin: 0 auto 34px;
-}
-.hero-p b {
-  color: var(--text);
-  font-weight: 600;
-}
-.hero-btns {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-/* Interactive Quick Preview Strip inside Hero */
-.hero-showcase {
-  margin-top: 50px;
-  width: 100%;
-  max-width: 800px;
-  background: linear-gradient(180deg, rgba(20, 23, 34, 0.88) 0%, rgba(11, 13, 20, 0.96) 100%);
-  border: 1px solid var(--border-md);
-  border-radius: var(--radius-lg);
-  padding: 20px 22px;
-  box-shadow: var(--shadow-lg), 0 0 60px rgba(226, 232, 240, 0.06);
-  text-align: left;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 18px;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-}
-.hero-showcase::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: var(--card-sheen);
-}
-.showcase-left {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  padding-right: 14px;
-  border-right: 1px solid var(--border);
-}
-.showcase-hdr {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: var(--text-muted);
-  margin-bottom: 2px;
-}
-.showcase-dots {
-  display: flex;
-  gap: 5px;
-  margin-right: 4px;
-}
-.showcase-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-.showcase-dots span:nth-child(1) { background: #f43f5e; }
-.showcase-dots span:nth-child(2) { background: #cbd5e1; }
-.showcase-dots span:nth-child(3) { background: #64748b; }
-
-.showcase-cmd-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 9px 13px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  cursor: pointer;
-  transition: border-color 0.18s, background 0.18s, transform 0.18s var(--ease-out);
-}
-.showcase-cmd-row:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.24);
-  transform: translateX(3px);
-}
-.showcase-cmd-row code { color: #f1f5f9; }
-.showcase-cmd-row code b { color: var(--seraph-rose); }
-.showcase-cmd-tag {
-  font-family: var(--font-ui);
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 2px 9px;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.showcase-right {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 2px;
-}
-.music-mini-card {
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid var(--border-md);
-  border-radius: 14px;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  position: relative;
-}
-.music-mini-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.music-disc {
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
-  background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 50%, #f43f5e 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #06070a;
-  font-weight: 800;
-  flex-shrink: 0;
-  box-shadow: 0 4px 16px rgba(226, 232, 240, 0.2);
-}
-.music-meta {
-  flex: 1;
-  min-width: 0;
-}
-.music-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.music-sub {
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-.music-badge-live {
-  font-size: 10px;
-  font-weight: 700;
-  color: #f8fafc;
-  background: rgba(244, 63, 94, 0.18);
-  border: 1px solid rgba(244, 63, 94, 0.4);
-  padding: 2.5px 8px;
-  border-radius: 100px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.eq-bars {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 10px;
-}
-.eq-bars i {
-  width: 2px;
-  background: #fda4af;
-  border-radius: 1px;
-  animation: eq-bounce 0.8s ease-in-out infinite alternate;
-}
-.eq-bars i:nth-child(1) { height: 4px; animation-delay: 0s; }
-.eq-bars i:nth-child(2) { height: 9px; animation-delay: 0.2s; }
-.eq-bars i:nth-child(3) { height: 6px; animation-delay: 0.4s; }
-@keyframes eq-bounce {
-  0%   { height: 3px; }
-  100% { height: 10px; }
-}
-.music-lyric-line {
-  font-size: 12.5px;
-  color: #f1f5f9;
-  background: rgba(255, 255, 255, 0.05);
-  border-left: 2.5px solid #e2e8f0;
-  padding: 7px 11px;
-  border-radius: 0 8px 8px 0;
-  font-weight: 500;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-.music-progress-bar {
-  height: 3px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 3px;
-  overflow: hidden;
-}
-.music-progress-fill {
-  height: 100%;
-  width: 64%;
-  background: linear-gradient(90deg, #e2e8f0, #f43f5e);
-  border-radius: 3px;
-}
-
-/* ── MARQUEE ── */
-.mq-outer {
-  width: 100%;
-  overflow: hidden;
-  padding: 22px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-.mq-inner {
-  display: flex;
-  gap: 10px;
-  width: max-content;
-  animation: mq-scroll 40s linear infinite;
-}
-.mq-inner:hover { animation-play-state: paused; }
-@keyframes mq-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.mq-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 16px;
-  border-radius: 100px;
-  flex-shrink: 0;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  transition: color 0.18s, border-color 0.18s, background 0.18s;
-  white-space: nowrap;
-}
-.mq-tag:hover {
-  color: #fff;
-  background: var(--card-bg-hover);
-  border-color: var(--border-hi);
-}
-.mq-dot {
-  color: #e2e8f0;
-  font-size: 10px;
-  line-height: 1;
-}
-
-/* ── SECTION SHELL ── */
-.section {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 76px 24px;
-}
-.sec-eyebrow {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 16px;
-}
-.sec-eyebrow-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: #f1f5f9;
-  padding: 5px 15px;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-md);
-}
-.sec-eyebrow-pill svg {
-  width: 12px;
-  height: 12px;
-  stroke: currentColor;
-  flex-shrink: 0;
-}
-.sec-h2 {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 4.2vw, 46px);
-  font-weight: 800;
-  letter-spacing: -1.1px;
-  text-align: center;
-  color: #fff;
-  line-height: 1.12;
-  margin-bottom: 12px;
-}
-.sec-h2 .chrome-i {
-  background: var(--halo-grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.sec-p {
-  font-size: 15px;
-  font-weight: 400;
-  color: var(--text-muted);
-  text-align: center;
-  max-width: 460px;
-  margin: 0 auto 48px;
-  line-height: 1.65;
-}
-
-/* ── BENTO FEATURE CARDS (Silver & Obsidian) ── */
-.feat-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.f-card {
-  background: linear-gradient(180deg, #10131d 0%, #090b10 100%);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 28px 26px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), border-color 0.25s, box-shadow 0.25s;
-  display: flex;
-  flex-direction: column;
-}
-.f-card.visible { opacity: 1; transform: translateY(0); }
-.f-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: var(--card-sheen);
-  pointer-events: none;
-}
-.f-card:hover {
-  border-color: var(--border-hi);
-  box-shadow: var(--shadow-md), 0 0 36px rgba(226, 232, 240, 0.06);
-  transform: translateY(-4px);
-}
-.f-card.span2 { grid-column: span 2; }
-
-.f-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
-  color: #f8fafc;
-  transition: transform 0.22s var(--ease-spring), background 0.2s;
-  flex-shrink: 0;
-}
-.f-card:hover .f-icon {
-  transform: scale(1.08) rotate(-3deg);
-}
-.f-icon svg { width: 20px; height: 20px; }
-.f-name {
-  font-family: var(--font-display);
-  font-size: 18.5px;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 8px;
-  letter-spacing: -0.3px;
-}
-.f-desc {
-  font-size: 13.5px;
-  font-weight: 400;
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-.f-desc b {
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-.f-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
-  padding-top: 18px;
-}
-.f-pill {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-md);
-  padding: 3px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-.f-pill:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  border-color: var(--border-hi);
-}
-
-/* ── WAVE ── */
-.wave-shell { width: 100%; height: 140px; position: relative; overflow: hidden; flex-shrink: 0; }
-#wave-cvs { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-/* ── TRUST / STATS ── */
-.trust {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 48px 24px 80px;
-}
-.trust-orb {
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-hi);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 24px;
-  color: #ffffff;
-  box-shadow: 0 0 32px rgba(226, 232, 240, 0.14);
-}
-.trust-orb svg { width: 24px; height: 24px; }
-.trust-h2 {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 4vw, 42px);
-  font-weight: 800;
-  letter-spacing: -0.9px;
-  color: #fff;
-  line-height: 1.15;
-  max-width: 580px;
-  margin-bottom: 14px;
-}
-.trust-h2 .ch {
-  background: var(--halo-grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.trust-p {
-  font-size: 14.5px;
-  color: var(--text-muted);
-  max-width: 420px;
-  line-height: 1.65;
-  margin-bottom: 44px;
-}
-.trust-stats-row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(130px, 1fr));
-  gap: 16px;
-  width: 100%;
-  max-width: 780px;
-}
-.trust-stat {
-  background: linear-gradient(180deg, #10131d 0%, #090b10 100%);
-  border: 1px solid var(--border-md);
-  border-radius: var(--radius-md);
-  padding: 24px 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  position: relative;
-  overflow: hidden;
-}
-.trust-stat::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: var(--card-sheen);
-}
-.trust-stat-n {
-  font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 800;
-  letter-spacing: -1.2px;
-  line-height: 1;
-  background: var(--title-grad);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-.trust-stat-n sup { font-size: 0.45em; vertical-align: super; letter-spacing: 0; color: var(--seraph-rose); -webkit-text-fill-color: var(--seraph-rose); }
-.trust-stat-l {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-/* ── CTA ── */
-.cta-wrap { display: flex; justify-content: center; padding: 0 24px 88px; }
-.cta-box {
-  width: 100%;
-  max-width: 760px;
-  padding: 56px 40px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(226, 232, 240, 0.14) 0%, rgba(12, 14, 22, 0.96) 72%);
-  border: 1px solid var(--border-hi);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg), 0 0 60px rgba(226, 232, 240, 0.06);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 16px;
-  position: relative;
-  overflow: hidden;
-}
-.cta-box::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: var(--card-sheen);
-}
-.cta-orb {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--border-hi);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-}
-.cta-orb svg { width: 22px; height: 22px; }
-.cta-h {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 3.5vw, 36px);
-  font-weight: 800;
-  letter-spacing: -0.6px;
-  color: #fff;
-}
-.cta-p {
-  font-size: 14.5px;
-  color: var(--text-muted);
-  max-width: 380px;
-  line-height: 1.6;
-  margin-bottom: 6px;
-}
-.cta-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-
-/* ── FOOTER ── */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 28px 36px;
-  max-width: 1120px;
-  width: 100%;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.foot-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.foot-brand img { width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--border-md); }
-.foot-brand span { font-size: 13.5px; font-weight: 600; color: var(--text-muted); }
-.foot-links { display: flex; gap: 24px; }
-.foot-links a { font-size: 13px; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
-.foot-links a:hover { color: #fff; }
-
-/* ── SCROLL REVEAL ── */
-.rv {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
-}
-.rv.on { opacity: 1; transform: translateY(0); }
-.rv-d1 { transition-delay: 0.06s; }
-.rv-d2 { transition-delay: 0.12s; }
-.rv-d3 { transition-delay: 0.18s; }
-.rv-d4 { transition-delay: 0.24s; }
-
-/* ══════════════════════════════════════════════════════════════════
-   COMMANDS VIEW — High-Speed Explorer
-   ══════════════════════════════════════════════════════════════════ */
-.main {
-  flex: 1;
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 16px 28px 88px;
-}
-
-/* Category Bar */
-.nav-bar {
-  position: sticky;
-  top: 74px;
-  z-index: 90;
-  width: 100%;
-  max-width: 1240px;
-  margin: 8px auto 12px;
-  padding: 0 28px;
-}
-.nav-scroll {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
-  background: rgba(11, 13, 20, 0.90);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-md);
-  border-radius: 16px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  cursor: grab;
-  scroll-behavior: smooth;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-}
-.nav-scroll:active { cursor: grabbing; }
-.nav-scroll::-webkit-scrollbar { display: none; }
-
-.filter-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 26px;
-  flex-wrap: wrap;
-}
-.filter-bar-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.filter-bar-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.nav-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: 11px;
-  border: 1px solid transparent;
-  background: transparent;
-  font-family: var(--font-ui);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-muted);
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.15s;
-  line-height: 1;
-}
-.nav-pill:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text);
-}
-.nav-pill.active {
-  background: var(--cat-bg, rgba(226, 232, 240, 0.14)) !important;
-  border-color: var(--cat-border, rgba(255, 255, 255, 0.32)) !important;
-  color: var(--cat-accent, #fff) !important;
-}
-.nav-pill:active { transform: scale(0.96); }
-
-.nav-pill.filter-pill {
-  padding: 7px 14px;
-  font-size: 12.5px;
-  border-radius: 100px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-}
-.nav-pill.filter-pill:hover {
-  border-color: var(--border-md);
-}
-.nav-pill.filter-pill.active {
-  background: rgba(255, 255, 255, 0.12) !important;
-  border-color: rgba(255, 255, 255, 0.34) !important;
-  color: #ffffff !important;
-}
-
-.pill-count {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-muted);
-}
-.nav-pill.active .pill-count {
-  background: rgba(255, 255, 255, 0.14);
-  color: currentColor;
-}
-
-.cat-svg-icon {
-  width: 18px;
-  height: 18px;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  fill: none;
-  display: inline-block;
-  vertical-align: middle;
-}
-.nav-pill .cat-svg-icon { width: 15px; height: 15px; }
-.cat-icon-wrap .cat-svg-icon { width: 20px; height: 20px; }
-
-/* ── SEARCH BAR ── */
-.search-wrap {
-  position: relative;
-  margin-bottom: 14px;
-  z-index: 20;
-}
-.search-icon-wrap {
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-  pointer-events: none;
-  display: flex;
-  transition: color 0.18s;
-}
-.search-wrap:focus-within .search-icon-wrap { color: #ffffff; }
-#search {
-  width: 100%;
-  background: var(--card-bg);
-  border: 1px solid var(--border-md);
-  border-radius: var(--radius-md);
-  padding: 14px 140px 14px 46px;
-  color: var(--text);
-  font-size: 14.5px;
-  font-weight: 500;
-  font-family: var(--font-ui);
-  outline: none;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-}
-#search::placeholder { color: var(--text-dim); font-weight: 400; }
-#search:focus {
-  border-color: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 0 0 3px rgba(226, 232, 240, 0.12), var(--shadow-md);
-  background: #0f121b;
-}
-.search-right {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.search-count {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 2px 8px;
-  border-radius: 6px;
-  display: none;
-}
-.search-count.visible { display: inline-block; }
-.search-clear {
-  display: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text);
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  font-size: 11px;
-}
-.search-clear:hover { background: rgba(255, 255, 255, 0.2); }
-.search-clear.visible { display: flex; }
-.search-kbd {
-  font-size: 11px;
-  color: var(--text-muted);
-  background: var(--bg-3);
-  border: 1px solid var(--border-md);
-  padding: 2px 7px;
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  pointer-events: none;
-}
-#search:focus ~ .search-right .search-kbd { display: none; }
-
-.recent-searches {
-  display: none;
-  gap: 6px;
-  margin-bottom: 16px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.recent-searches.show { display: flex; }
-.recent-label {
-  font-size: 11px;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  font-weight: 700;
-  margin-right: 4px;
-}
-.recent-tag {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  padding: 4px 10px;
-  border-radius: 100px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: border-color 0.15s, background 0.15s;
-}
-.recent-tag:hover {
-  background: var(--card-bg-hover);
-  border-color: var(--border-md);
-  color: #fff;
-}
-.recent-tag-x { font-size: 10px; opacity: 0.5; }
-.recent-tag-x:hover { opacity: 1; }
-
-/* ── CATEGORY SECTION & COMMAND CARDS (120fps Hardware-Friendly) ── */
-.cat-section {
-  margin-bottom: 44px;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
-}
-.cat-section:last-child { margin-bottom: 0; }
-.cat-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-  padding: 14px 18px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.01) 100%);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--cat-accent, var(--primary));
-  border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: background 0.18s, border-color 0.18s;
-}
-.cat-header:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--border-md);
-  border-left-color: var(--cat-accent, var(--primary));
-}
-.cat-icon-wrap {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--cat-bg, rgba(226, 232, 240, 0.1));
-  border: 1px solid var(--cat-border, rgba(226, 232, 240, 0.25));
-  color: var(--cat-accent, #fff);
-  border-radius: 11px;
-  flex-shrink: 0;
-}
-.cat-name-group {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 1;
-  min-width: 0;
-}
-.cat-title {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: -0.3px;
-  line-height: 1.2;
-}
-.cat-desc {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  font-weight: 400;
-  line-height: 1.35;
-}
-.cat-meta {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-.cat-cmd-count {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.04);
-  padding: 3px 9px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-}
-.cat-perm {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  padding: 3px 9px;
-  border-radius: 6px;
-}
-.perm-creator, .perm-owner { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35); }
-.perm-guild-owner { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-.perm-whitelist, .perm-staff { background: rgba(186, 230, 253, 0.14); color: #bae6fd; border: 1px solid rgba(186, 230, 253, 0.32); }
-.perm-admin { background: rgba(226, 232, 240, 0.14); color: #f1f5f9; border: 1px solid rgba(226, 232, 240, 0.32); }
-.perm-public { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); border: 1px solid var(--border); }
-
-.cat-collapse-arrow {
-  font-size: 12px;
-  color: var(--text-muted);
-  transition: transform 0.22s var(--ease-out);
-}
-.cat-section.collapsed .cat-collapse-arrow { transform: rotate(-90deg); }
-.cat-section.collapsed .sec-wrap { display: none; }
-
-.sec-wrap { margin-bottom: 18px; }
-.sec-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin: 18px 0 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  user-select: none;
-}
-.sec-label:hover { color: #fff; }
-.sec-label::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
-.sec-collapse-icon {
-  font-size: 10px;
-  transition: transform 0.2s var(--ease-out);
-}
-.sec-wrap.collapsed .sec-collapse-icon { transform: rotate(-90deg); }
-.sec-wrap.collapsed .sec-content { display: none; }
-
-.cmd-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 12px;
-}
-
-/* Optimized Command Card — Zero backdrop-filter lag, crisp metallic edge */
-.cmd-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 16px 18px 14px;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ease-out), box-shadow 0.18s ease;
-  position: relative;
-  overflow: hidden;
-  user-select: none;
-  display: flex;
-  flex-direction: column;
-}
-.cmd-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
-  opacity: 0;
-  transition: opacity 0.18s;
-}
-.cmd-card::after {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 3px;
-  background: var(--cat-accent, var(--primary));
-  opacity: 0;
-  transition: opacity 0.18s;
-}
-.cmd-card:hover, .cmd-card.kb-focused {
-  border-color: var(--cat-border, var(--border-hi));
-  background-color: var(--card-bg-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-}
-.cmd-card:hover::before, .cmd-card:hover::after,
-.cmd-card.kb-focused::before, .cmd-card.kb-focused::after { opacity: 1; }
-.cmd-card:active { transform: translateY(0); }
-.cmd-card.copied {
-  border-color: #10b981 !important;
-  background-color: rgba(16, 185, 129, 0.08) !important;
-}
-
-.cmd-usage {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 6px;
-  word-break: break-word;
-  line-height: 1.5;
-}
-.cmd-usage .u-prefix { color: var(--cat-accent, #ffffff); font-weight: 700; }
-.cmd-usage .u-name { color: #ffffff; }
-.cmd-usage .u-args {
-  color: var(--text-muted);
-  font-weight: 400;
-  font-size: 12px;
-}
-.cmd-usage .u-sep { color: var(--text-dim); margin: 0 3px; }
-.cmd-usage .hl, .cmd-desc .hl {
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
-  border-radius: 4px;
-  padding: 0 3px;
-}
-.cmd-desc {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.55;
-  font-weight: 400;
-  flex: 1;
-}
-.cmd-footer {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  min-height: 28px;
-}
-.cmd-footer-spacer { flex: 1; }
-.cmd-badge {
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 5px;
-}
-.cmd-sub-badge, .cmd-parent-badge {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  padding: 1.5px 6px;
-  border-radius: 5px;
-  background: rgba(226, 232, 240, 0.09);
-  color: var(--text-secondary);
-  border: 1px solid rgba(226, 232, 240, 0.2);
-}
-.alias-tag {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
-  padding: 1.5px 7px;
-  border-radius: 5px;
-  color: var(--text-muted);
-}
-.copy-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-muted);
-  opacity: 0.7;
-  transition: opacity 0.15s, color 0.15s;
-}
-.cmd-card:hover .copy-btn, .cmd-card.kb-focused .copy-btn { opacity: 1; color: var(--text); }
-.copy-btn.done { color: #34d399 !important; opacity: 1 !important; }
-
-.info-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
-  padding: 0;
-  flex-shrink: 0;
-}
-.info-btn:hover {
-  background: var(--cat-bg, rgba(255, 255, 255, 0.14));
-  color: var(--cat-accent, #fff);
-  border-color: var(--cat-border, #fff);
-}
-.info-btn:active { transform: scale(0.9); }
-
-.ripple {
-  position: absolute;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.09);
-  transform: scale(0);
-  animation: ripple-out 0.5s var(--ease-out) forwards;
-  pointer-events: none;
-}
-@keyframes ripple-out { to { transform: scale(4.5); opacity: 0; } }
-
-/* ── MODAL (Command Details) ── */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
-  background: rgba(4, 5, 8, 0.80);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-.modal-overlay.open { opacity: 1; pointer-events: auto; }
-.modal-box {
-  background: #0e1018;
-  border: 1px solid var(--cat-border, var(--border-hi));
-  border-radius: var(--radius-lg);
-  width: 100%;
-  max-width: 540px;
-  max-height: 88vh;
-  overflow-y: auto;
-  box-shadow: var(--shadow-lg);
-  transform: scale(0.95) translateY(10px);
-  transition: transform 0.25s var(--ease-out);
-  position: relative;
-}
-.modal-overlay.open .modal-box { transform: scale(1) translateY(0); }
-.modal-header {
-  padding: 22px 22px 18px;
-  border-bottom: 1px solid var(--border);
-  position: relative;
-}
-.modal-cat-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--cat-accent, #ffffff);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.modal-title {
-  font-family: var(--font-mono);
-  font-size: 22px;
-  font-weight: 700;
-  color: #fff;
-  line-height: 1.15;
-  margin-bottom: 8px;
-}
-.modal-desc {
-  font-size: 14px;
-  color: var(--text-secondary);
-  line-height: 1.55;
-}
-.modal-actions {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  display: flex;
-  gap: 6px;
-}
-.modal-action-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s, color 0.15s;
-}
-.modal-action-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
-.modal-body {
-  padding: 20px 22px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-.modal-field label {
-  display: block;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-}
-.modal-usage {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  background: var(--bg-1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  line-height: 1.65;
-  word-break: break-all;
-}
-.modal-perm-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.modal-aliases { display: flex; flex-wrap: wrap; gap: 6px; }
-.modal-alias-tag {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
-  padding: 5px 11px;
-  border-radius: 8px;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-.modal-alias-tag:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
-.modal-alias-tag.copied-tag { color: #34d399; border-color: #10b981; }
-.modal-copy-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 13px;
-  border-radius: 12px;
-  background: var(--btn-silver);
-  border: 1px solid #ffffff;
-  color: #06070a;
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
-  transition: transform 0.15s, filter 0.15s;
-}
-.modal-copy-btn:hover { filter: brightness(1.05); }
-.modal-copy-btn:active { transform: scale(0.98); }
-.modal-copy-btn.done { background: #10b981 !important; border-color: #10b981 !important; color: #fff !important; }
-.modal-header-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-  padding-right: 76px;
-}
-.modal-header-badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.modal-hbadge {
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 6px;
-}
-.modal-hbadge.sub, .modal-hbadge.parent {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.modal-params { display: flex; flex-direction: column; gap: 8px; }
-.modal-param-row {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  align-items: baseline;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-1);
-  border: 1px solid var(--border);
-}
-.param-name { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--cat-accent, #ffffff); }
-.param-type { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); background: rgba(255, 255, 255, 0.05); padding: 1px 6px; border-radius: 4px; }
-.param-req { font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; }
-.param-req.required { color: #fda4af; background: rgba(244, 63, 94, 0.15); }
-.param-req.optional { color: var(--text-muted); background: rgba(255, 255, 255, 0.05); }
-.param-desc { font-size: 12.5px; color: var(--text-muted); grid-column: 1 / -1; margin-top: 2px; }
-
-.modal-examples, .modal-subcmds { display: flex; flex-direction: column; gap: 6px; }
-.modal-example, .modal-sub-row {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  background: var(--bg-1);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 9px 12px;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.modal-sub-row { flex-direction: column; align-items: flex-start; gap: 3px; }
-.modal-example:hover, .modal-sub-row:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--border-md);
-  color: #fff;
-}
-.modal-example-copy { font-size: 10px; color: var(--text-muted); }
-.modal-sub-name { font-weight: 600; color: #fff; }
-.modal-sub-desc { font-family: var(--font-ui); font-size: 12px; color: var(--text-muted); }
-
-.modal-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  background: rgba(226, 232, 240, 0.06);
-  border: 1px solid rgba(226, 232, 240, 0.18);
-  border-radius: var(--radius-sm);
-  padding: 10px 14px;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
-
-/* ── SHORTCUTS PANEL & EMBED BUILDER ── */
-.shortcuts-overlay, .builder-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
-  background: rgba(4, 5, 8, 0.82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-.shortcuts-overlay.open, .builder-overlay.open { opacity: 1; pointer-events: auto; }
-.shortcuts-box {
-  background: #0e1018;
-  border: 1px solid var(--border-md);
-  border-radius: var(--radius-lg);
-  width: 100%;
-  max-width: 420px;
-  box-shadow: var(--shadow-lg);
-  transform: scale(0.95);
-  transition: transform 0.25s var(--ease-out);
-  overflow: hidden;
-}
-.shortcuts-overlay.open .shortcuts-box { transform: scale(1); }
-.shortcuts-header, .builder-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 22px;
-  border-bottom: 1px solid var(--border);
-}
-.shortcuts-title, .builder-title {
-  font-family: var(--font-display);
-  font-size: 17px;
-  font-weight: 700;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.shortcuts-body { padding: 14px 22px 20px; display: flex; flex-direction: column; gap: 4px; }
-.shortcut-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); }
-.shortcut-row:last-child { border-bottom: none; }
-.shortcut-desc { font-size: 13.5px; color: var(--text-secondary); }
-.shortcut-keys { display: flex; gap: 5px; align-items: center; }
-.kbd {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: #fff;
-  background: var(--bg-4);
-  border: 1px solid var(--border-md);
-  padding: 3px 8px;
-  border-radius: 6px;
-}
-
-.builder-box {
-  background: #0e1018;
-  border: 1px solid var(--border-md);
-  border-radius: var(--radius-lg);
-  width: 100%;
-  max-width: 980px;
-  max-height: 90vh;
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transform: scale(0.96);
-  transition: transform 0.25s var(--ease-out);
-}
-.builder-overlay.open .builder-box { transform: scale(1); }
-.builder-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  padding: 20px 22px;
-  overflow-y: auto;
-  max-height: calc(90vh - 130px);
-}
-.builder-form { display: flex; flex-direction: column; gap: 12px; }
-.builder-field { display: flex; flex-direction: column; gap: 5px; }
-.builder-field-hdr { display: flex; justify-content: space-between; align-items: baseline; }
-.builder-field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
-.builder-char-hint { font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); }
-.builder-input, .builder-textarea {
-  background: var(--bg-1);
-  border: 1px solid var(--border-md);
-  border-radius: 10px;
-  padding: 9px 12px;
-  font-size: 13px;
-  color: #fff;
-  font-family: inherit;
-  outline: none;
-  transition: border-color 0.15s;
-}
-.builder-input:focus, .builder-textarea:focus { border-color: #ffffff; }
-.builder-textarea { resize: vertical; min-height: 68px; }
-.builder-colors { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
-.builder-color-chip {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  cursor: pointer;
-  transition: transform 0.12s;
-}
-.builder-color-chip:hover { transform: scale(1.12); }
-.builder-color-chip.active { outline: 2px solid #fff; outline-offset: 2px; }
-
-.builder-preview-wrap { display: flex; flex-direction: column; gap: 8px; }
-.discord-msg-box {
-  background: #313338;
-  border-radius: 12px;
-  padding: 16px;
-  display: flex;
-  gap: 12px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-}
-.discord-avatar { width: 40px; height: 40px; border-radius: 50%; background: #5865f2; flex-shrink: 0; }
-.discord-msg-body { flex: 1; min-width: 0; }
-.discord-msg-header { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
-.discord-username { font-weight: 700; font-size: 14px; color: #f2f3f5; }
-.discord-bot-tag { font-size: 9.5px; font-weight: 700; background: #5865f2; color: #fff; padding: 1.5px 5px; border-radius: 4px; }
-.discord-timestamp { font-size: 11px; color: #949ba4; }
-.discord-embed-card {
-  background: #2b2d31;
-  border-radius: 6px;
-  border-left: 4px solid #e2e8f0;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  position: relative;
-  overflow: hidden;
-}
-.discord-embed-author { font-size: 12.5px; font-weight: 600; color: #f2f3f5; display: flex; align-items: center; gap: 6px; }
-.discord-embed-author img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
-.discord-embed-title { font-size: 14.5px; font-weight: 700; color: #00a8fc; text-decoration: none; word-break: break-word; }
-.discord-embed-desc { font-size: 13px; color: #dbdee1; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
-.discord-embed-thumb { width: 60px; height: 60px; border-radius: 6px; object-fit: cover; position: absolute; top: 12px; right: 12px; }
-.discord-embed-img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 6px; margin-top: 4px; }
-.discord-embed-footer { font-size: 11.5px; color: #949ba4; display: flex; align-items: center; gap: 4px; margin-top: 2px; }
-.builder-footer-btns {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-  padding: 14px 22px;
-  border-top: 1px solid var(--border);
-  background: var(--bg-1);
-}
-
-/* ── NO RESULTS & SKELETON ── */
-.no-results { display: none; flex-direction: column; align-items: center; text-align: center; padding: 80px 20px; gap: 10px; }
-.no-results.show { display: flex; }
-.nr-icon { width: 52px; height: 52px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); margin-bottom: 6px; }
-.nr-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
-.nr-sub { font-size: 14px; color: var(--text-muted); }
-.nr-clear-btn {
-  margin-top: 10px;
-  padding: 8px 18px;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--border-hi);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  font-family: var(--font-ui);
-  cursor: pointer;
-}
-
-.loading-state { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
-.skel-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; height: 108px; position: relative; overflow: hidden; }
-.skel-line { border-radius: 4px; background: rgba(255, 255, 255, 0.05); }
-.skel-line:first-child { width: 45%; height: 12px; margin-bottom: 12px; }
-.skel-line:nth-child(2) { width: 80%; height: 10px; margin-bottom: 6px; }
-.skel-line:nth-child(3) { width: 60%; height: 10px; }
-
-/* ── TOAST & SCROLL TOP ── */
-.toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  background: #141722;
-  border: 1px solid var(--border-hi);
-  border-radius: 100px;
-  padding: 10px 20px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #fff;
-  z-index: 1200;
-  box-shadow: var(--shadow-md);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s, transform 0.22s var(--ease-spring);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-.toast-icon { color: #34d399; display: flex; }
-
-.scroll-top {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #141722;
-  border: 1px solid var(--border-md);
-  color: var(--text);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 250;
-  transition: opacity 0.22s, transform 0.22s var(--ease-spring), background 0.15s;
-  box-shadow: var(--shadow-md);
-}
-.scroll-top.show { opacity: 1; pointer-events: auto; }
-.scroll-top:hover { background: #ffffff; color: #050609; border-color: #ffffff; transform: translateY(-3px); }
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--bg-4); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--bg-5); }
-
-/* ══════════════════════════════════════════════════════════════════
-   RESPONSIVE / MOBILE ERGONOMICS (Zero Blur Lag, Native Bottom Sheets)
-   ══════════════════════════════════════════════════════════════════ */
-@media (max-width: 900px) {
-  .feat-grid { grid-template-columns: 1fr 1fr; }
-  .f-card.span2 { grid-column: span 2; }
-  .hero-showcase { grid-template-columns: 1fr; }
-  .showcase-left { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 14px; }
-  .builder-grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 720px) {
-  #app { padding-top: 64px; }
-  #nav {
-    top: 8px;
-    width: calc(100% - 20px);
-    height: 52px;
-    padding: 0 14px;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(9, 11, 16, 0.96);
-  }
-  .nav-hamburger { display: flex; }
-  .nav-links, .nav-right { display: none; }
-  .nav-menu { display: flex; }
-  .hero { padding: 32px 16px 44px; min-height: auto; }
-  .seraph-emblem { width: 74px; height: 74px; margin-bottom: 18px; }
-  .seraph-avatar { width: 64px; height: 64px; border-radius: 18px; }
-  .seraph-halo-ring { width: 60px; height: 15px; top: -10px; }
-  .hero-h1 { letter-spacing: -1.2px; }
-  .feat-grid { grid-template-columns: 1fr; gap: 12px; }
-  .f-card.span2 { grid-column: 1; }
-  .f-card { padding: 22px 20px; }
-  .trust-stats-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .cta-box { padding: 40px 22px; border-radius: 22px; }
-  footer { flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px 20px; }
-  .section { padding: 52px 16px; }
-  .nav-bar { top: 66px; padding: 0 14px; }
-  .nav-scroll { backdrop-filter: none; -webkit-backdrop-filter: none; background: #0d0f17; padding: 6px 8px; }
-  .main { padding: 12px 14px 64px; }
-  .cmd-grid { grid-template-columns: 1fr; gap: 10px; }
-  #search { padding: 13px 90px 13px 42px; font-size: 16px; }
-  .cat-header { padding: 12px 14px; }
-  .cat-title { font-size: 16.5px; }
-
-  /* Native Bottom Sheet Modals on Mobile */
-  .modal-overlay, .builder-overlay, .shortcuts-overlay {
-    align-items: flex-end;
-    padding: 0;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .modal-box, .builder-box, .shortcuts-box {
-    max-width: 100%;
-    max-height: 88dvh;
-    border-radius: 22px 22px 0 0;
-    border-bottom: none;
-    transform: translateY(100%);
-  }
-  .modal-overlay.open .modal-box,
-  .builder-overlay.open .builder-box,
-  .shortcuts-overlay.open .shortcuts-box {
-    transform: translateY(0);
-  }
-  .builder-footer-btns { flex-wrap: wrap; }
-  .builder-footer-btns .glass-btn { flex: 1; }
-}
-
-@media (max-width: 440px) {
-  .hero-btns { flex-direction: column; width: 100%; }
-  .hero-btns .glass-btn.lg { width: 100%; }
-  .cta-btns { flex-direction: column; width: 100%; }
-  .cta-btns .glass-btn.lg { width: 100%; }
-}
-
-@media (hover: none) {
-  .f-card:hover, .cmd-card:hover, .glass-btn:hover { transform: none !important; }
-  .copy-btn { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  .rv, .f-card { opacity: 1 !important; transform: none !important; }
-}
-</style>
+<!-- Modular Stylesheets -->
+<link rel="stylesheet" href="assets/css/tokens.css?v=3">
+<link rel="stylesheet" href="assets/css/layout.css?v=3">
+<link rel="stylesheet" href="assets/css/home.css?v=3">
+<link rel="stylesheet" href="assets/css/commands.css?v=3">
+<link rel="stylesheet" href="assets/css/builder.css?v=3">
 </head>
 <body>
 
-<canvas id="star-canvas"></canvas>
+<canvas id="star-canvas" aria-hidden="true"></canvas>
 
 <div class="bg-canvas" aria-hidden="true">
   <div class="bg-grid"></div>
 </div>
 
 <!-- SVG Sprites -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none;" id="xo-sprites">
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprites" id="xo-sprites" aria-hidden="true">
   <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
     <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
   </symbol>
@@ -2242,6 +53,25 @@ footer {
   <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
     <circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="0.6" fill="currentColor"/><line x1="12" y1="12" x2="12" y2="16"/>
   </symbol>
+
+  <!-- Monochrome Tier Icons -->
+  <symbol id="icon-tier-creator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l2.9 6.2L22 9.2l-5 4.9 1.2 6.9L12 17.8 5.8 21 7 14.1 2 9.2l7.1-1z"/>
+  </symbol>
+  <symbol id="icon-tier-owner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 17l2-9 4.5 4L12 5l2.5 7L19 8l2 9H3z"/><line x1="4" y1="20" x2="20" y2="20"/>
+  </symbol>
+  <symbol id="icon-tier-supreme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="12 2 20 12 12 22 4 12 12 2"/>
+  </symbol>
+  <symbol id="icon-tier-whitelist" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v18M3 12h18M6.5 6.5l11 11M17.5 6.5l-11 11"/>
+  </symbol>
+  <symbol id="icon-tier-admin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  </symbol>
+
+  <!-- Category Icons -->
   <symbol id="icon-cat-general" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
   </symbol>
@@ -2304,10 +134,10 @@ footer {
 <div id="app">
 
   <!-- NAVBAR -->
-  <nav id="nav">
+  <nav id="nav" aria-label="Main navigation">
     <a href="#/" class="nav-brand">
       <div class="nav-avatar-wrap">
-        <picture style="display:contents"><source srcset="icon.webp" type="image/webp"><img src="icon.png?v=2" alt="xo" class="nav-avatar"></picture>
+        <picture class="avatar-picture"><source srcset="icon.webp?v=3" type="image/webp"><img src="icon.png?v=3" alt="xo" class="nav-avatar" width="32" height="32"></picture>
       </div>
       <span class="nav-name">xo</span>
       <span class="nav-tag-pill">v2</span>
@@ -2315,25 +145,25 @@ footer {
     <div class="nav-links">
       <a href="#/" id="nav-link-home" class="active">Home</a>
       <a href="#/commands" id="nav-link-commands">Commands</a>
-      <a href="javascript:void(0)" id="open-builder-nav">Embed Builder</a>
-      <a href="https://discord.gg/seoulities" target="_blank" rel="noopener">Support</a>
+      <a href="#/builder" id="open-builder-nav">Embed Builder</a>
+      <a href="https://discord.gg/seoulities" target="_blank" rel="noopener noreferrer">Support</a>
     </div>
     <div class="nav-right">
-      <a href="#/commands" class="count-pill" id="total-badge" style="text-decoration:none">loading…</a>
-      <a href="https://discord.gg/seoulities" target="_blank" rel="noopener" class="glass-btn primary">Add to Discord</a>
-      <button class="icon-btn" id="kb-btn" title="Keyboard Shortcuts (?)" aria-label="Shortcuts">?</button>
+      <a href="#/commands" class="count-pill" id="total-badge"><strong>431</strong> commands</a>
+      <a href="https://discord.gg/seoulities" target="_blank" rel="noopener noreferrer" class="glass-btn primary" id="nav-cta-primary">Request Access</a>
+      <button type="button" class="icon-btn" id="kb-btn" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">?</button>
     </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
+    <button type="button" class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
   <div class="nav-menu" id="nav-menu">
-    <a href="#/" class="nav-menu-link"><span>Home</span><span>→</span></a>
-    <a href="#/commands" class="nav-menu-link"><span>Commands</span><span>→</span></a>
-    <a href="javascript:void(0)" id="open-builder-menu" class="nav-menu-link"><span>Embed Builder</span><span>✦</span></a>
-    <a href="https://discord.gg/seoulities" target="_blank" rel="noopener" class="nav-menu-link"><span>Support Server</span><span>↗</span></a>
-    <a href="https://discord.gg/seoulities" target="_blank" rel="noopener" class="nav-menu-link primary">Add to Discord</a>
+    <a href="#/" class="nav-menu-link"><span>Home</span><span aria-hidden="true">→</span></a>
+    <a href="#/commands" class="nav-menu-link"><span>Commands</span><span aria-hidden="true">→</span></a>
+    <a href="#/builder" id="open-builder-menu" class="nav-menu-link"><span>Embed Builder</span><span aria-hidden="true">✦</span></a>
+    <a href="https://discord.gg/seoulities" target="_blank" rel="noopener noreferrer" class="nav-menu-link"><span>Support Server</span><span aria-hidden="true">↗</span></a>
+    <a href="https://discord.gg/seoulities" target="_blank" rel="noopener noreferrer" class="nav-menu-link primary" id="menu-cta-primary">Request Access</a>
   </div>
 
   <!-- HOME VIEW -->
@@ -2343,36 +173,36 @@ footer {
 
         <!-- Angelic Mascot & Floating Halo -->
         <div class="seraph-emblem rv">
-          <div class="seraph-halo-ring"></div>
-          <div class="seraph-avatar-glow"></div>
-          <picture style="display:contents">
-            <source srcset="icon.webp" type="image/webp">
-            <img src="icon.png?v=2" alt="xo mascot" class="seraph-avatar">
+          <div class="seraph-halo-ring" aria-hidden="true"></div>
+          <div class="seraph-avatar-glow" aria-hidden="true"></div>
+          <picture class="avatar-picture">
+            <source srcset="icon.webp?v=3" type="image/webp">
+            <img src="icon.png?v=3" alt="xo mascot" class="seraph-avatar" width="76" height="76">
           </picture>
         </div>
 
         <div class="hero-badge rv">
-          <span class="badge-star">✦</span>
-          sovereign all-in-one discord bot
-          <span class="badge-dot-crimson"></span>
+          <span class="badge-star" aria-hidden="true">✦</span>
+          all-in-one discord bot
+          <span class="badge-dot-crimson" aria-hidden="true"></span>
         </div>
 
         <h1 class="hero-h1 rv rv-d1">
-          Every tool your server needs.<br><span class="hero-chrome">Celestial craft. Zero bloat.</span>
+          One bot for your server.<br><span class="hero-chrome">Clean craft. Zero bloat.</span>
         </h1>
 
         <p class="hero-p rv rv-d2">
-          Built to deliver features other bots lock behind paywalls. Experience lossless music with <b>synced lyrics</b>, instant <b>moderation &amp; bait traps</b>, custom server themes, AI tools, and rock-solid leveling.
+          Music with <b>synced lyrics</b>, automated <b>moderation &amp; bait traps</b>, live server themes, AI studio tools, and XP leveling — built cleanly in one place.
         </p>
 
         <div class="hero-btns rv rv-d3">
           <a href="#/commands" class="glass-btn primary lg">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
             Explore Commands
           </a>
-          <a href="https://discord.gg/seoulities" target="_blank" rel="noopener" class="glass-btn lg">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.102 18.08.11 18.1.128 18.116a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
-            Add to Discord
+          <a href="https://discord.gg/seoulities" target="_blank" rel="noopener noreferrer" class="glass-btn lg" id="hero-cta-discord">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.102 18.08.11 18.1.128 18.116a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            <span id="hero-cta-discord-label">Join Discord</span>
           </a>
         </div>
 
@@ -2380,32 +210,32 @@ footer {
         <div class="hero-showcase rv rv-d4">
           <div class="showcase-left">
             <div class="showcase-hdr">
-              <div class="showcase-dots"><span></span><span></span><span></span></div>
+              <div class="showcase-dots" aria-hidden="true"><span></span><span></span><span></span></div>
               Popular Commands · Click to inspect
             </div>
-            <div class="showcase-cmd-row" onclick="location.hash='#/commands#cmd=play'">
+            <a href="#/commands?cmd=play" class="showcase-cmd-row">
               <code><b>.</b>play &lt;query&gt;</code>
               <span class="showcase-cmd-tag">Music</span>
-            </div>
-            <div class="showcase-cmd-row" onclick="location.hash='#/commands#cmd=theme'">
+            </a>
+            <a href="#/commands?cmd=theme" class="showcase-cmd-row">
               <code><b>.</b>theme apply &lt;preset&gt;</code>
               <span class="showcase-cmd-tag">Themes</span>
-            </div>
-            <div class="showcase-cmd-row" onclick="location.hash='#/commands#cmd=imagine'">
+            </a>
+            <a href="#/commands?cmd=imagine" class="showcase-cmd-row">
               <code><b>.</b>imagine &lt;prompt&gt;</code>
               <span class="showcase-cmd-tag">AI Art</span>
-            </div>
+            </a>
           </div>
           <div class="showcase-right">
             <div class="music-mini-card">
               <div class="music-mini-top">
-                <div class="music-disc">♫</div>
+                <div class="music-disc" aria-hidden="true">♫</div>
                 <div class="music-meta">
                   <div class="music-title">After Hours — The Weeknd</div>
-                  <div class="music-sub">Lossless Lavalink · Filter: Nightcore</div>
+                  <div class="music-sub">Lavalink Audio · Filter: Nightcore</div>
                 </div>
                 <span class="music-badge-live">
-                  <span class="eq-bars"><i></i><i></i><i></i></span>
+                  <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
                   SYNCED
                 </span>
               </div>
@@ -2418,7 +248,7 @@ footer {
     </div>
 
     <!-- MARQUEE -->
-    <div class="mq-outer">
+    <div class="mq-outer" aria-hidden="true">
       <div class="mq-inner" id="mq"></div>
     </div>
 
@@ -2426,103 +256,103 @@ footer {
     <div class="section">
       <div class="sec-eyebrow rv">
         <div class="sec-eyebrow-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           Capabilities
         </div>
       </div>
-      <h2 class="sec-h2 rv rv-d1"><span class="chrome-i">Everything</span> in one sovereign bot</h2>
-      <p class="sec-p rv rv-d2">Designed for communities that demand speed, silver aesthetics, and complete control without juggling 10 bots.</p>
+      <h2 class="sec-h2 rv rv-d1"><span class="chrome-i">Built</span> into one cohesive system</h2>
+      <p class="sec-p rv rv-d2">Focused tools for moderation, audio, themes, and community games without juggling separate bots.</p>
 
       <div class="feat-grid">
         <div class="f-card span2" data-delay="0">
-          <div class="f-icon" style="color:#fda4af;background:rgba(244,63,94,0.12);border-color:rgba(244,63,94,0.3)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <div class="f-icon f-icon-rose">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
           </div>
           <div class="f-name">Hi-Fi Music &amp; Synced Lyrics</div>
-          <div class="f-desc">Crystal-clear Lavalink streaming with <b>real-time karaoke synced lyrics</b>, personal saved playlists, 15+ studio audio filters (nightcore, slowed, 8D, dolby), and seamless YouTube Music, Spotify, SoundCloud &amp; Bandcamp support.</div>
+          <div class="f-desc">Lavalink streaming with <b>real-time karaoke synced lyrics</b>, personal saved playlists, 15+ audio filters (nightcore, slowed, 8D, bassboost), and SoundCloud, Spotify &amp; Bandcamp support.</div>
           <div class="f-pills">
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=play'">.play</span>
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=lyrics'">.lyrics</span>
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=playlist'">.playlist</span>
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=preset'">.preset</span>
+            <a href="#/commands?cmd=play" class="f-pill">.play</a>
+            <a href="#/commands?cmd=lyrics" class="f-pill">.lyrics</a>
+            <a href="#/commands?cmd=playlist" class="f-pill">.playlist</a>
+            <a href="#/commands?cmd=preset" class="f-pill">.preset</a>
           </div>
         </div>
 
         <div class="f-card" data-delay="1">
-          <div class="f-icon" style="color:#f8fafc;background:rgba(226,232,240,0.1);border-color:rgba(226,232,240,0.28)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
           </div>
           <div class="f-name">Moderation &amp; Bait Traps</div>
           <div class="f-desc">Protect your server 24/7 with automated <b>bait channels</b>, progressive warning penalties, tempbans, snipe logs, and granular channel command locks.</div>
           <div class="f-pills">
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=bait'">.bait</span>
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=warn'">.warn</span>
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=snipe'">.snipe</span>
+            <a href="#/commands?cmd=bait" class="f-pill">.bait</a>
+            <a href="#/commands?cmd=warn" class="f-pill">.warn</a>
+            <a href="#/commands?cmd=snipe" class="f-pill">.snipe</a>
           </div>
         </div>
 
         <div class="f-card" data-delay="2">
-          <div class="f-icon" style="color:#e2e8f0;background:rgba(226,232,240,0.1);border-color:rgba(226,232,240,0.28)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
           </div>
           <div class="f-name">Server Themes &amp; Fonts</div>
           <div class="f-desc">Transform channel prefixes, role names, icons, and unicode fonts across your entire server in one command with instant undo snapshots.</div>
           <div class="f-pills">
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=theme'">.theme</span>
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=tfont'">.tfont</span>
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=embed'">.embed</span>
+            <a href="#/commands?cmd=theme" class="f-pill">.theme</a>
+            <a href="#/commands?cmd=tfont" class="f-pill">.tfont</a>
+            <a href="#/commands?cmd=embed" class="f-pill">.embed</a>
           </div>
         </div>
 
         <div class="f-card" data-delay="3">
-          <div class="f-icon" style="color:#bae6fd;background:rgba(186,230,253,0.1);border-color:rgba(186,230,253,0.28)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
           </div>
           <div class="f-name">AI &amp; GIF Studio</div>
-          <div class="f-desc">Generate <b>FLUX AI artwork</b>, query live web-connected AI, reverse-search anime scenes, and animate images into spinning/zooming GIFs.</div>
+          <div class="f-desc">Generate <b>FLUX AI artwork</b>, query web-connected AI, reverse-search anime scenes, and animate images into spinning or zooming GIFs.</div>
           <div class="f-pills">
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=ask'">.ask</span>
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=imagine'">.imagine</span>
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=reverse'">.reverse</span>
+            <a href="#/commands?cmd=ask" class="f-pill">.ask</a>
+            <a href="#/commands?cmd=imagine" class="f-pill">.imagine</a>
+            <a href="#/commands?cmd=reverse" class="f-pill">.reverse</a>
           </div>
         </div>
 
         <div class="f-card" data-delay="4">
-          <div class="f-icon" style="color:#6ee7b7;background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.28)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <div class="f-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
           </div>
-          <div class="f-name">Leveling, Dynasties &amp; Games</div>
+          <div class="f-name">Leveling, Family Trees &amp; Games</div>
           <div class="f-desc">Custom <b>XP rank cards</b>, visual family trees &amp; marriages, Word Bomb, Connect 4, Last Word, Acromania, and 40+ anime reactions.</div>
           <div class="f-pills">
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=rank'">.rank</span>
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=tree'">.tree</span>
-            <span class="f-pill" onclick="location.hash='#/commands#cmd=bomb'">.bomb</span>
+            <a href="#/commands?cmd=rank" class="f-pill">.rank</a>
+            <a href="#/commands?cmd=tree" class="f-pill">.tree</a>
+            <a href="#/commands?cmd=bomb" class="f-pill">.bomb</a>
           </div>
         </div>
       </div>
     </div>
 
     <!-- WAVE -->
-    <div class="wave-shell">
+    <div class="wave-shell" aria-hidden="true">
       <canvas id="wave-cvs"></canvas>
     </div>
 
     <!-- TRUST -->
     <div class="trust">
       <div class="trust-orb rv">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       </div>
       <h2 class="trust-h2 rv rv-d1">
-        Engineered for <span class="ch">sovereign</span> servers<br>and <span class="ch">growing</span> communities
+        Built for <span class="ch">private hubs</span><br>and <span class="ch">active</span> communities
       </h2>
-      <p class="trust-p rv rv-d2">From close friend groups to massive public hubs — xo scales effortlessly and stays 100% free.</p>
+      <p class="trust-p rv rv-d2">From close friend servers to active public hubs — fast, consistent, and free.</p>
       <div class="trust-stats-row rv rv-d3">
         <div class="trust-stat">
-          <div class="trust-stat-n" id="home-stat-cmds" data-count="420" data-suf="+">420<sup>+</sup></div>
+          <div class="trust-stat-n" id="home-stat-cmds" data-count="431" data-suf="+">431<sup>+</sup></div>
           <div class="trust-stat-l">Commands</div>
         </div>
         <div class="trust-stat">
-          <div class="trust-stat-n" id="home-stat-cats" data-count="14" data-suf="">14</div>
+          <div class="trust-stat-n" id="home-stat-cats" data-count="16" data-suf="">16</div>
           <div class="trust-stat-l">Categories</div>
         </div>
         <div class="trust-stat">
@@ -2540,16 +370,16 @@ footer {
     <div class="cta-wrap">
       <div class="cta-box rv">
         <div class="cta-orb">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
         </div>
-        <div class="cta-h">Ready to ascend your server?</div>
-        <div class="cta-p">Invite xo in seconds or test out commands and custom embeds right here in your browser.</div>
+        <div class="cta-h">Built for approved servers</div>
+        <div class="cta-p">Browse every command, test custom embeds in your browser, or join the Discord server to request access.</div>
         <div class="cta-btns">
           <a href="#/commands" class="glass-btn primary lg">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
             Browse All Commands
           </a>
-          <a href="https://discord.gg/seoulities" target="_blank" rel="noopener" class="glass-btn lg">Add to Discord</a>
+          <a href="https://discord.gg/seoulities" target="_blank" rel="noopener noreferrer" class="glass-btn lg" id="bottom-cta-discord">Request Access</a>
         </div>
       </div>
     </div>
@@ -2557,26 +387,26 @@ footer {
     <!-- FOOTER -->
     <footer>
       <a href="#/" class="foot-brand">
-        <picture style="display:contents"><source srcset="icon.webp" type="image/webp"><img src="icon.png?v=2" alt="xo"></picture>
-        <span>xo — Sovereign All-in-One Discord Bot</span>
+        <picture class="avatar-picture"><source srcset="icon.webp?v=3" type="image/webp"><img src="icon.png?v=3" alt="xo" width="24" height="24"></picture>
+        <span>xo — All-in-One Discord Bot</span>
       </a>
       <div class="foot-links">
         <a href="#/commands">Commands</a>
-        <a href="javascript:void(0)" onclick="document.getElementById('open-builder-nav').click()">Embed Builder</a>
-        <a href="https://discord.gg/seoulities" target="_blank" rel="noopener">Support</a>
+        <a href="#/builder" id="open-builder-footer">Embed Builder</a>
+        <a href="https://discord.gg/seoulities" target="_blank" rel="noopener noreferrer">Support</a>
       </div>
     </footer>
   </div>
 
   <!-- COMMANDS VIEW -->
-  <div id="commands-view" style="display: none;">
+  <div id="commands-view" hidden>
     <div class="nav-bar" id="nav-bar">
       <div class="nav-scroll" id="nav-scroll"></div>
     </div>
 
     <main class="main">
       <div class="search-wrap" id="search-wrap">
-        <span class="search-icon-wrap">
+        <span class="search-icon-wrap" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
           </svg>
@@ -2584,8 +414,8 @@ footer {
         <input type="text" id="search" placeholder="Search commands, aliases, parameters, or features…" autocomplete="off" spellcheck="false" aria-label="Search commands">
         <span class="search-right">
           <span class="search-count" id="search-count"></span>
-          <button class="search-clear" id="search-clear" aria-label="Clear search" title="Clear">✕</button>
-          <span class="search-kbd">/</span>
+          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" title="Clear">✕</button>
+          <span class="search-kbd" aria-hidden="true">/</span>
         </span>
       </div>
 
@@ -2605,14 +435,14 @@ footer {
       </div>
 
       <div class="no-results" id="no-results" role="status" aria-live="polite">
-        <div class="nr-icon">
+        <div class="nr-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="8" y1="11" x2="14" y2="11"/>
           </svg>
         </div>
         <div class="nr-title">No matching commands</div>
         <div class="nr-sub">Nothing matched <strong id="no-results-query"></strong></div>
-        <button class="nr-clear-btn" id="nr-clear-btn">Reset filters</button>
+        <button type="button" class="nr-clear-btn" id="nr-clear-btn">Reset filters</button>
       </div>
     </main>
   </div>
@@ -2620,14 +450,14 @@ footer {
 </div>
 
 <!-- DETAIL MODAL -->
-<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
   <div class="modal-box" id="modal-box">
     <div class="modal-header" id="modal-header">
       <div class="modal-actions">
-        <button class="modal-action-btn" id="modal-share-btn" title="Copy direct link" aria-label="Share link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <button type="button" class="modal-action-btn" id="modal-share-btn" title="Copy direct link" aria-label="Share direct link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         </button>
-        <button class="modal-action-btn" id="modal-close" title="Close (Esc)" aria-label="Close">✕</button>
+        <button type="button" class="modal-action-btn" id="modal-close" title="Close (Esc)" aria-label="Close modal">✕</button>
       </div>
       <div class="modal-header-top">
         <div class="modal-cat-label" id="modal-cat-label"></div>
@@ -2641,19 +471,19 @@ footer {
         <label>Usage</label>
         <div class="modal-usage" id="modal-usage"></div>
       </div>
-      <div class="modal-field" id="modal-params-wrap" style="display:none">
+      <div class="modal-field" id="modal-params-wrap" hidden>
         <label>Parameters</label>
         <div class="modal-params" id="modal-params"></div>
       </div>
-      <div class="modal-field" id="modal-examples-wrap" style="display:none">
-        <label>Examples <span style="font-size:10px;color:var(--text-dim);letter-spacing:0;text-transform:none;font-weight:400">(click to copy)</span></label>
+      <div class="modal-field" id="modal-examples-wrap" hidden>
+        <label>Examples <span class="modal-meta-hint">(click to copy)</span></label>
         <div class="modal-examples" id="modal-examples"></div>
       </div>
-      <div class="modal-field" id="modal-aliases-wrap" style="display:none">
-        <label>Aliases <span style="font-size:10px;color:var(--text-dim);letter-spacing:0;text-transform:none;font-weight:400">(click to copy)</span></label>
+      <div class="modal-field" id="modal-aliases-wrap" hidden>
+        <label>Aliases <span class="modal-meta-hint">(click to copy)</span></label>
         <div class="modal-aliases" id="modal-aliases"></div>
       </div>
-      <div class="modal-field" id="modal-subcmds-wrap" style="display:none">
+      <div class="modal-field" id="modal-subcmds-wrap" hidden>
         <label>Subcommands</label>
         <div class="modal-subcmds" id="modal-subcmds"></div>
       </div>
@@ -2661,9 +491,9 @@ footer {
         <label>Permission</label>
         <div class="modal-perm-row" id="modal-perm"></div>
       </div>
-      <div class="modal-note" id="modal-note" style="display:none"></div>
-      <button class="modal-copy-btn" id="modal-copy-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <div class="modal-note" id="modal-note" hidden></div>
+      <button type="button" class="modal-copy-btn" id="modal-copy-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         Copy Command
       </button>
     </div>
@@ -2671,69 +501,72 @@ footer {
 </div>
 
 <!-- EMBED BUILDER MODAL -->
-<div class="builder-overlay" id="builder-overlay" role="dialog" aria-modal="true">
+<div class="builder-overlay" id="builder-overlay" role="dialog" aria-modal="true" aria-labelledby="builder-title" aria-hidden="true">
   <div class="builder-box">
     <div class="builder-header">
-      <div class="builder-title">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-cat-theme"/></svg>
+      <div class="builder-title" id="builder-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#icon-cat-theme"/></svg>
         Embed Builder &amp; Playground
       </div>
-      <button class="icon-btn" id="builder-close" aria-label="Close">✕</button>
+      <button type="button" class="icon-btn" id="builder-close" aria-label="Close embed builder">✕</button>
     </div>
     <div class="builder-grid">
       <div class="builder-form">
         <div class="builder-field">
-          <div class="builder-field-hdr"><label>Title</label><span class="builder-char-hint" id="eb-title-count">0/256</span></div>
+          <div class="builder-field-hdr"><label for="eb-title">Title</label><span class="builder-char-hint" id="eb-title-count">0/256</span></div>
           <input type="text" id="eb-title" class="builder-input" placeholder="Announcement / Rules / News" value="Server Announcement" maxlength="256">
         </div>
         <div class="builder-field">
-          <label>Title Link (URL)</label>
+          <label for="eb-url">Title Link (URL)</label>
           <input type="url" id="eb-url" class="builder-input" placeholder="https://...">
         </div>
         <div class="builder-field">
-          <div class="builder-field-hdr"><label>Description</label><span class="builder-char-hint" id="eb-desc-count">0/4096</span></div>
+          <div class="builder-field-hdr"><label for="eb-desc">Description</label><span class="builder-char-hint" id="eb-desc-count">0/4096</span></div>
           <textarea id="eb-desc" class="builder-textarea" placeholder="Embed content text..." maxlength="4096">Welcome to our community! Please make sure to check out the rules and have fun.</textarea>
         </div>
         <div class="builder-field">
-          <label>Color</label>
-          <div style="display:flex;gap:8px;align-items:center">
-            <input type="color" id="eb-color-picker" value="#e2e8f0" style="width:36px;height:32px;padding:0;border:none;background:none;cursor:pointer">
-            <input type="text" id="eb-color-hex" class="builder-input" value="#e2e8f0" style="width:100px">
+          <label for="eb-color-hex">Color</label>
+          <div class="builder-color-row">
+            <input type="color" id="eb-color-picker" class="builder-color-picker" value="#e2e8f0" aria-label="Color picker">
+            <input type="text" id="eb-color-hex" class="builder-input builder-color-hex" value="#e2e8f0" maxlength="7">
           </div>
           <div class="builder-colors">
-            <div class="builder-color-chip active" style="background:#e2e8f0" data-col="#e2e8f0" title="Angelic Silver"></div>
-            <div class="builder-color-chip" style="background:#f43f5e" data-col="#f43f5e" title="Seraph Crimson"></div>
-            <div class="builder-color-chip" style="background:#38bdf8" data-col="#38bdf8" title="Celestial Ice"></div>
-            <div class="builder-color-chip" style="background:#5865f2" data-col="#5865f2" title="Blurple"></div>
-            <div class="builder-color-chip" style="background:#10b981" data-col="#10b981" title="Emerald"></div>
-            <div class="builder-color-chip" style="background:#f59e0b" data-col="#f59e0b" title="Amber"></div>
-            <div class="builder-color-chip" style="background:#000000" data-col="#000000" title="Obsidian Black"></div>
+            <button type="button" class="builder-color-chip chip-silver active" data-col="#e2e8f0" title="Angelic Silver" aria-label="Angelic Silver"></button>
+            <button type="button" class="builder-color-chip chip-rose" data-col="#f43f5e" title="Seraph Crimson" aria-label="Seraph Crimson"></button>
+            <button type="button" class="builder-color-chip chip-ice" data-col="#38bdf8" title="Celestial Ice" aria-label="Celestial Ice"></button>
+            <button type="button" class="builder-color-chip chip-blurple" data-col="#5865f2" title="Blurple" aria-label="Blurple"></button>
+            <button type="button" class="builder-color-chip chip-emerald" data-col="#10b981" title="Emerald" aria-label="Emerald"></button>
+            <button type="button" class="builder-color-chip chip-amber" data-col="#f59e0b" title="Amber" aria-label="Amber"></button>
+            <button type="button" class="builder-color-chip chip-obsidian" data-col="#000000" title="Obsidian Black" aria-label="Obsidian Black"></button>
           </div>
         </div>
         <div class="builder-field">
-          <label>Author Name &amp; Icon URL</label>
-          <div style="display:flex;gap:8px">
-            <input type="text" id="eb-author-name" class="builder-input" placeholder="Author name" style="flex:1" maxlength="256">
-            <input type="url" id="eb-author-icon" class="builder-input" placeholder="Icon URL" style="flex:1">
+          <label for="eb-author-name">Author Name &amp; Icon URL</label>
+          <div class="builder-field-row">
+            <input type="text" id="eb-author-name" class="builder-input" placeholder="Author name" maxlength="256">
+            <input type="url" id="eb-author-icon" class="builder-input" placeholder="Icon URL" aria-label="Author icon URL">
           </div>
         </div>
         <div class="builder-field">
-          <label>Thumbnail &amp; Image URLs</label>
-          <div style="display:flex;gap:8px">
-            <input type="url" id="eb-thumb" class="builder-input" placeholder="Thumbnail URL" style="flex:1">
-            <input type="url" id="eb-image" class="builder-input" placeholder="Large Image URL" style="flex:1">
+          <label for="eb-thumb">Thumbnail &amp; Image URLs</label>
+          <div class="builder-field-row">
+            <input type="url" id="eb-thumb" class="builder-input" placeholder="Thumbnail URL">
+            <input type="url" id="eb-image" class="builder-input" placeholder="Large Image URL" aria-label="Large image URL">
           </div>
+          <span class="builder-url-hint" id="eb-url-hint" hidden></span>
         </div>
         <div class="builder-field">
-          <div class="builder-field-hdr"><label>Footer Text</label><span class="builder-char-hint" id="eb-footer-count">0/2048</span></div>
+          <div class="builder-field-hdr"><label for="eb-footer">Footer Text</label><span class="builder-char-hint" id="eb-footer-count">0/2048</span></div>
           <input type="text" id="eb-footer" class="builder-input" placeholder="Footer text..." value="xo system" maxlength="2048">
         </div>
       </div>
 
       <div class="builder-preview-wrap">
-        <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted)">Live Discord Mockup</label>
+        <span class="builder-preview-label">Live Discord Mockup</span>
         <div class="discord-msg-box">
-          <div class="discord-avatar" style="background:url('icon.webp') center/cover, url('icon.png?v=2') center/cover"></div>
+          <div class="discord-avatar">
+            <picture class="avatar-picture"><source srcset="icon.webp?v=3" type="image/webp"><img src="icon.png?v=3" alt="xo" width="40" height="40"></picture>
+          </div>
           <div class="discord-msg-body">
             <div class="discord-msg-header">
               <span class="discord-username">xo</span>
@@ -2741,34 +574,42 @@ footer {
               <span class="discord-timestamp">Today at 12:00 AM</span>
             </div>
             <div class="discord-embed-card" id="prev-card">
-              <div class="discord-embed-author" id="prev-author" style="display:none">
-                <img id="prev-author-img" src="" alt="">
+              <div class="discord-embed-author" id="prev-author" hidden>
+                <img id="prev-author-img" alt="" referrerpolicy="no-referrer" hidden>
                 <span id="prev-author-name"></span>
               </div>
-              <a href="#" id="prev-title" class="discord-embed-title">Server Announcement</a>
+              <a id="prev-title" class="discord-embed-title">Server Announcement</a>
               <div id="prev-desc" class="discord-embed-desc">Welcome to our community! Please make sure to check out the rules and have fun.</div>
-              <img id="prev-thumb" class="discord-embed-thumb" style="display:none" alt="">
-              <img id="prev-image" class="discord-embed-img" style="display:none" alt="">
+              <img id="prev-thumb" class="discord-embed-thumb" alt="" referrerpolicy="no-referrer" hidden>
+              <img id="prev-image" class="discord-embed-img" alt="" referrerpolicy="no-referrer" hidden>
               <div id="prev-footer" class="discord-embed-footer">xo system</div>
             </div>
           </div>
         </div>
       </div>
     </div>
+    <div class="builder-import-drawer" id="eb-import-drawer" hidden>
+      <label for="eb-import-textarea" class="builder-preview-label">Paste Embed JSON</label>
+      <textarea id="eb-import-textarea" class="builder-textarea" placeholder='{"title":"Notice","color":0,"description":"..."}'></textarea>
+      <div class="builder-import-actions">
+        <button type="button" class="glass-btn" id="eb-import-cancel">Cancel</button>
+        <button type="button" class="glass-btn primary" id="eb-import-apply">Apply JSON</button>
+      </div>
+    </div>
     <div class="builder-footer-btns">
-      <button class="glass-btn" id="eb-import-json">Import JSON</button>
-      <button class="glass-btn" id="eb-copy-json">Copy JSON</button>
-      <button class="glass-btn primary" id="eb-copy-cmd">Copy .embed Command</button>
+      <button type="button" class="glass-btn" id="eb-import-json">Import JSON</button>
+      <button type="button" class="glass-btn" id="eb-copy-json">Copy JSON</button>
+      <button type="button" class="glass-btn primary" id="eb-copy-cmd">Copy .embed Command</button>
     </div>
   </div>
 </div>
 
 <!-- SHORTCUTS PANEL -->
-<div class="shortcuts-overlay" id="shortcuts-overlay" role="dialog" aria-modal="true">
+<div class="shortcuts-overlay" id="shortcuts-overlay" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" aria-hidden="true">
   <div class="shortcuts-box">
     <div class="shortcuts-header">
-      <div class="shortcuts-title">Keyboard Shortcuts</div>
-      <button class="icon-btn" id="shortcuts-close" aria-label="Close">✕</button>
+      <div class="shortcuts-title" id="shortcuts-title">Keyboard Shortcuts</div>
+      <button type="button" class="icon-btn" id="shortcuts-close" aria-label="Close shortcuts">✕</button>
     </div>
     <div class="shortcuts-body">
       <div class="shortcut-row"><span class="shortcut-desc">Focus search</span><span class="shortcut-keys"><span class="kbd">/</span></span></div>
@@ -2786,1691 +627,10 @@ footer {
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- SCROLL TO TOP -->
-<button class="scroll-top" id="scroll-top" aria-label="Scroll to top" title="Scroll to top">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+<button type="button" class="scroll-top" id="scroll-top" aria-label="Scroll to top" title="Scroll to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
-<script>
-const DATA_VERSION = '1.0.3';
-const DATA_URL = `commands.json?v=${DATA_VERSION}`;
-const STORAGE_KEYS = {
-  recent: 'xo:recent',
-  collapsed: 'xo:collapsedCats',
-};
-
-let allData = null;
-let activeFilter = 'all';
-let activeCat = 'all';
-let searchQuery = '';
-let prevHighlightedSearch = '';
-let modalOpen = false;
-let shortcutsOpen = false;
-let currentModalCmd = null;
-let currentModalCatId = null;
-let recentSearches = JSON.parse(localStorage.getItem(STORAGE_KEYS.recent) || '[]');
-let collapsedCats = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.collapsed) || '[]'));
-let kbFocusedIdx = -1;
-let visibleCards = [];
-let allCardRecords = [];
-let allSecWraps = [];
-let allCatSections = [];
-let searchDebounce = null;
-
-const CAT_SVGS = {
-  general:    `<svg class="cat-svg-icon"><use href="#icon-cat-general"/></svg>`,
-  music:      `<svg class="cat-svg-icon"><use href="#icon-cat-music"/></svg>`,
-  image:      `<svg class="cat-svg-icon"><use href="#icon-cat-image"/></svg>`,
-  reactions:  `<svg class="cat-svg-icon"><use href="#icon-cat-reactions"/></svg>`,
-  leveling:   `<svg class="cat-svg-icon"><use href="#icon-cat-leveling"/></svg>`,
-  profile:    `<svg class="cat-svg-icon"><use href="#icon-cat-profile"/></svg>`,
-  theme:      `<svg class="cat-svg-icon"><use href="#icon-cat-theme"/></svg>`,
-  utility:    `<svg class="cat-svg-icon"><use href="#icon-cat-utility"/></svg>`,
-  fun:        `<svg class="cat-svg-icon"><use href="#icon-cat-fun"/></svg>`,
-  minigames:  `<svg class="cat-svg-icon"><use href="#icon-cat-minigames"/></svg>`,
-  developer:  `<svg class="cat-svg-icon"><use href="#icon-cat-developer"/></svg>`,
-  misc:       `<svg class="cat-svg-icon"><use href="#icon-cat-misc"/></svg>`,
-  vanity:     `<svg class="cat-svg-icon"><use href="#icon-cat-vanity"/></svg>`,
-  moderation: `<svg class="cat-svg-icon"><use href="#icon-cat-moderation"/></svg>`,
-  staff:      `<svg class="cat-svg-icon"><use href="#icon-cat-staff"/></svg>`,
-  ai:         `<svg class="cat-svg-icon"><use href="#icon-cat-ai"/></svg>`,
-  admin:      `<svg class="cat-svg-icon"><use href="#icon-cat-admin"/></svg>`,
-  help:       `<svg class="cat-svg-icon"><use href="#icon-cat-help"/></svg>`,
-  all:        `<svg class="cat-svg-icon"><use href="#icon-cat-all"/></svg>`
-};
-
-/* Cohesive Silver Angelic & Seraph Crimson Accent Palette */
-const CAT_COLORS = {
-  utility:    { accent: '#7dd3fc', bg: 'rgba(125,211,252,0.11)', border: 'rgba(125,211,252,0.30)', glow: 'rgba(125,211,252,0.14)' },
-  music:      { accent: '#fda4af', bg: 'rgba(244,63,94,0.12)',   border: 'rgba(244,63,94,0.34)',   glow: 'rgba(244,63,94,0.16)' },
-  ai:         { accent: '#e2e8f0', bg: 'rgba(226,232,240,0.12)', border: 'rgba(226,232,240,0.34)', glow: 'rgba(226,232,240,0.16)' },
-  profile:    { accent: '#cbd5e1', bg: 'rgba(203,213,225,0.11)', border: 'rgba(203,213,225,0.30)', glow: 'rgba(203,213,225,0.14)' },
-  admin:      { accent: '#fcd34d', bg: 'rgba(252,211,77,0.11)',  border: 'rgba(252,211,77,0.30)',  glow: 'rgba(252,211,77,0.14)' },
-  moderation: { accent: '#fb7185', bg: 'rgba(251,113,133,0.12)', border: 'rgba(251,113,133,0.32)', glow: 'rgba(251,113,133,0.14)' },
-  theme:      { accent: '#f8fafc', bg: 'rgba(248,250,252,0.12)', border: 'rgba(248,250,252,0.34)', glow: 'rgba(248,250,252,0.16)' },
-  leveling:   { accent: '#6ee7b7', bg: 'rgba(110,231,183,0.11)', border: 'rgba(110,231,183,0.30)', glow: 'rgba(110,231,183,0.14)' },
-  fun:        { accent: '#fde68a', bg: 'rgba(253,230,138,0.11)', border: 'rgba(253,230,138,0.30)', glow: 'rgba(253,230,138,0.14)' },
-  minigames:  { accent: '#5eead4', bg: 'rgba(94,234,212,0.11)',  border: 'rgba(94,234,212,0.30)',  glow: 'rgba(94,234,212,0.14)' },
-  reactions:  { accent: '#f9a8d4', bg: 'rgba(249,168,212,0.11)', border: 'rgba(249,168,212,0.30)', glow: 'rgba(249,168,212,0.14)' },
-  image:      { accent: '#93c5fd', bg: 'rgba(147,197,253,0.11)', border: 'rgba(147,197,253,0.30)', glow: 'rgba(147,197,253,0.14)' },
-  vanity:     { accent: '#d8b4fe', bg: 'rgba(216,180,254,0.11)', border: 'rgba(216,180,254,0.30)', glow: 'rgba(216,180,254,0.14)' },
-  staff:      { accent: '#6ee7b7', bg: 'rgba(110,231,183,0.11)', border: 'rgba(110,231,183,0.30)', glow: 'rgba(110,231,183,0.14)' },
-  developer:  { accent: '#94a3b8', bg: 'rgba(148,163,184,0.11)', border: 'rgba(148,163,184,0.30)', glow: 'rgba(148,163,184,0.14)' },
-  help:       { accent: '#e2e8f0', bg: 'rgba(226,232,240,0.11)', border: 'rgba(226,232,240,0.30)', glow: 'rgba(226,232,240,0.14)' },
-  misc:       { accent: '#cbd5e1', bg: 'rgba(203,213,225,0.10)', border: 'rgba(203,213,225,0.25)', glow: 'rgba(203,213,225,0.10)' },
-};
-
-const CAT_ORDER = ['utility','music','ai','profile','admin','moderation','theme','leveling','fun','minigames','reactions','image','vanity','staff','developer','help'];
-const SECTION_ORDER = { music: ['Playback','Controls','Music','Filters'] };
-
-function getOrderedCats(cats) {
-  const known = CAT_ORDER.filter(id => cats[id]);
-  const extra = Object.keys(cats).filter(id => !CAT_ORDER.includes(id));
-  return [...known, ...extra];
-}
-function getOrderedSections(catId, sections) {
-  const order = SECTION_ORDER[catId];
-  if (!order) return Object.entries(sections);
-  const ordered = order.filter(n => sections[n]).map(n => [n, sections[n]]);
-  const extra = Object.entries(sections).filter(([n]) => !order.includes(n));
-  return [...ordered, ...extra];
-}
-
-/* ── INIT ── */
-async function loadData() {
-  try {
-    const res = await fetch(DATA_URL);
-    allData = await res.json();
-    indexCommands(allData);
-    init();
-  } catch(e) {
-    document.getElementById('content').innerHTML =
-      '<p style="color:var(--text-secondary);padding:80px 0;text-align:center;font-size:14px">Failed to load commands.json</p>';
-  }
-}
-
-function indexCommands(data) {
-  if (!data || !data.categories) return;
-  for (const [catId, cat] of Object.entries(data.categories)) {
-    for (const [secName, cmds] of Object.entries(cat.sections)) {
-      for (const cmd of cmds) {
-        const parts = [
-          cmd.name,
-          cmd.qualified_name || '',
-          cat.label || catId,
-          secName,
-          ...(cmd.aliases || []),
-          cmd.description || '',
-          cmd.note || '',
-          ...(cmd.examples || []),
-          ...(cmd.params || []).map(p => `${p.name} ${p.desc || ''}`),
-          ...(cmd.subcommands || []).map(s => `${s.name} ${s.description || ''}`)
-        ];
-        cmd._searchIndex = parts.join(' ').toLowerCase();
-      }
-    }
-  }
-}
-
-function init() {
-  const total = allData.total_commands || 420;
-  const numCats = Object.keys(allData.categories || {}).length || 14;
-
-  const totalBadge = document.getElementById('total-badge');
-  if (totalBadge) totalBadge.innerHTML = `<strong>${total}</strong> commands`;
-
-  const homeCmds = document.getElementById('home-stat-cmds');
-  if (homeCmds) { homeCmds.dataset.count = total; homeCmds.innerHTML = `${total}<sup>+</sup>`; }
-  const homeCats = document.getElementById('home-stat-cats');
-  if (homeCats) { homeCats.dataset.count = numCats; homeCats.innerHTML = `${numCats}`; }
-
-  parseURLState();
-  buildNav();
-  setupSearch();
-  setupScrollFade();
-  setupModal();
-  setupEmbedBuilder();
-  setupShortcuts();
-  setupKeyboardNav();
-  setupScrollTop();
-  setupContentDelegation();
-  buildDOM();
-  applyFilterAndSearch();
-  handleRoute();
-}
-
-/* ── URL STATE ── */
-function parseURLState() {
-  const params = new URLSearchParams(location.search);
-  const cat = params.get('cat');
-  const filter = params.get('filter');
-  const q = params.get('q');
-  if (cat) activeCat = cat;
-  if (filter) activeFilter = filter;
-  if (q) {
-    searchQuery = q.toLowerCase();
-    setTimeout(() => {
-      const s = document.getElementById('search');
-      if (s) s.value = q;
-    }, 0);
-  }
-}
-function syncURL() {
-  const params = new URLSearchParams();
-  if (activeCat !== 'all') params.set('cat', activeCat);
-  if (activeFilter !== 'all') params.set('filter', activeFilter);
-  if (searchQuery) params.set('q', searchQuery);
-  const searchStr = params.toString() ? `?${params.toString()}` : '';
-  const currentHash = window.location.hash || '#/';
-  history.replaceState(null, '', location.pathname + searchStr + currentHash);
-}
-
-function openCommandByName(name) {
-  if (!allData || !allData.categories) return;
-  const clean = name.replace(/^\./, '').toLowerCase();
-  for (const [catId, cat] of Object.entries(allData.categories)) {
-    for (const cmds of Object.values(cat.sections)) {
-      const found = cmds.find(c => c.name.toLowerCase() === clean || (c.aliases || []).some(a => a.toLowerCase() === clean));
-      if (found) {
-        openModal(found, catId, cat.label);
-        return;
-      }
-    }
-  }
-}
-
-/* ── NAV BUILD ── */
-function buildNav() {
-  const scroll    = document.getElementById('nav-scroll');
-  const filterBar = document.getElementById('filter-bar');
-
-  const filters = [
-    { key: 'all',    label: 'All Commands' },
-    { key: 'public', label: 'Public' },
-    { key: 'admin',  label: 'Admin & Owner' },
-    { key: 'staff',  label: 'Whitelist' },
-  ];
-  filterBar.innerHTML = '';
-
-  const leftGroup = document.createElement('div');
-  leftGroup.className = 'filter-bar-left';
-  filters.forEach(({ key, label }) => {
-    const btn = document.createElement('button');
-    btn.className = 'nav-pill filter-pill' + (key === activeFilter ? ' active' : '');
-    btn.dataset.filter = key;
-    btn.textContent = label;
-    btn.addEventListener('click', () => setFilter(key));
-    leftGroup.appendChild(btn);
-  });
-
-  const rightGroup = document.createElement('div');
-  rightGroup.className = 'filter-bar-right';
-  const collapseAllBtn = document.createElement('button');
-  collapseAllBtn.className = 'nav-pill filter-pill';
-  collapseAllBtn.id = 'toggle-collapse-all';
-  collapseAllBtn.textContent = 'Collapse All';
-  collapseAllBtn.addEventListener('click', () => {
-    const allIds = getOrderedCats(allData.categories);
-    const shouldCollapse = collapsedCats.size < allIds.length;
-    collapsedCats.clear();
-    allCatSections.forEach(({ catSecEl, catId }) => {
-      catSecEl.classList.toggle('collapsed', shouldCollapse);
-      if (shouldCollapse) collapsedCats.add(catId);
-    });
-    collapseAllBtn.textContent = shouldCollapse ? 'Expand All' : 'Collapse All';
-    localStorage.setItem(STORAGE_KEYS.collapsed, JSON.stringify([...collapsedCats]));
-  });
-  rightGroup.appendChild(collapseAllBtn);
-
-  filterBar.appendChild(leftGroup);
-  filterBar.appendChild(rightGroup);
-
-  scroll.innerHTML = '';
-  const allBtn = makeCatPill('all', CAT_SVGS.all, 'All', catCount('all'), activeCat === 'all');
-  scroll.appendChild(allBtn);
-
-  getOrderedCats(allData.categories).forEach(id => {
-    const cat = allData.categories[id];
-    const btn = makeCatPill(id, CAT_SVGS[id] || cat.icon, cat.label, catCount(id), activeCat === id);
-    scroll.appendChild(btn);
-  });
-}
-
-function makeCatPill(id, icon, label, count, active) {
-  const btn = document.createElement('button');
-  btn.className = 'nav-pill' + (active ? ' active' : '');
-  btn.dataset.cat = id;
-  const col = CAT_COLORS[id];
-  
-  btn.innerHTML = `${icon}<span>${escHtml(label)}</span><span class="pill-count">${count}</span>`;
-  btn.addEventListener('click', () => setCat(id));
-  if (col) {
-    btn.style.setProperty('--cat-accent', col.accent);
-    btn.style.setProperty('--cat-border', col.border);
-    btn.style.setProperty('--cat-bg', col.bg);
-    btn.style.setProperty('--cat-glow', col.glow);
-  }
-  return btn;
-}
-
-/* ── SCROLL FADE & DRAG ── */
-function setupScrollFade() {
-  const scroll = document.getElementById('nav-scroll');
-  if (!scroll) return;
-  scroll.addEventListener('wheel', e => {
-    if (e.deltaY === 0) return;
-    e.preventDefault();
-    scroll.scrollBy({ left: e.deltaY * 2.2, behavior: 'auto' });
-  }, { passive: false });
-
-  let isDown = false, startX = 0, startLeft = 0, dragged = false;
-  scroll.addEventListener('mousedown', e => {
-    if (e.button !== 0) return;
-    isDown = true; dragged = false; startX = e.pageX; startLeft = scroll.scrollLeft;
-    scroll.style.cursor = 'grabbing';
-  });
-  document.addEventListener('mousemove', e => {
-    if (!isDown) return;
-    const dx = e.pageX - startX;
-    if (Math.abs(dx) > 4) dragged = true;
-    if (dragged) scroll.scrollLeft = startLeft - dx;
-  });
-  document.addEventListener('mouseup', () => {
-    if (!isDown) return;
-    isDown = false; scroll.style.cursor = '';
-    setTimeout(() => { dragged = false; }, 0);
-  });
-  scroll.addEventListener('click', e => {
-    if (dragged) { e.preventDefault(); e.stopImmediatePropagation(); }
-  }, true);
-}
-
-/* ── FILTER / CAT ── */
-function setFilter(key) {
-  activeFilter = key;
-  document.querySelectorAll('.filter-bar-left .nav-pill.filter-pill').forEach(b =>
-    b.classList.toggle('active', b.dataset.filter === key));
-  syncURL();
-  applyFilterAndSearch();
-}
-function setCat(id) {
-  activeCat = id;
-  document.querySelectorAll('.nav-pill[data-cat]').forEach(b => {
-    b.classList.toggle('active', b.dataset.cat === id);
-  });
-  const active = document.querySelector('.nav-pill[data-cat].active');
-  if (active) active.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
-  syncURL();
-  applyFilterAndSearch();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-/* ── SEARCH ── */
-function setupSearch() {
-  const searchEl = document.getElementById('search');
-  const clearEl  = document.getElementById('search-clear');
-  if (!searchEl) return;
-
-  searchEl.addEventListener('blur', () => {
-    if (searchQuery.length >= 2) saveRecentSearch(searchQuery);
-  });
-
-  const doSearch = (val) => {
-    searchQuery = val.trim().replace(/^\./, '').toLowerCase();
-    if (clearEl) clearEl.classList.toggle('visible', !!searchQuery);
-    syncURL();
-    applyFilterAndSearch();
-  };
-
-  searchEl.addEventListener('input', e => {
-    clearTimeout(searchDebounce);
-    searchDebounce = setTimeout(() => doSearch(e.target.value), 35);
-  });
-
-  if (clearEl) {
-    clearEl.addEventListener('click', () => {
-      searchEl.value = '';
-      doSearch('');
-      searchEl.focus();
-    });
-  }
-  if (searchQuery) {
-    searchEl.value = searchQuery;
-    if (clearEl) clearEl.classList.add('visible');
-  }
-}
-
-function saveRecentSearch(q) {
-  recentSearches = recentSearches.filter(s => s !== q);
-  recentSearches.unshift(q);
-  if (recentSearches.length > 5) recentSearches = recentSearches.slice(0, 5);
-  localStorage.setItem(STORAGE_KEYS.recent, JSON.stringify(recentSearches));
-  renderRecentSearches();
-}
-
-function renderRecentSearches() {
-  const el = document.getElementById('recent-searches');
-  if (!el) return;
-  if (!recentSearches.length || searchQuery) { el.classList.remove('show'); return; }
-  el.classList.add('show');
-  el.innerHTML = '<span class="recent-label">Recent:</span>';
-  recentSearches.forEach(q => {
-    const tag = document.createElement('span');
-    tag.className = 'recent-tag';
-    tag.innerHTML = `<span>${escHtml(q)}</span><span class="recent-tag-x" data-x>✕</span>`;
-    tag.addEventListener('click', e => {
-      if (e.target.dataset.x !== undefined) {
-        recentSearches = recentSearches.filter(s => s !== q);
-        localStorage.setItem(STORAGE_KEYS.recent, JSON.stringify(recentSearches));
-        renderRecentSearches();
-      } else {
-        document.getElementById('search').value = q;
-        searchQuery = q.toLowerCase();
-        const sc = document.getElementById('search-clear');
-        if (sc) sc.classList.add('visible');
-        syncURL();
-        applyFilterAndSearch();
-      }
-    });
-    el.appendChild(tag);
-  });
-}
-
-/* ── EMBED BUILDER PLAYGROUND ── */
-function setupEmbedBuilder() {
-  const overlay = document.getElementById('builder-overlay');
-  const closeBtn = document.getElementById('builder-close');
-  const openNav = document.getElementById('open-builder-nav');
-  const openMenu = document.getElementById('open-builder-menu');
-
-  const openBuilder = () => { if (overlay) overlay.classList.add('open'); };
-  const closeBuilder = () => { if (overlay) overlay.classList.remove('open'); };
-
-  if (openNav) openNav.addEventListener('click', openBuilder);
-  if (openMenu) openMenu.addEventListener('click', openBuilder);
-  if (closeBtn) closeBtn.addEventListener('click', closeBuilder);
-  if (overlay) overlay.addEventListener('click', e => { if (e.target === overlay) closeBuilder(); });
-
-  const titleInput = document.getElementById('eb-title');
-  const urlInput = document.getElementById('eb-url');
-  const descInput = document.getElementById('eb-desc');
-  const colorPicker = document.getElementById('eb-color-picker');
-  const colorHex = document.getElementById('eb-color-hex');
-  const authName = document.getElementById('eb-author-name');
-  const authIcon = document.getElementById('eb-author-icon');
-  const thumbInput = document.getElementById('eb-thumb');
-  const imgInput = document.getElementById('eb-image');
-  const footerInput = document.getElementById('eb-footer');
-
-  const prevCard = document.getElementById('prev-card');
-  const prevTitle = document.getElementById('prev-title');
-  const prevDesc = document.getElementById('prev-desc');
-  const prevAuthor = document.getElementById('prev-author');
-  const prevAuthorName = document.getElementById('prev-author-name');
-  const prevAuthorImg = document.getElementById('prev-author-img');
-  const prevThumb = document.getElementById('prev-thumb');
-  const prevImg = document.getElementById('prev-image');
-  const prevFooter = document.getElementById('prev-footer');
-
-  const titleCount = document.getElementById('eb-title-count');
-  const descCount = document.getElementById('eb-desc-count');
-  const footerCount = document.getElementById('eb-footer-count');
-
-  if (!titleInput) return;
-
-  function updatePreview() {
-    const col = colorHex.value.trim() || '#e2e8f0';
-    if (prevCard) prevCard.style.borderLeftColor = col;
-
-    const t = titleInput.value.trim();
-    if (titleCount) titleCount.textContent = `${t.length}/256`;
-    if (prevTitle) {
-      prevTitle.textContent = t || 'Embed Title';
-      if (urlInput.value.trim()) {
-        prevTitle.href = urlInput.value.trim();
-        prevTitle.style.color = '#00a8fc';
-      } else {
-        prevTitle.removeAttribute('href');
-        prevTitle.style.color = '#fff';
-      }
-    }
-
-    const d = descInput.value;
-    if (descCount) descCount.textContent = `${d.length}/4096`;
-    if (prevDesc) {
-      prevDesc.textContent = d || '';
-      prevDesc.style.display = d ? '' : 'none';
-    }
-
-    if (authName.value.trim()) {
-      if (prevAuthor) prevAuthor.style.display = 'flex';
-      if (prevAuthorName) prevAuthorName.textContent = authName.value.trim();
-      if (prevAuthorImg) {
-        if (authIcon.value.trim()) {
-          prevAuthorImg.src = authIcon.value.trim();
-          prevAuthorImg.style.display = '';
-        } else {
-          prevAuthorImg.style.display = 'none';
-        }
-      }
-    } else if (prevAuthor) {
-      prevAuthor.style.display = 'none';
-    }
-
-    if (thumbInput.value.trim()) {
-      if (prevThumb) { prevThumb.src = thumbInput.value.trim(); prevThumb.style.display = ''; }
-    } else if (prevThumb) {
-      prevThumb.style.display = 'none';
-    }
-
-    if (imgInput.value.trim()) {
-      if (prevImg) { prevImg.src = imgInput.value.trim(); prevImg.style.display = ''; }
-    } else if (prevImg) {
-      prevImg.style.display = 'none';
-    }
-
-    const f = footerInput.value.trim();
-    if (footerCount) footerCount.textContent = `${f.length}/2048`;
-    if (prevFooter) {
-      prevFooter.textContent = f || '';
-      prevFooter.style.display = f ? '' : 'none';
-    }
-  }
-
-  [titleInput, urlInput, descInput, authName, authIcon, thumbInput, imgInput, footerInput].forEach(inp => {
-    if (inp) inp.addEventListener('input', updatePreview);
-  });
-
-  if (colorPicker && colorHex) {
-    colorPicker.addEventListener('input', () => {
-      colorHex.value = colorPicker.value;
-      updatePreview();
-    });
-    colorHex.addEventListener('input', () => {
-      if (/^#[0-9a-fA-F]{6}$/.test(colorHex.value.trim())) {
-        colorPicker.value = colorHex.value.trim();
-      }
-      updatePreview();
-    });
-  }
-
-  document.querySelectorAll('.builder-color-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.builder-color-chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      const hex = chip.dataset.col;
-      if (colorPicker) colorPicker.value = hex;
-      if (colorHex) colorHex.value = hex;
-      updatePreview();
-    });
-  });
-
-  const cmdBtn = document.getElementById('eb-copy-cmd');
-  if (cmdBtn) {
-    cmdBtn.addEventListener('click', () => {
-      const t = titleInput.value.trim() || 'Title';
-      const d = descInput.value.trim() || 'Description';
-      let cmd = `.embed ${t} | ${d}`;
-      const col = colorHex.value.trim();
-      if (col && col !== '#000000' && col !== '#121516') cmd += ` --color ${col}`;
-      if (imgInput.value.trim()) cmd += ` --image ${imgInput.value.trim()}`;
-      if (thumbInput.value.trim()) cmd += ` --thumb ${thumbInput.value.trim()}`;
-      if (authName.value.trim()) {
-        const a = authName.value.trim();
-        cmd += a.includes(' ') ? ` --author "${a}"` : ` --author ${a}`;
-      }
-      if (authIcon.value.trim()) cmd += ` --author-icon ${authIcon.value.trim()}`;
-      if (urlInput.value.trim()) cmd += ` --url ${urlInput.value.trim()}`;
-      if (footerInput.value.trim() && footerInput.value.trim() !== 'xo system') {
-        const foot = footerInput.value.trim();
-        cmd += foot.includes(' ') ? ` --footer "${foot}"` : ` --footer ${foot}`;
-      }
-
-      navigator.clipboard.writeText(cmd).then(() => showToast('Copied .embed command!'));
-    });
-  }
-
-  const jsonBtn = document.getElementById('eb-copy-json');
-  if (jsonBtn) {
-    jsonBtn.addEventListener('click', () => {
-      const rawHex = (colorHex.value.trim() || '#e2e8f0').replace('#', '');
-      const intCol = parseInt(rawHex, 16) || 14870768;
-      const jsonPayload = {
-        title: titleInput.value.trim() || undefined,
-        url: urlInput.value.trim() || undefined,
-        description: descInput.value.trim() || undefined,
-        color: intCol,
-      };
-      if (authName.value.trim()) {
-        jsonPayload.author = {
-          name: authName.value.trim(),
-          icon_url: authIcon.value.trim() || undefined,
-        };
-      }
-      if (thumbInput.value.trim()) jsonPayload.thumbnail = { url: thumbInput.value.trim() };
-      if (imgInput.value.trim()) jsonPayload.image = { url: imgInput.value.trim() };
-      if (footerInput.value.trim()) jsonPayload.footer = { text: footerInput.value.trim() };
-
-      navigator.clipboard.writeText(JSON.stringify(jsonPayload, null, 2)).then(() => showToast('Copied JSON payload!'));
-    });
-  }
-
-  const importBtn = document.getElementById('eb-import-json');
-  if (importBtn) {
-    importBtn.addEventListener('click', () => {
-      const raw = prompt('Paste embed JSON (from Discord, Discohook, or bot):');
-      if (!raw) return;
-      try {
-        const parsed = JSON.parse(raw);
-        const data = parsed.embeds ? parsed.embeds[0] : parsed;
-        if (data.title !== undefined) titleInput.value = data.title;
-        if (data.url !== undefined) urlInput.value = data.url;
-        if (data.description !== undefined) descInput.value = data.description;
-        if (data.color !== undefined) {
-          const hex = '#' + Number(data.color).toString(16).padStart(6, '0');
-          colorHex.value = hex;
-          if (colorPicker) colorPicker.value = hex;
-        }
-        if (data.author) {
-          if (data.author.name) authName.value = data.author.name;
-          if (data.author.icon_url) authIcon.value = data.author.icon_url;
-        }
-        if (data.thumbnail && data.thumbnail.url) thumbInput.value = data.thumbnail.url;
-        if (data.image && data.image.url) imgInput.value = data.image.url;
-        if (data.footer && data.footer.text) footerInput.value = data.footer.text;
-        updatePreview();
-        showToast('JSON imported successfully!');
-      } catch (err) {
-        showToast('Invalid JSON provided.');
-      }
-    });
-  }
-
-  updatePreview();
-}
-
-/* ── KEYBOARD SHORTCUTS ── */
-function setupShortcuts() {
-  const btn = document.getElementById('kb-btn');
-  const overlay = document.getElementById('shortcuts-overlay');
-  const closeBtn = document.getElementById('shortcuts-close');
-
-  const openShortcuts = () => { if (overlay) overlay.classList.add('open'); shortcutsOpen = true; };
-  const closeShortcuts = () => { if (overlay) overlay.classList.remove('open'); shortcutsOpen = false; };
-
-  if (btn) {
-    btn.addEventListener('click', () => shortcutsOpen ? closeShortcuts() : openShortcuts());
-  }
-  if (closeBtn) closeBtn.addEventListener('click', closeShortcuts);
-  if (overlay) overlay.addEventListener('click', e => { if (e.target === overlay) closeShortcuts(); });
-}
-
-function setupKeyboardNav() {
-  const searchEl = document.getElementById('search');
-  document.addEventListener('keydown', e => {
-    if (document.activeElement === searchEl) {
-      if (e.key === 'Escape') { searchEl.blur(); return; }
-      if (e.key === 'ArrowDown') {
-        e.preventDefault(); searchEl.blur();
-        kbFocusedIdx = -1; moveFocus(1);
-      }
-      return;
-    }
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-
-    if (e.key === '/') {
-      e.preventDefault();
-      if (location.hash !== '#/commands') location.hash = '#/commands';
-      setTimeout(() => { if (searchEl) searchEl.focus(); }, 20);
-      return;
-    }
-    if (e.key === '?' || (e.shiftKey && e.key === '/')) {
-      e.preventDefault();
-      const kbBtn = document.getElementById('kb-btn');
-      if (kbBtn) kbBtn.click();
-      return;
-    }
-    if (e.key === 'Escape') {
-      if (shortcutsOpen) {
-        const scClose = document.getElementById('shortcuts-close');
-        if (scClose) scClose.click();
-        return;
-      }
-      if (modalOpen) { closeModal(); return; }
-      if (kbFocusedIdx >= 0) { clearKbFocus(); return; }
-    }
-    if (modalOpen || shortcutsOpen) return;
-
-    if (['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)) {
-      e.preventDefault();
-      handleArrowNav(e.key);
-      return;
-    }
-    if (e.key === 'Enter' && kbFocusedIdx >= 0) {
-      e.preventDefault();
-      const card = visibleCards[kbFocusedIdx];
-      if (!card) return;
-      if (e.shiftKey) {
-        const cmd = card._cmdData;
-        if (cmd) openModal(cmd.cmd, cmd.catId, cmd.catLabel);
-      } else {
-        card.click();
-      }
-    }
-  });
-}
-
-function handleArrowNav(key) {
-  if (!visibleCards.length) return;
-  if (kbFocusedIdx < 0) { kbFocusedIdx = 0; updateKbFocus(); return; }
-  const card = visibleCards[kbFocusedIdx];
-  if (!card) return;
-
-  if (key === 'ArrowDown' || key === 'ArrowUp') {
-    const cardRect = card.getBoundingClientRect();
-    const grid = card.parentElement;
-    const gridCards = Array.from(grid.children).filter(c => !c.hidden);
-    const colCount = Math.max(1, Math.round(grid.clientWidth / (cardRect.width + 12)));
-    const localIdx = gridCards.indexOf(card);
-    const targetLocal = key === 'ArrowDown' ? localIdx + colCount : localIdx - colCount;
-    if (targetLocal >= 0 && targetLocal < gridCards.length) {
-      kbFocusedIdx = visibleCards.indexOf(gridCards[targetLocal]);
-    } else {
-      moveFocus(key === 'ArrowDown' ? 1 : -1);
-      return;
-    }
-  } else {
-    moveFocus(key === 'ArrowRight' ? 1 : -1);
-    return;
-  }
-  updateKbFocus();
-}
-
-function moveFocus(delta) {
-  if (!visibleCards.length) return;
-  kbFocusedIdx = (kbFocusedIdx + delta + visibleCards.length) % visibleCards.length;
-  updateKbFocus();
-}
-
-function clearKbFocus() {
-  visibleCards.forEach(c => c.classList.remove('kb-focused'));
-  kbFocusedIdx = -1;
-}
-
-function updateKbFocus() {
-  visibleCards.forEach((c, i) => c.classList.toggle('kb-focused', i === kbFocusedIdx));
-  const target = visibleCards[kbFocusedIdx];
-  if (target) target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-}
-
-/* ── MODAL ── */
-function setupModal() {
-  const overlay = document.getElementById('modal-overlay');
-  const closeBtn = document.getElementById('modal-close');
-  if (closeBtn) closeBtn.addEventListener('click', closeModal);
-  if (overlay) overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-
-  const shareBtn = document.getElementById('modal-share-btn');
-  if (shareBtn) {
-    shareBtn.addEventListener('click', () => {
-      if (!currentModalCmd) return;
-      const url = `${location.origin}${location.pathname}#/commands#cmd=${encodeURIComponent(currentModalCmd.name)}`;
-      navigator.clipboard.writeText(url).then(() => showToast('Direct command link copied!'));
-    });
-  }
-}
-
-function openModal(cmd, catId, catLabel) {
-  currentModalCmd = cmd;
-  currentModalCatId = catId;
-  const overlay = document.getElementById('modal-overlay');
-  const col = CAT_COLORS[catId] || CAT_COLORS.utility;
-  const cat = allData.categories[catId];
-
-  const modalBox = document.getElementById('modal-box');
-  if (modalBox) {
-    modalBox.style.setProperty('--cat-accent', col.accent);
-    modalBox.style.setProperty('--cat-border', col.border);
-    modalBox.style.setProperty('--cat-bg', col.bg);
-    modalBox.style.setProperty('--cat-glow', col.glow);
-  }
-
-  const catLabelEl = document.getElementById('modal-cat-label');
-  if (catLabelEl) {
-    const svgIcon = CAT_SVGS[catId] || `<span style="font-size:11px">${escHtml(cat?.icon || '')}</span>`;
-    catLabelEl.innerHTML = `${svgIcon} ${escHtml(catLabel)}`;
-    catLabelEl.style.color = 'var(--cat-accent)';
-  }
-
-  const badgesEl = document.getElementById('modal-header-badges');
-  if (badgesEl) {
-    badgesEl.innerHTML = '';
-    if (cmd.is_subcommand) {
-      const b = document.createElement('span');
-      b.className = 'modal-hbadge sub';
-      b.textContent = cmd.group ? `sub of .${cmd.group}` : 'subcommand';
-      badgesEl.appendChild(b);
-    } else if (cmd.has_subcommands || (cmd.subcommands && cmd.subcommands.length)) {
-      const b = document.createElement('span');
-      b.className = 'modal-hbadge parent';
-      b.textContent = `${cmd.subcommands ? cmd.subcommands.length : ''} subcommands`;
-      badgesEl.appendChild(b);
-    }
-
-    const tier = cmd.perm_tier || (cmd.owner || cat?.owner ? 'creator' : cmd.staff || cat?.staff ? 'whitelist' : (cmd.admin || cat?.admin) ? 'admin' : 'public');
-    if (tier !== 'public') {
-      const b = document.createElement('span');
-      b.className = `modal-hbadge perm-${tier === 'creator' ? 'creator' : tier === 'guild_owner' ? 'guild-owner' : tier === 'whitelist' ? 'whitelist' : 'admin'}`;
-      b.textContent = tier === 'creator' ? '♚ creator' : tier === 'guild_owner' ? '👑 owner' : tier === 'whitelist' ? '✦ whitelist' : '⚔ admin';
-      badgesEl.appendChild(b);
-    }
-  }
-
-  const titleEl = document.getElementById('modal-title');
-  if (titleEl) titleEl.textContent = '.' + cmd.name;
-  const descEl = document.getElementById('modal-desc');
-  if (descEl) descEl.textContent = cmd.description || '—';
-
-  const usageEl = document.getElementById('modal-usage');
-  if (usageEl) {
-    usageEl.innerHTML = renderUsage(cmd.usage);
-    usageEl.style.color = 'var(--cat-accent)';
-  }
-
-  const paramsWrap = document.getElementById('modal-params-wrap');
-  const paramsContainer = document.getElementById('modal-params');
-  const params = (cmd.params || []).filter(p => p.name);
-  if (params.length && paramsWrap && paramsContainer) {
-    paramsWrap.style.display = '';
-    paramsContainer.innerHTML = '';
-    paramsContainer.style.setProperty('--cat-accent', col.accent);
-    params.forEach(p => {
-      const row = document.createElement('div');
-      row.className = 'modal-param-row';
-      const req = p.required === true ? true : p.required === false ? false : null;
-      const reqBadge = req === true ? `<span class="param-req required">required</span>` : req === false ? `<span class="param-req optional">optional</span>` : '';
-      const typeStr = p.type ? p.type.replace('discord.', '') : '';
-      row.innerHTML = `
-        <span class="param-name">${escHtml(p.name)}</span>
-        ${typeStr ? `<span class="param-type">${escHtml(typeStr)}</span>` : ''}
-        ${reqBadge}
-        <span class="param-desc">${escHtml(p.desc || '—')}</span>
-      `;
-      paramsContainer.appendChild(row);
-    });
-  } else if (paramsWrap) {
-    paramsWrap.style.display = 'none';
-  }
-
-  const aliasesWrap = document.getElementById('modal-aliases-wrap');
-  const aliasesContainer = document.getElementById('modal-aliases');
-  if (cmd.aliases && cmd.aliases.length && aliasesWrap && aliasesContainer) {
-    aliasesWrap.style.display = '';
-    aliasesContainer.innerHTML = '';
-    cmd.aliases.forEach(a => {
-      const tag = document.createElement('span');
-      tag.className = 'modal-alias-tag';
-      tag.textContent = `.${a}`;
-      tag.addEventListener('click', () => {
-        navigator.clipboard.writeText(`.${a}`).then(() => {
-          tag.classList.add('copied-tag');
-          showToast(`Copied .${a}`);
-          setTimeout(() => tag.classList.remove('copied-tag'), 1500);
-        });
-      });
-      aliasesContainer.appendChild(tag);
-    });
-  } else if (aliasesWrap) {
-    aliasesWrap.style.display = 'none';
-  }
-
-  const exWrap = document.getElementById('modal-examples-wrap');
-  const exList = document.getElementById('modal-examples');
-  if (cmd.examples && cmd.examples.length && exWrap && exList) {
-    exWrap.style.display = '';
-    exList.innerHTML = '';
-    cmd.examples.forEach(ex => {
-      const item = document.createElement('div');
-      item.className = 'modal-example';
-      item.innerHTML = `<span>${escHtml(ex)}</span><span class="modal-example-copy">copy</span>`;
-      item.addEventListener('click', () => {
-        navigator.clipboard.writeText(ex).then(() => {
-          item.classList.add('copied-ex');
-          showToast('Example copied!');
-          setTimeout(() => item.classList.remove('copied-ex'), 1500);
-        });
-      });
-      exList.appendChild(item);
-    });
-  } else if (exWrap) {
-    exWrap.style.display = 'none';
-  }
-
-  const permEl = document.getElementById('modal-perm');
-  if (permEl) {
-    const tier = cmd.perm_tier || (cmd.owner || cat?.owner ? 'creator' : cmd.staff || cat?.staff ? 'whitelist' : (cmd.admin || cat?.admin) ? 'admin' : 'public');
-    permEl.innerHTML = `<span class="cat-perm perm-${tier === 'creator' ? 'creator' : tier === 'guild_owner' ? 'guild-owner' : tier === 'whitelist' ? 'whitelist' : tier === 'admin' ? 'admin' : 'public'}">${tier === 'public' ? 'Everyone (Public)' : tier}</span>`;
-  }
-
-  const noteEl = document.getElementById('modal-note');
-  if (noteEl) {
-    if (cmd.note) {
-      noteEl.style.display = 'flex';
-      noteEl.innerHTML = `<span class="modal-note-icon">ℹ</span><span>${escHtml(cmd.note)}</span>`;
-    } else {
-      noteEl.style.display = 'none';
-      noteEl.innerHTML = '';
-    }
-  }
-
-  const subWrap = document.getElementById('modal-subcmds-wrap');
-  const subList = document.getElementById('modal-subcmds');
-  const subcmds = cmd.subcommands || [];
-  if (subcmds.length && subWrap && subList) {
-    subWrap.style.display = '';
-    subList.innerHTML = '';
-    subcmds.forEach(sub => {
-      const row = document.createElement('div');
-      row.className = 'modal-sub-row';
-      row.innerHTML = `
-        <span class="modal-sub-name">.${escHtml(sub.name)}</span>
-        <span class="modal-sub-desc">${escHtml(sub.description || '—')}</span>
-      `;
-      row.addEventListener('click', () => {
-        openModal(sub, catId, catLabel);
-      });
-      subList.appendChild(row);
-    });
-  } else if (subWrap) {
-    subWrap.style.display = 'none';
-  }
-
-  const copyUsageBtn = document.getElementById('modal-copy-btn');
-  if (copyUsageBtn) {
-    copyUsageBtn.onclick = () => {
-      const rawUsage = (cmd.usage || '').replace(/`/g, '').trim().split(' · ')[0].trim();
-      navigator.clipboard.writeText(rawUsage).then(() => {
-        copyUsageBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24"><use href="#icon-check"/></svg> Copied!`;
-        copyUsageBtn.classList.add('done');
-        showToast(`Copied ${rawUsage}`);
-        setTimeout(() => {
-          copyUsageBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Command`;
-          copyUsageBtn.classList.remove('done');
-        }, 1600);
-      });
-    };
-  }
-
-  if (overlay) overlay.classList.add('open');
-  modalOpen = true;
-}
-
-function closeModal() {
-  const overlay = document.getElementById('modal-overlay');
-  if (overlay) overlay.classList.remove('open');
-  modalOpen = false;
-  currentModalCmd = null;
-  if (location.hash.includes('#cmd=')) {
-    const baseHash = location.hash.split('#cmd=')[0] || '#/commands';
-    history.replaceState(null, '', location.pathname + location.search + baseHash);
-  }
-}
-
-/* ── DATA HELPERS (Multi-Token Search Ready for 1,000+ Commands) ── */
-function catCount(catId) {
-  if (!allData || !allData.categories) return 0;
-  if (catId === 'all') return allData.total_commands || 0;
-  const cat = allData.categories[catId];
-  if (!cat) return 0;
-  return Object.values(cat.sections).reduce((n, cmds) => n + cmds.length, 0);
-}
-
-function passesFilter(cmd, catOwner, catStaff, catAdmin) {
-  const tier = cmd.perm_tier || (cmd.owner || catOwner ? 'creator' : cmd.staff || catStaff ? 'whitelist' : (cmd.admin || catAdmin) ? 'admin' : 'public');
-  if (activeFilter === 'admin' || activeFilter === 'owner') return tier === 'admin' || tier === 'creator' || tier === 'guild_owner';
-  if (activeFilter === 'staff' || activeFilter === 'whitelist') return tier === 'whitelist';
-  if (activeFilter === 'public') return tier === 'public';
-  return true;
-}
-
-function matchesSearch(cmd) {
-  if (!searchQuery) return true;
-  const idx = cmd._searchIndex || '';
-  const tokens = searchQuery.split(/\s+/).filter(Boolean);
-  for (let i = 0; i < tokens.length; i++) {
-    if (!idx.includes(tokens[i])) return false;
-  }
-  return true;
-}
-
-/* ── HIGHLIGHT ── */
-function highlight(text, query) {
-  if (!query) return escHtml(text);
-  const firstToken = query.split(/\s+/)[0];
-  if (!firstToken) return escHtml(text);
-  const escaped = firstToken.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return escHtml(text).replace(new RegExp(`(${escaped})`, 'gi'), '<span class="hl">$1</span>');
-}
-
-/* ── USAGE RENDERER ── */
-function renderSingleToken(token) {
-  const s = token.replace(/^`|`$/g, '').trim();
-  if (!s.startsWith('.')) return escHtml(s);
-  const sp = s.indexOf(' ');
-  if (sp === -1) return `<span class="u-prefix">.</span><span class="u-name">${escHtml(s.slice(1))}</span>`;
-  return `<span class="u-prefix">.</span><span class="u-name">${escHtml(s.slice(1, sp))}</span><span class="u-args">${escHtml(s.slice(sp))}</span>`;
-}
-function renderUsage(raw) {
-  if (!raw) return '';
-  if (raw.includes(' · '))
-    return raw.split(' · ').map(p => renderSingleToken(p.trim())).join('<span class="u-sep"> · </span>');
-  return renderSingleToken(raw);
-}
-
-/* ── ONE-TIME DOM BUILD ── */
-function buildDOM() {
-  const content = document.getElementById('content');
-  if (!content || !allData || !allData.categories) return;
-  content.innerHTML = '';
-  allCardRecords = [];
-  allSecWraps = [];
-  allCatSections = [];
-
-  const frag = document.createDocumentFragment();
-
-  getOrderedCats(allData.categories).forEach(catId => {
-    const cat = allData.categories[catId];
-    if (!cat) return;
-    const catOwner = cat.owner;
-    const catStaff = cat.staff;
-    const catAdmin = cat.admin;
-    const col = CAT_COLORS[catId] || CAT_COLORS.utility;
-
-    const secNodes = [];
-
-    getOrderedSections(catId, cat.sections).forEach(([secName, cmds]) => {
-      if (!cmds.length) return;
-
-      const secWrap = document.createElement('div');
-      secWrap.className = 'sec-wrap';
-      const label = document.createElement('div');
-      label.className = 'sec-label';
-      label.innerHTML = `${escHtml(secName)}<span class="sec-collapse-icon">▾</span>`;
-      secWrap.appendChild(label);
-
-      const secContent = document.createElement('div');
-      secContent.className = 'sec-content';
-      const grid = document.createElement('div');
-      grid.className = 'cmd-grid';
-
-      cmds.forEach((cmd, i) => {
-        const card = buildCard(cmd, cat, catOwner, catStaff, catAdmin, col, catId, i);
-        grid.appendChild(card);
-
-        allCardRecords.push({
-          cardEl: card,
-          descEl: card.querySelector('.cmd-desc'),
-          rawDesc: cmd.description || '',
-          cmd,
-          catId,
-          catLabel: cat.label,
-          catOwner,
-          catStaff,
-          catAdmin,
-          secWrapEl: secWrap,
-          catSecEl: null,
-          isHighlighted: false
-        });
-      });
-
-      secContent.appendChild(grid);
-      secWrap.appendChild(secContent);
-      secNodes.push(secWrap);
-      allSecWraps.push(secWrap);
-    });
-
-    const section = document.createElement('div');
-    section.className = 'cat-section' + (collapsedCats.has(catId) ? ' collapsed' : '');
-    section.id = 'cat-' + catId;
-
-    let permBadge = '';
-    if (catOwner)      permBadge = `<span class="cat-perm perm-owner">owner only</span>`;
-    else if (catStaff) permBadge = `<span class="cat-perm perm-staff">whitelist</span>`;
-    else if (catAdmin) permBadge = `<span class="cat-perm perm-admin">admin only</span>`;
-
-    const hdr = document.createElement('div');
-    hdr.className = 'cat-header';
-    hdr.style.setProperty('--cat-accent', col.accent);
-    hdr.style.setProperty('--cat-glow', col.glow);
-    hdr.style.setProperty('--cat-border', col.border);
-    hdr.style.setProperty('--cat-bg', col.bg);
-    const svgIcon = CAT_SVGS[catId] || `<span style="font-size:16px">${escHtml(cat.icon)}</span>`;
-    hdr.innerHTML = `
-      <div class="cat-icon-wrap">${svgIcon}</div>
-      <div class="cat-name-group">
-        <span class="cat-title" style="color:${col.accent}">${escHtml(cat.label)}</span>
-        ${cat.desc ? `<span class="cat-desc">${escHtml(cat.desc)}</span>` : ''}
-      </div>
-      <div class="cat-meta">
-        <span class="cat-cmd-count">0 cmds</span>
-        ${permBadge}
-        <span class="cat-collapse-arrow">▾</span>
-      </div>
-    `;
-
-    section.appendChild(hdr);
-    secNodes.forEach(n => section.appendChild(n));
-    frag.appendChild(section);
-
-    allCatSections.push({
-      catSecEl: section,
-      catId,
-      countEl: hdr.querySelector('.cat-cmd-count')
-    });
-  });
-
-  allCatSections.forEach(({ catSecEl, catId }) => {
-    allCardRecords.forEach(rec => {
-      if (rec.catId === catId) rec.catSecEl = catSecEl;
-    });
-  });
-
-  content.appendChild(frag);
-}
-
-function buildCard(cmd, cat, catOwner, catStaff, catAdmin, col, catId) {
-  const tier = cmd.perm_tier || (cmd.owner || catOwner ? 'creator' : cmd.staff || catStaff ? 'whitelist' : (cmd.admin || catAdmin) ? 'admin' : 'public');
-  let badge = '';
-  if (tier === 'creator') badge = `<span class="cmd-badge perm-creator">♚ creator</span>`;
-  else if (tier === 'guild_owner') badge = `<span class="cmd-badge perm-guild-owner">👑 owner</span>`;
-  else if (tier === 'whitelist') badge = `<span class="cmd-badge perm-whitelist">✦ whitelist</span>`;
-  else if (tier === 'admin') badge = `<span class="cmd-badge perm-admin">⚔ admin</span>`;
-
-  let structBadge = '';
-  if (cmd.is_subcommand) structBadge = `<span class="cmd-sub-badge">sub</span>`;
-  else if (cmd.has_subcommands || (cmd.subcommands && cmd.subcommands.length)) structBadge = `<span class="cmd-parent-badge">+ subs</span>`;
-  const aliases = (cmd.aliases || []).slice(0, 3)
-    .map(a => `<span class="alias-tag">.${escHtml(a)}</span>`).join('');
-
-  const card = document.createElement('div');
-  card.className = 'cmd-card';
-  card.style.setProperty('--cat-accent', col.accent);
-  card.style.setProperty('--cat-border', col.border);
-  card.style.setProperty('--cat-bg', col.bg);
-  card.style.setProperty('--cat-glow', col.glow);
-  card.tabIndex = -1;
-  card._cmdData = { cmd, catId, catLabel: cat.label };
-
-  const usageHtml = renderUsage(cmd.usage);
-  const descHtml = escHtml(cmd.description || '');
-
-  card.innerHTML = `
-    <div class="cmd-usage">${usageHtml}</div>
-    <div class="cmd-desc">${descHtml}</div>
-    <div class="cmd-footer">
-      ${badge}${structBadge}${aliases}
-      <span class="cmd-footer-spacer"></span>
-      <span class="copy-btn" data-copy-btn>
-        <svg width="11" height="11" viewBox="0 0 24 24"><use href="#icon-copy"/></svg>
-        copy
-      </span>
-      <button class="info-btn" data-info-btn aria-label="View details" title="View command details">
-        <svg width="13" height="13" viewBox="0 0 24 24"><use href="#icon-info"/></svg>
-      </button>
-    </div>
-  `;
-
-  return card;
-}
-
-/* ── FAST FILTERING & SEARCH ── */
-function applyFilterAndSearch() {
-  const isSearchChanged = (searchQuery !== prevHighlightedSearch);
-  let totalRendered = 0;
-  visibleCards = [];
-
-  const catVisibility = new Map();
-  const secVisibility = new Map();
-
-  allCardRecords.forEach(rec => {
-    const isCatActive = (activeCat === 'all' || activeCat === rec.catId);
-    const passes = isCatActive && passesFilter(rec.cmd, rec.catOwner, rec.catStaff, rec.catAdmin) && matchesSearch(rec.cmd);
-
-    if (passes) {
-      rec.cardEl.hidden = false;
-      visibleCards.push(rec.cardEl);
-      totalRendered++;
-
-      if (isSearchChanged) {
-        if (searchQuery) {
-          rec.descEl.innerHTML = highlight(rec.rawDesc, searchQuery);
-          rec.isHighlighted = true;
-        } else if (rec.isHighlighted) {
-          rec.descEl.textContent = rec.rawDesc;
-          rec.isHighlighted = false;
-        }
-      }
-
-      secVisibility.set(rec.secWrapEl, (secVisibility.get(rec.secWrapEl) || 0) + 1);
-      catVisibility.set(rec.catSecEl, (catVisibility.get(rec.catSecEl) || 0) + 1);
-    } else {
-      rec.cardEl.hidden = true;
-      if (!searchQuery && rec.isHighlighted) {
-        rec.descEl.textContent = rec.rawDesc;
-        rec.isHighlighted = false;
-      }
-    }
-  });
-
-  prevHighlightedSearch = searchQuery;
-
-  allSecWraps.forEach(secWrap => {
-    const count = secVisibility.get(secWrap) || 0;
-    secWrap.hidden = (count === 0);
-  });
-
-  allCatSections.forEach(({ catSecEl, catId, countEl }) => {
-    const isCatActive = (activeCat === 'all' || activeCat === catId);
-    const count = catVisibility.get(catSecEl) || 0;
-    if (!isCatActive || count === 0) {
-      catSecEl.hidden = true;
-    } else {
-      catSecEl.hidden = false;
-      if (searchQuery && catSecEl.classList.contains('collapsed')) {
-        catSecEl.classList.remove('collapsed');
-      }
-      if (countEl) {
-        countEl.textContent = `${count} cmd${count !== 1 ? 's' : ''}`;
-      }
-    }
-  });
-
-  const empty = (totalRendered === 0);
-  const noResults = document.getElementById('no-results');
-  if (noResults) {
-    noResults.classList.toggle('show', empty);
-    if (empty) {
-      const qEl = document.getElementById('no-results-query');
-      if (qEl) qEl.textContent = `"${searchQuery || (activeFilter !== 'all' ? activeFilter : 'this filter')}"`;
-    }
-  }
-
-  const countEl = document.getElementById('search-count');
-  if (countEl) {
-    if (searchQuery) {
-      countEl.textContent = totalRendered + ' match' + (totalRendered !== 1 ? 'es' : '');
-      countEl.classList.add('visible');
-    } else {
-      countEl.textContent = '';
-      countEl.classList.remove('visible');
-    }
-  }
-
-  const nrClearBtn = document.getElementById('nr-clear-btn');
-  if (nrClearBtn) {
-    nrClearBtn.onclick = () => {
-      activeFilter = 'all'; activeCat = 'all'; searchQuery = '';
-      const s = document.getElementById('search');
-      if (s) s.value = '';
-      const sc = document.getElementById('search-clear');
-      if (sc) sc.classList.remove('visible');
-      const cnt = document.getElementById('search-count');
-      if (cnt) cnt.textContent = '';
-      document.querySelectorAll('.nav-pill').forEach(b => {
-        const isAll = b.dataset.cat === 'all' || b.dataset.filter === 'all';
-        b.classList.toggle('active', isAll);
-      });
-      syncURL();
-      applyFilterAndSearch();
-    };
-  }
-
-  kbFocusedIdx = -1;
-  renderRecentSearches();
-}
-
-/* ── EVENT DELEGATION ── */
-let touchStartX = 0;
-let touchStartY = 0;
-let longPressTimer = null;
-let longPressTriggered = false;
-
-function setupContentDelegation() {
-  const content = document.getElementById('content');
-  if (!content) return;
-
-  content.addEventListener('click', (e) => {
-    if (longPressTriggered) {
-      longPressTriggered = false;
-      e.preventDefault();
-      e.stopPropagation();
-      return;
-    }
-
-    const catHdr = e.target.closest('.cat-header');
-    if (catHdr) {
-      const catSec = catHdr.closest('.cat-section');
-      if (catSec) {
-        const catId = catSec.id.replace('cat-', '');
-        catSec.classList.toggle('collapsed');
-        if (catSec.classList.contains('collapsed')) collapsedCats.add(catId);
-        else collapsedCats.delete(catId);
-        localStorage.setItem(STORAGE_KEYS.collapsed, JSON.stringify([...collapsedCats]));
-      }
-      return;
-    }
-
-    const secLbl = e.target.closest('.sec-label');
-    if (secLbl) {
-      const secWrap = secLbl.closest('.sec-wrap');
-      if (secWrap) secWrap.classList.toggle('collapsed');
-      return;
-    }
-
-    const infoBtn = e.target.closest('[data-info-btn]');
-    if (infoBtn) {
-      e.stopPropagation();
-      const card = infoBtn.closest('.cmd-card');
-      if (card && card._cmdData) {
-        openModal(card._cmdData.cmd, card._cmdData.catId, card._cmdData.catLabel);
-      }
-      return;
-    }
-
-    const card = e.target.closest('.cmd-card');
-    if (card && card._cmdData) {
-      if (e.shiftKey) {
-        e.preventDefault();
-        openModal(card._cmdData.cmd, card._cmdData.catId, card._cmdData.catLabel);
-      } else {
-        copyCmd(card, card._cmdData.cmd.usage, e);
-      }
-    }
-  });
-
-  content.addEventListener('touchstart', (e) => {
-    const card = e.target.closest('.cmd-card');
-    if (!card || e.target.closest('[data-info-btn]')) return;
-    longPressTriggered = false;
-    const touch = e.touches[0];
-    touchStartX = touch.clientX;
-    touchStartY = touch.clientY;
-
-    clearTimeout(longPressTimer);
-    longPressTimer = setTimeout(() => {
-      longPressTriggered = true;
-      if (card._cmdData) {
-        openModal(card._cmdData.cmd, card._cmdData.catId, card._cmdData.catLabel);
-      }
-    }, 480);
-  }, { passive: true });
-
-  content.addEventListener('touchmove', (e) => {
-    if (!longPressTimer) return;
-    const touch = e.touches[0];
-    if (Math.abs(touch.clientX - touchStartX) > 10 || Math.abs(touch.clientY - touchStartY) > 10) {
-      clearTimeout(longPressTimer);
-      longPressTimer = null;
-    }
-  }, { passive: true });
-
-  content.addEventListener('touchend', () => {
-    if (longPressTimer) {
-      clearTimeout(longPressTimer);
-      longPressTimer = null;
-    }
-  }, { passive: true });
-}
-
-/* ── COPY ── */
-function copyCmd(card, usage, e) {
-  const text = (usage || '').replace(/`/g, '').trim().split(' · ')[0].trim();
-  navigator.clipboard.writeText(text).then(() => {
-    if (e && e.clientX) {
-      const rect = card.getBoundingClientRect();
-      const ripple = document.createElement('span');
-      ripple.className = 'ripple';
-      const size = Math.max(card.offsetWidth, card.offsetHeight) * 1.5;
-      ripple.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px;`;
-      card.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 550);
-    }
-    card.classList.add('copied');
-    const btn = card.querySelector('[data-copy-btn]');
-    if (btn) {
-      btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24"><use href="#icon-check"/></svg> copied`;
-      btn.classList.add('done');
-    }
-    showToast(`Copied ${text}`);
-    setTimeout(() => {
-      card.classList.remove('copied');
-      if (btn) {
-        btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24"><use href="#icon-copy"/></svg> copy`;
-        btn.classList.remove('done');
-      }
-    }, 1600);
-  });
-}
-
-/* ── TOAST ── */
-let toastTimer = null;
-function showToast(msg) {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-  toast.innerHTML = `<span class="toast-icon"><svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-check"/></svg></span><span>${escHtml(msg)}</span>`;
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
-}
-
-/* ── SCROLL TO TOP & FLOATING NAV ── */
-function setupScrollTop() {
-  const btn = document.getElementById('scroll-top');
-  const nav = document.getElementById('nav');
-  if (btn) {
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  }
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        if (btn) btn.classList.toggle('show', y > 500);
-        if (nav) nav.classList.toggle('scrolled', y > 24);
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-}
-
-function escHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-/* ── HAMBURGER MENU ── */
-(function () {
-  const btn = document.getElementById('nav-hamburger');
-  const menu = document.getElementById('nav-menu');
-  if (!btn || !menu) return;
-  const toggle = (open) => {
-    const willOpen = open ?? !btn.classList.contains('open');
-    btn.classList.toggle('open', willOpen);
-    menu.classList.toggle('open', willOpen);
-    btn.setAttribute('aria-expanded', willOpen);
-  };
-  btn.addEventListener('click', () => toggle());
-  menu.querySelectorAll('.nav-menu-link').forEach(a => a.addEventListener('click', () => toggle(false)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
-})();
-
-/* ── ANGELIC 4-POINT STARFIELD & SHOOTING STARS (Mobile-Optimized, Throttled) ── */
-(function () {
-  const cvs = document.getElementById('star-canvas');
-  if (!cvs) return;
-  const ctx = cvs.getContext('2d');
-  let stars = [], W, H, isMobile = false;
-  let shootingStar = null;
-
-  function resize() {
-    W = cvs.width  = window.innerWidth;
-    H = cvs.height = window.innerHeight;
-    isMobile = W < 768;
-    const density = isMobile ? 16000 : 9000;
-    const n = Math.min(isMobile ? 45 : 95, Math.floor(W * H / density));
-    stars = Array.from({ length: n }, (_, idx) => ({
-      x:  Math.random() * W,
-      y:  Math.random() * H,
-      r:  Math.random() * 1.1 + 0.3,
-      a:  Math.random() * 0.55 + 0.15,
-      sp: Math.random() * 0.025 + 0.008,
-      ph: Math.random() * Math.PI * 2,
-      sparkle: idx % 6 === 0 /* Every 6th star is a 4-point angelic cross star */
-    }));
-  }
-
-  function drawFourPointStar(x, y, radius, alpha) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.beginPath();
-    const outer = radius * 3.2;
-    const inner = radius * 0.55;
-    for (let i = 0; i < 4; i++) {
-      const angle = (i * Math.PI) / 2;
-      ctx.lineTo(Math.cos(angle) * outer, Math.sin(angle) * outer);
-      const midAngle = angle + Math.PI / 4;
-      ctx.lineTo(Math.cos(midAngle) * inner, Math.sin(midAngle) * inner);
-    }
-    ctx.closePath();
-    ctx.fillStyle = `rgba(248, 250, 252, ${alpha.toFixed(3)})`;
-    ctx.fill();
-    ctx.restore();
-  }
-
-  let t = 0;
-  let running = true;
-  let lastFrame = 0;
-  document.addEventListener('visibilitychange', () => {
-    running = !document.hidden;
-    if (running) requestAnimationFrame(draw);
-  });
-
-  function draw(now) {
-    if (!running) return;
-    requestAnimationFrame(draw);
-    /* Cap frame rate at ~28fps on desktop & ~22fps on mobile for zero battery/scroll impact */
-    if (now - lastFrame < (isMobile ? 45 : 34)) return;
-    lastFrame = now;
-    ctx.clearRect(0, 0, W, H);
-    t++;
-
-    for (const s of stars) {
-      const a = s.a * (0.4 + 0.6 * Math.sin(s.ph + t * s.sp));
-      if (s.sparkle) {
-        drawFourPointStar(s.x, s.y, s.r, a);
-      } else {
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, 6.2832);
-        ctx.fillStyle = `rgba(226, 232, 240, ${a.toFixed(3)})`;
-        ctx.fill();
-      }
-    }
-
-    /* Occasional silver shooting star on desktop */
-    if (!isMobile) {
-      if (!shootingStar && Math.random() < 0.008) {
-        shootingStar = {
-          x: Math.random() * W * 0.8 + W * 0.1,
-          y: Math.random() * H * 0.35,
-          vx: 9 + Math.random() * 5,
-          vy: 4 + Math.random() * 3,
-          len: 75 + Math.random() * 45,
-          life: 0,
-          maxLife: 28
-        };
-      }
-      if (shootingStar) {
-        shootingStar.x += shootingStar.vx;
-        shootingStar.y += shootingStar.vy;
-        shootingStar.life++;
-        const progress = shootingStar.life / shootingStar.maxLife;
-        const opacity = Math.sin(progress * Math.PI) * 0.75;
-        const grad = ctx.createLinearGradient(
-          shootingStar.x, shootingStar.y,
-          shootingStar.x - shootingStar.vx * 5, shootingStar.y - shootingStar.vy * 5
-        );
-        grad.addColorStop(0, `rgba(255,255,255,${opacity.toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.moveTo(shootingStar.x, shootingStar.y);
-        ctx.lineTo(shootingStar.x - shootingStar.vx * 5, shootingStar.y - shootingStar.vy * 5);
-        ctx.stroke();
-        if (shootingStar.life >= shootingStar.maxLife) shootingStar = null;
-      }
-    }
-  }
-  window.addEventListener('resize', resize, { passive: true });
-  resize();
-  requestAnimationFrame(draw);
-})();
-
-/* ── LIVE SYNCED LYRIC CYCLER IN HERO SHOWCASE ── */
-(function () {
-  const lyricEl = document.getElementById('live-lyric-line');
-  const barEl = document.getElementById('live-lyric-bar');
-  if (!lyricEl || !barEl) return;
-  const lines = [
-    { text: '♪ "Oh, baby, where are you now when I need you most?"', pct: '38%' },
-    { text: '♪ "I\'d give it all just to hold you close..."', pct: '56%' },
-    { text: '♪ "Sorry that I broke your heart, your heart..."', pct: '74%' },
-    { text: '♪ "Thought I almost died in my dream again..."', pct: '89%' }
-  ];
-  let idx = 0;
-  setInterval(() => {
-    if (document.hidden) return;
-    idx = (idx + 1) % lines.length;
-    lyricEl.style.opacity = '0';
-    lyricEl.style.transform = 'translateY(3px)';
-    setTimeout(() => {
-      lyricEl.textContent = lines[idx].text;
-      barEl.style.width = lines[idx].pct;
-      lyricEl.style.opacity = '1';
-      lyricEl.style.transform = 'translateY(0)';
-    }, 220);
-  }, 3800);
-})();
-
-/* ── SPA ROUTER ── */
-function handleRoute() {
-  const hash = window.location.hash || '#/';
-  const homeView = document.getElementById('home-view');
-  const commandsView = document.getElementById('commands-view');
-  const linkHome = document.getElementById('nav-link-home');
-  const linkCommands = document.getElementById('nav-link-commands');
-  
-  if (hash.includes('#/commands') || hash.startsWith('#cmd=')) {
-    if (homeView) homeView.style.display = 'none';
-    if (commandsView) commandsView.style.display = 'block';
-    
-    if (linkCommands) linkCommands.classList.add('active');
-    if (linkHome) linkHome.classList.remove('active');
-    
-    const cmdMatch = hash.match(/#cmd=([^&]+)/);
-    if (cmdMatch) {
-      const name = decodeURIComponent(cmdMatch[1]);
-      openCommandByName(name);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-  } else {
-    if (homeView) homeView.style.display = 'block';
-    if (commandsView) commandsView.style.display = 'none';
-    
-    if (linkHome) linkHome.classList.add('active');
-    if (linkCommands) linkCommands.classList.remove('active');
-    
-    if (window.drawWaveCanvas) window.drawWaveCanvas();
-  }
-}
-window.addEventListener('hashchange', handleRoute);
-
-/* ── SILVER & SERAPH WAVE CANVAS ── */
-(function () {
-  const cvs = document.getElementById('wave-cvs');
-  if (!cvs) return;
-  const ctx = cvs.getContext('2d');
-  function draw() {
-    const W = cvs.offsetWidth, H = cvs.offsetHeight;
-    if (!W || !H) return;
-    cvs.width = W; cvs.height = H;
-    ctx.clearRect(0, 0, W, H);
-    const waves = [
-      { amp: 32, freq: 0.0074, y0: H * 0.42, op: 0.34, sp: 7,  r: 1.2, col: '241,245,249' },
-      { amp: 22, freq: 0.0088, y0: H * 0.56, op: 0.18, sp: 9,  r: 0.9, col: '203,213,225' },
-      { amp: 14, freq: 0.0102, y0: H * 0.68, op: 0.12, sp: 12, r: 0.7, col: '244,63,94' },
-    ];
-    const edgeFrac = 0.12;
-    for (const w of waves) {
-      for (let x = 0; x <= W; x += w.sp) {
-        const y  = w.y0 + Math.sin(x * w.freq) * w.amp;
-        const ef = Math.min(x / (W * edgeFrac), 1) * Math.min((W - x) / (W * edgeFrac), 1);
-        ctx.beginPath(); ctx.arc(x, y, w.r, 0, 6.2832);
-        ctx.fillStyle = `rgba(${w.col},${(w.op * ef).toFixed(3)})`; ctx.fill();
-      }
-    }
-  }
-  window.drawWaveCanvas = draw;
-  window.addEventListener('resize', draw, { passive: true });
-  draw();
-})();
-
-/* ── MARQUEE TAGS ── */
-(function () {
-  const tags = [
-    'Server Themes & Fonts','AI & Image Gen','Neural Voice TTS','Embed Builder',
-    'Music & Synced Lyrics','Leveling & XP','Moderation & Bait Traps',
-    'Fun & Minigames','Utility Tools','Auto Responses','Server Backups',
-    'Profiles & RPC','Reaction Leaderboards','Vanity & Stats',
-  ];
-  const el = document.getElementById('mq');
-  if (!el) return;
-  [...tags, ...tags].forEach(t => {
-    const s = document.createElement('span');
-    s.className = 'mq-tag';
-    s.innerHTML = `<span class="mq-dot">✦</span>${t}`;
-    el.appendChild(s);
-  });
-})();
-
-/* ── SCROLL REVEAL ── */
-(function () {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
-  setTimeout(() => document.querySelectorAll('.hero .rv').forEach(el => el.classList.add('on')), 60);
-})();
-
-/* ── FEATURE CARD STAGGER REVEAL ── */
-(function () {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const d = parseInt(e.target.dataset.delay || 0) * 65;
-      setTimeout(() => e.target.classList.add('visible'), d);
-      obs.unobserve(e.target);
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.f-card').forEach(c => obs.observe(c));
-})();
-
-/* ── COUNTER ANIMATION ── */
-(function () {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      obs.unobserve(e.target);
-      const el  = e.target;
-      const end = parseInt(el.dataset.count) || 0;
-      const suf = el.dataset.suf || '';
-      const dur = 1100, t0 = performance.now();
-      const step = now => {
-        const p = Math.min((now - t0) / dur, 1);
-        el.innerHTML = Math.round((1 - Math.pow(1-p, 3)) * end) + (suf ? `<sup>${suf}</sup>` : '');
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('[data-count]').forEach(el => obs.observe(el));
-})();
-
-loadData();
-</script>
+<script type="module" src="assets/js/app.js?v=3"></script>
 </body>
 </html>
