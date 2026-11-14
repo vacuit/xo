@@ -293,7 +293,7 @@
             "staff": false,
             "perm_tier": "admin",
             "discord_perms": [
-              "manage_guild"
+              "administrator"
             ],
             "examples": [
               ".counting config"
@@ -324,7 +324,7 @@
             "staff": false,
             "perm_tier": "admin",
             "discord_perms": [
-              "manage_guild"
+              "administrator"
             ],
             "examples": [
               ".counting config",
@@ -360,18 +360,6 @@
                 ]
               },
               {
-                "name": "top",
-                "qualified_name": "counting top",
-                "usage": "`.counting top`",
-                "description": "shows leaderboard of top counters in the server",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".counting top"
-                ]
-              },
-              {
                 "name": "off",
                 "qualified_name": "counting off",
                 "usage": "`.counting off`",
@@ -381,6 +369,18 @@
                 "params": [],
                 "examples": [
                   ".counting off"
+                ]
+              },
+              {
+                "name": "top",
+                "qualified_name": "counting top",
+                "usage": "`.counting top`",
+                "description": "shows leaderboard of top counters in the server",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".counting top"
                 ]
               }
             ],
@@ -676,7 +676,7 @@
             "staff": false,
             "perm_tier": "admin",
             "discord_perms": [
-              "manage_guild"
+              "administrator"
             ],
             "examples": [
               ".counting off"
@@ -915,7 +915,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -952,7 +952,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -989,7 +989,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1026,7 +1026,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1063,7 +1063,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1100,7 +1100,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1137,7 +1137,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1174,7 +1174,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1290,7 +1290,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1361,7 +1361,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1398,7 +1398,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1435,7 +1435,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1537,7 +1537,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1648,7 +1648,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1833,7 +1833,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1870,7 +1870,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1907,7 +1907,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1944,7 +1944,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -1981,7 +1981,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2018,7 +2018,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2055,7 +2055,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2092,7 +2092,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2129,7 +2129,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2166,7 +2166,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2402,7 +2402,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2439,7 +2439,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2476,7 +2476,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2513,7 +2513,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2647,7 +2647,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2684,7 +2684,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2721,7 +2721,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2758,7 +2758,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2795,7 +2795,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -2994,7 +2994,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3074,7 +3074,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3111,7 +3111,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3148,7 +3148,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3225,7 +3225,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3262,7 +3262,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3299,7 +3299,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3336,7 +3336,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3373,7 +3373,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3488,7 +3488,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3525,7 +3525,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3562,7 +3562,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3599,7 +3599,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3636,7 +3636,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3673,7 +3673,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3819,7 +3819,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3856,7 +3856,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3893,7 +3893,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -3961,7 +3961,7 @@
                 "desc": "Member to direct the action towards. Omit to perform on yourself."
               }
             ],
-            "note": "Anime reaction GIFs via gifukai with nekos.best fallback.",
+            "note": "Anime reaction GIFs via nekos.best with gifukai fallback.",
             "category_id": "fun",
             "section": "Fun",
             "group": null,
@@ -4110,7 +4110,7 @@
           {
             "name": "alias",
             "qualified_name": "alias",
-            "usage": "`.alias <new> <existing>`  ·  `.alias remove <name>`",
+            "usage": ".alias <new> <existing>  ·  .alias remove <name>",
             "usage_parts": {
               "prefix": ".",
               "name": "alias",
@@ -4160,7 +4160,7 @@
           {
             "name": "approve",
             "qualified_name": "approve",
-            "usage": "`.approve [guild_id]`",
+            "usage": ".approve [guild_id]",
             "usage_parts": {
               "prefix": ".",
               "name": "approve",
@@ -4255,6 +4255,18 @@
                 ]
               },
               {
+                "name": "clear",
+                "qualified_name": "auto clear",
+                "usage": "`.auto clear`",
+                "description": "removes all auto-response triggers from this server",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".auto clear"
+                ]
+              },
+              {
                 "name": "list",
                 "qualified_name": "auto list",
                 "usage": "`.auto list`",
@@ -4283,18 +4295,6 @@
                 ],
                 "examples": [
                   ".auto remove hello"
-                ]
-              },
-              {
-                "name": "clear",
-                "qualified_name": "auto clear",
-                "usage": "`.auto clear`",
-                "description": "removes all auto-response triggers from this server",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".auto clear"
                 ]
               }
             ],
@@ -4363,7 +4363,7 @@
           {
             "name": "confess",
             "qualified_name": "confess",
-            "usage": "`.confess set #channel`",
+            "usage": ".confess set #channel",
             "usage_parts": {
               "prefix": ".",
               "name": "confess",
@@ -4594,17 +4594,24 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "weekly",
-                "qualified_name": "digest weekly",
-                "usage": "`.digest weekly`",
-                "description": "generates and previews this week's 7-day server digest card.",
+                "name": "now",
+                "qualified_name": "digest now",
+                "usage": "`.digest now [daily|weekly|monthly]`",
+                "description": "generates and sends an on-demand preview of the server digest card.",
                 "perm_tier": "admin",
-                "aliases": [
-                  "week"
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "timeframe",
+                    "type": "str",
+                    "required": false,
+                    "desc": "daily, weekly (default), or monthly."
+                  }
                 ],
-                "params": [],
                 "examples": [
-                  ".digest weekly"
+                  ".digest now",
+                  ".digest now daily",
+                  ".digest now monthly"
                 ]
               },
               {
@@ -4617,6 +4624,20 @@
                 "params": [],
                 "examples": [
                   ".digest status"
+                ]
+              },
+              {
+                "name": "weekly",
+                "qualified_name": "digest weekly",
+                "usage": "`.digest weekly`",
+                "description": "generates and previews this week's 7-day server digest card.",
+                "perm_tier": "admin",
+                "aliases": [
+                  "week"
+                ],
+                "params": [],
+                "examples": [
+                  ".digest weekly"
                 ]
               },
               {
@@ -4642,27 +4663,6 @@
                   ".digest me",
                   ".digest @user",
                   ".mydigest"
-                ]
-              },
-              {
-                "name": "off",
-                "qualified_name": "digest off",
-                "usage": "`.digest off [daily|weekly|monthly|all]`",
-                "description": "disables scheduled digest cards for a timeframe or all schedules.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "timeframe",
-                    "type": "str",
-                    "required": false,
-                    "desc": "daily, weekly, monthly, or all (default)."
-                  }
-                ],
-                "examples": [
-                  ".digest off",
-                  ".digest off daily",
-                  ".digest off all"
                 ]
               },
               {
@@ -4693,6 +4693,27 @@
                   ".digest set #general",
                   ".digest set #announcements daily",
                   ".digest set #recap monthly"
+                ]
+              },
+              {
+                "name": "off",
+                "qualified_name": "digest off",
+                "usage": "`.digest off [daily|weekly|monthly|all]`",
+                "description": "disables scheduled digest cards for a timeframe or all schedules.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "timeframe",
+                    "type": "str",
+                    "required": false,
+                    "desc": "daily, weekly, monthly, or all (default)."
+                  }
+                ],
+                "examples": [
+                  ".digest off",
+                  ".digest off daily",
+                  ".digest off all"
                 ]
               },
               {
@@ -4734,27 +4755,6 @@
                 "examples": [
                   ".digest monthly"
                 ]
-              },
-              {
-                "name": "now",
-                "qualified_name": "digest now",
-                "usage": "`.digest now [daily|weekly|monthly]`",
-                "description": "generates and sends an on-demand preview of the server digest card.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "timeframe",
-                    "type": "str",
-                    "required": false,
-                    "desc": "daily, weekly (default), or monthly."
-                  }
-                ],
-                "examples": [
-                  ".digest now",
-                  ".digest now daily",
-                  ".digest now monthly"
-                ]
               }
             ],
             "cog_file": "digest.py"
@@ -4762,7 +4762,7 @@
           {
             "name": "disable",
             "qualified_name": "disable",
-            "usage": "`.disable <command>`  ·  `.disable`",
+            "usage": ".disable <command>  ·  .disable",
             "usage_parts": {
               "prefix": ".",
               "name": "disable",
@@ -4799,7 +4799,7 @@
           {
             "name": "enable",
             "qualified_name": "enable",
-            "usage": "`.enable <command>`  ·  `.enable`",
+            "usage": ".enable <command>  ·  .enable",
             "usage_parts": {
               "prefix": ".",
               "name": "enable",
@@ -4835,7 +4835,7 @@
           {
             "name": "ignore",
             "qualified_name": "ignore",
-            "usage": "`.ignore @user`",
+            "usage": ".ignore @user",
             "usage_parts": {
               "prefix": ".",
               "name": "ignore",
@@ -4871,7 +4871,7 @@
           {
             "name": "ignorelist",
             "qualified_name": "ignorelist",
-            "usage": "`.ignorelist`",
+            "usage": ".ignorelist",
             "usage_parts": {
               "prefix": ".",
               "name": "ignorelist",
@@ -4900,7 +4900,7 @@
           {
             "name": "leaveserver",
             "qualified_name": "leaveserver",
-            "usage": "`.leaveserver [guild_id]`",
+            "usage": ".leaveserver [guild_id]",
             "usage_parts": {
               "prefix": ".",
               "name": "leaveserver",
@@ -5039,18 +5039,6 @@
                 ]
               },
               {
-                "name": "off",
-                "qualified_name": "milestone off",
-                "usage": "`.milestone off`",
-                "description": "disables milestone celebration cards in the server.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".milestone off"
-                ]
-              },
-              {
                 "name": "status",
                 "qualified_name": "milestone status",
                 "usage": "`.milestone status`",
@@ -5060,6 +5048,18 @@
                 "params": [],
                 "examples": [
                   ".milestone status"
+                ]
+              },
+              {
+                "name": "off",
+                "qualified_name": "milestone off",
+                "usage": "`.milestone off`",
+                "description": "disables milestone celebration cards in the server.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".milestone off"
                 ]
               }
             ],
@@ -5408,7 +5408,7 @@
           {
             "name": "setcolor",
             "qualified_name": "setcolor",
-            "usage": "`.setcolor #HEX`",
+            "usage": ".setcolor #HEX",
             "usage_parts": {
               "prefix": ".",
               "name": "setcolor",
@@ -5632,6 +5632,26 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "set",
+                "qualified_name": "supreme set",
+                "usage": ".supreme set <@role>",
+                "description": "configures the supreme operator role for this server",
+                "perm_tier": "creator",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "role",
+                    "type": "discord.Role",
+                    "required": true,
+                    "desc": "the role to designate as supreme"
+                  }
+                ],
+                "examples": [
+                  ".supreme set @Staff",
+                  ".supreme set 123456789"
+                ]
+              },
+              {
                 "name": "clear",
                 "qualified_name": "supreme clear",
                 "usage": ".supreme clear",
@@ -5653,26 +5673,6 @@
                 "params": [],
                 "examples": [
                   ".supreme show"
-                ]
-              },
-              {
-                "name": "set",
-                "qualified_name": "supreme set",
-                "usage": ".supreme set <@role>",
-                "description": "configures the supreme operator role for this server",
-                "perm_tier": "creator",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "role",
-                    "type": "discord.Role",
-                    "required": true,
-                    "desc": "the role to designate as supreme"
-                  }
-                ],
-                "examples": [
-                  ".supreme set @Staff",
-                  ".supreme set 123456789"
                 ]
               }
             ],
@@ -5710,7 +5710,7 @@
           {
             "name": "unapprove",
             "qualified_name": "unapprove",
-            "usage": "`.unapprove [guild_id]`",
+            "usage": ".unapprove [guild_id]",
             "usage_parts": {
               "prefix": ".",
               "name": "unapprove",
@@ -5809,30 +5809,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "config",
-                "qualified_name": "welcome config",
-                "usage": "`.welcome config`",
-                "description": "opens the interactive components v2 configuration panel for server welcome cards",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".welcome config"
-                ]
-              },
-              {
-                "name": "off",
-                "qualified_name": "welcome off",
-                "usage": "`.welcome off`",
-                "description": "disables welcome cards in the server",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".welcome off"
-                ]
-              },
-              {
                 "name": "test",
                 "qualified_name": "welcome test",
                 "usage": "`.welcome test`",
@@ -5880,6 +5856,30 @@
                 "examples": [
                   ".welcome status"
                 ]
+              },
+              {
+                "name": "config",
+                "qualified_name": "welcome config",
+                "usage": "`.welcome config`",
+                "description": "opens the interactive components v2 configuration panel for server welcome cards",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".welcome config"
+                ]
+              },
+              {
+                "name": "off",
+                "qualified_name": "welcome off",
+                "usage": "`.welcome off`",
+                "description": "disables welcome cards in the server",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".welcome off"
+                ]
               }
             ],
             "cog_file": "welcome.py"
@@ -5887,7 +5887,7 @@
           {
             "name": "whitelist",
             "qualified_name": "whitelist",
-            "usage": "`.whitelist @user`",
+            "usage": ".whitelist @user",
             "usage_parts": {
               "prefix": ".",
               "name": "whitelist",
@@ -5924,7 +5924,7 @@
           {
             "name": "whitelistshow",
             "qualified_name": "whitelistshow",
-            "usage": "`.whitelistshow`",
+            "usage": ".whitelistshow",
             "usage_parts": {
               "prefix": ".",
               "name": "whitelistshow",
@@ -5955,7 +5955,7 @@
           {
             "name": "bait",
             "qualified_name": "bait",
-            "usage": "`.bait <set|off|status|logs|jailrole|exempt|unexempt|pending|banned|forgive>`",
+            "usage": ".bait <set|off|status|logs|jailrole|exempt|unexempt|pending|banned|forgive>",
             "usage_parts": {
               "prefix": ".",
               "name": "bait",
@@ -5982,78 +5982,9 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "jailrole",
-                "qualified_name": "bait jailrole",
-                "usage": "`.bait jailrole @role`",
-                "description": "sets the role used by jail-mode bait.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "role",
-                    "type": "discord.Role",
-                    "required": true,
-                    "desc": "Role to add when bait triggers."
-                  }
-                ],
-                "examples": [
-                  ".bait jailrole @jailed"
-                ]
-              },
-              {
-                "name": "pending",
-                "qualified_name": "bait pending",
-                "usage": "`.bait pending`",
-                "description": "lists users waiting for delayed bait bans.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".bait pending"
-                ]
-              },
-              {
-                "name": "off",
-                "qualified_name": "bait off",
-                "usage": "`.bait off`",
-                "description": "disables bait and cancels all pending bait bans.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".bait off"
-                ]
-              },
-              {
-                "name": "forgive",
-                "qualified_name": "bait forgive",
-                "usage": "`.bait forgive @user|user_id [reason]`",
-                "description": "cancels a pending bait ban or unbans a user already banned by bait.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "user",
-                    "type": "discord.Member|int",
-                    "required": true,
-                    "desc": "Pending or banned bait user."
-                  },
-                  {
-                    "name": "reason",
-                    "type": "str",
-                    "required": false,
-                    "desc": "Appeal/forgive reason."
-                  }
-                ],
-                "examples": [
-                  ".bait forgive @user appealed",
-                  ".bait forgive 123456789012345678 verified human"
-                ]
-              },
-              {
                 "name": "unexempt",
                 "qualified_name": "bait unexempt",
-                "usage": "`.bait unexempt @role`",
+                "usage": ".bait unexempt @role",
                 "description": "removes a bait-exempt role.",
                 "perm_tier": "admin",
                 "aliases": [],
@@ -6072,7 +6003,7 @@
               {
                 "name": "logs",
                 "qualified_name": "bait logs",
-                "usage": "`.bait logs #channel`",
+                "usage": ".bait logs #channel",
                 "description": "sets the channel where bait trigger, ban, and forgive events are logged.",
                 "perm_tier": "admin",
                 "aliases": [],
@@ -6091,7 +6022,7 @@
               {
                 "name": "set",
                 "qualified_name": "bait set",
-                "usage": "`.bait set #channel [delay] [jail|timeout]`",
+                "usage": ".bait set #channel [delay] [jail|timeout]",
                 "description": "sets the bait channel. users are jailed or timed out, then banned after the delay.",
                 "perm_tier": "admin",
                 "aliases": [],
@@ -6124,7 +6055,7 @@
               {
                 "name": "banned",
                 "qualified_name": "bait banned",
-                "usage": "`.bait banned`",
+                "usage": ".bait banned",
                 "description": "lists users banned by the bait system.",
                 "perm_tier": "admin",
                 "aliases": [],
@@ -6134,9 +6065,35 @@
                 ]
               },
               {
+                "name": "forgive",
+                "qualified_name": "bait forgive",
+                "usage": ".bait forgive @user|user_id [reason]",
+                "description": "cancels a pending bait ban or unbans a user already banned by bait.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "user",
+                    "type": "discord.Member|int",
+                    "required": true,
+                    "desc": "Pending or banned bait user."
+                  },
+                  {
+                    "name": "reason",
+                    "type": "str",
+                    "required": false,
+                    "desc": "Appeal/forgive reason."
+                  }
+                ],
+                "examples": [
+                  ".bait forgive @user appealed",
+                  ".bait forgive 123456789012345678 verified human"
+                ]
+              },
+              {
                 "name": "exempt",
                 "qualified_name": "bait exempt",
-                "usage": "`.bait exempt @role`",
+                "usage": ".bait exempt @role",
                 "description": "adds a role that bait will ignore.",
                 "perm_tier": "admin",
                 "aliases": [],
@@ -6155,7 +6112,7 @@
               {
                 "name": "status",
                 "qualified_name": "bait status",
-                "usage": "`.bait status`",
+                "usage": ".bait status",
                 "description": "shows bait channel configuration, exempt roles, and pending/banned counts.",
                 "perm_tier": "admin",
                 "aliases": [],
@@ -6167,13 +6124,56 @@
               {
                 "name": "config",
                 "qualified_name": "bait config",
-                "usage": "`.bait config`",
+                "usage": ".bait config",
                 "description": "interactive components v2 panel to configure bait trap settings.",
                 "perm_tier": "admin",
                 "aliases": [],
                 "params": [],
                 "examples": [
                   ".bait config"
+                ]
+              },
+              {
+                "name": "pending",
+                "qualified_name": "bait pending",
+                "usage": ".bait pending",
+                "description": "lists users waiting for delayed bait bans.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".bait pending"
+                ]
+              },
+              {
+                "name": "jailrole",
+                "qualified_name": "bait jailrole",
+                "usage": ".bait jailrole @role",
+                "description": "sets the role used by jail-mode bait.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "role",
+                    "type": "discord.Role",
+                    "required": true,
+                    "desc": "Role to add when bait triggers."
+                  }
+                ],
+                "examples": [
+                  ".bait jailrole @jailed"
+                ]
+              },
+              {
+                "name": "off",
+                "qualified_name": "bait off",
+                "usage": ".bait off",
+                "description": "disables bait and cancels all pending bait bans.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".bait off"
                 ]
               }
             ],
@@ -6182,7 +6182,7 @@
           {
             "name": "banned",
             "qualified_name": "bait banned",
-            "usage": "`.bait banned`",
+            "usage": ".bait banned",
             "usage_parts": {
               "prefix": ".",
               "name": "banned",
@@ -6211,7 +6211,7 @@
           {
             "name": "bots",
             "qualified_name": "purge bots",
-            "usage": "`.purge bots [limit]`",
+            "usage": ".purge bots [limit]",
             "usage_parts": {
               "prefix": ".",
               "name": "bots",
@@ -6248,7 +6248,7 @@
           {
             "name": "config",
             "qualified_name": "bait config",
-            "usage": "`.bait config`",
+            "usage": ".bait config",
             "usage_parts": {
               "prefix": ".",
               "name": "config",
@@ -6277,7 +6277,7 @@
           {
             "name": "exempt",
             "qualified_name": "bait exempt",
-            "usage": "`.bait exempt @role`",
+            "usage": ".bait exempt @role",
             "usage_parts": {
               "prefix": ".",
               "name": "exempt",
@@ -6313,7 +6313,7 @@
           {
             "name": "forgive",
             "qualified_name": "bait forgive",
-            "usage": "`.bait forgive @user|user_id [reason]`",
+            "usage": ".bait forgive @user|user_id [reason]",
             "usage_parts": {
               "prefix": ".",
               "name": "forgive",
@@ -6356,7 +6356,7 @@
           {
             "name": "jailrole",
             "qualified_name": "bait jailrole",
-            "usage": "`.bait jailrole @role`",
+            "usage": ".bait jailrole @role",
             "usage_parts": {
               "prefix": ".",
               "name": "jailrole",
@@ -6392,7 +6392,7 @@
           {
             "name": "logs",
             "qualified_name": "bait logs",
-            "usage": "`.bait logs #channel`",
+            "usage": ".bait logs #channel",
             "usage_parts": {
               "prefix": ".",
               "name": "logs",
@@ -6428,7 +6428,7 @@
           {
             "name": "off",
             "qualified_name": "bait off",
-            "usage": "`.bait off`",
+            "usage": ".bait off",
             "usage_parts": {
               "prefix": ".",
               "name": "off",
@@ -6457,7 +6457,7 @@
           {
             "name": "pending",
             "qualified_name": "bait pending",
-            "usage": "`.bait pending`",
+            "usage": ".bait pending",
             "usage_parts": {
               "prefix": ".",
               "name": "pending",
@@ -6486,7 +6486,7 @@
           {
             "name": "purge",
             "qualified_name": "purge",
-            "usage": "`.purge`  ·  `.purge bots [limit]`",
+            "usage": ".purge  ·  .purge bots [limit]",
             "usage_parts": {
               "prefix": ".",
               "name": "purge",
@@ -6514,7 +6514,7 @@
               {
                 "name": "bots",
                 "qualified_name": "purge bots",
-                "usage": "`.purge bots [limit]`",
+                "usage": ".purge bots [limit]",
                 "description": "bulk-deletes bot messages and prefix (`.`) messages in this channel.",
                 "perm_tier": "public",
                 "aliases": [],
@@ -6537,7 +6537,7 @@
           {
             "name": "set",
             "qualified_name": "bait set",
-            "usage": "`.bait set #channel [delay] [jail|timeout]`",
+            "usage": ".bait set #channel [delay] [jail|timeout]",
             "usage_parts": {
               "prefix": ".",
               "name": "set",
@@ -6587,7 +6587,7 @@
           {
             "name": "status",
             "qualified_name": "bait status",
-            "usage": "`.bait status`",
+            "usage": ".bait status",
             "usage_parts": {
               "prefix": ".",
               "name": "status",
@@ -6616,7 +6616,7 @@
           {
             "name": "unexempt",
             "qualified_name": "bait unexempt",
-            "usage": "`.bait unexempt @role`",
+            "usage": ".bait unexempt @role",
             "usage_parts": {
               "prefix": ".",
               "name": "unexempt",
@@ -6654,7 +6654,7 @@
           {
             "name": "allow",
             "qualified_name": "cmd allow",
-            "usage": "`.cmd allow <#channel>... <category|command>`",
+            "usage": ".cmd allow <#channel>... <category|command>",
             "usage_parts": {
               "prefix": ".",
               "name": "allow",
@@ -6697,7 +6697,7 @@
           {
             "name": "clear",
             "qualified_name": "cmd clear",
-            "usage": "`.cmd clear <category|command>`",
+            "usage": ".cmd clear <category|command>",
             "usage_parts": {
               "prefix": ".",
               "name": "clear",
@@ -6734,7 +6734,7 @@
           {
             "name": "cmd",
             "qualified_name": "cmd",
-            "usage": "`.cmd <allow|deny|clear|show>`",
+            "usage": ".cmd <allow|deny|clear|show>",
             "usage_parts": {
               "prefix": ".",
               "name": "cmd",
@@ -6763,7 +6763,7 @@
               {
                 "name": "deny",
                 "qualified_name": "cmd deny",
-                "usage": "`.cmd deny <#channel>... <category|command>`",
+                "usage": ".cmd deny <#channel>... <category|command>",
                 "description": "blocks a category or command in the specified channels.",
                 "perm_tier": "public",
                 "aliases": [],
@@ -6787,29 +6787,29 @@
                 ]
               },
               {
-                "name": "clear",
-                "qualified_name": "cmd clear",
-                "usage": "`.cmd clear <category|command>`",
-                "description": "removes the channel rule for a category or command so it works everywhere again.",
+                "name": "show",
+                "qualified_name": "cmd show",
+                "usage": ".cmd show [category|command]",
+                "description": "shows active channel rules for this server, or for a specific target.",
                 "perm_tier": "public",
                 "aliases": [],
                 "params": [
                   {
                     "name": "target",
                     "type": "str",
-                    "required": true,
-                    "desc": "The command or category to clear the rule for."
+                    "required": false,
+                    "desc": "Optional command or category to check."
                   }
                 ],
                 "examples": [
-                  ".cmd clear .ping",
-                  ".cmd clear music"
+                  ".cmd show",
+                  ".cmd show .ping"
                 ]
               },
               {
                 "name": "allow",
                 "qualified_name": "cmd allow",
-                "usage": "`.cmd allow <#channel>... <category|command>`",
+                "usage": ".cmd allow <#channel>... <category|command>",
                 "description": "restricts a category or command to only the specified channels.",
                 "perm_tier": "public",
                 "aliases": [],
@@ -6833,23 +6833,23 @@
                 ]
               },
               {
-                "name": "show",
-                "qualified_name": "cmd show",
-                "usage": "`.cmd show [category|command]`",
-                "description": "shows active channel rules for this server, or for a specific target.",
+                "name": "clear",
+                "qualified_name": "cmd clear",
+                "usage": ".cmd clear <category|command>",
+                "description": "removes the channel rule for a category or command so it works everywhere again.",
                 "perm_tier": "public",
                 "aliases": [],
                 "params": [
                   {
                     "name": "target",
                     "type": "str",
-                    "required": false,
-                    "desc": "Optional command or category to check."
+                    "required": true,
+                    "desc": "The command or category to clear the rule for."
                   }
                 ],
                 "examples": [
-                  ".cmd show",
-                  ".cmd show .ping"
+                  ".cmd clear .ping",
+                  ".cmd clear music"
                 ]
               }
             ],
@@ -6858,7 +6858,7 @@
           {
             "name": "deny",
             "qualified_name": "cmd deny",
-            "usage": "`.cmd deny <#channel>... <category|command>`",
+            "usage": ".cmd deny <#channel>... <category|command>",
             "usage_parts": {
               "prefix": ".",
               "name": "deny",
@@ -6901,7 +6901,7 @@
           {
             "name": "show",
             "qualified_name": "cmd show",
-            "usage": "`.cmd show [category|command]`",
+            "usage": ".cmd show [category|command]",
             "usage_parts": {
               "prefix": ".",
               "name": "show",
@@ -7163,18 +7163,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "config",
-                "qualified_name": "bumpreminder config",
-                "usage": "`.bumpreminder config`",
-                "description": "opens the interactive bump reminder components v2 configuration panel",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".bumpreminder config"
-                ]
-              },
-              {
                 "name": "off",
                 "qualified_name": "bumpreminder off",
                 "usage": "`.bumpreminder off`",
@@ -7184,6 +7172,18 @@
                 "params": [],
                 "examples": [
                   ".bumpreminder off"
+                ]
+              },
+              {
+                "name": "config",
+                "qualified_name": "bumpreminder config",
+                "usage": "`.bumpreminder config`",
+                "description": "opens the interactive bump reminder components v2 configuration panel",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".bumpreminder config"
                 ]
               },
               {
@@ -7614,7 +7614,7 @@
           {
             "name": "limit",
             "qualified_name": "voice limit",
-            "usage": "`.voice limit <0-99>`",
+            "usage": ".voice limit <0-99>",
             "usage_parts": {
               "prefix": ".",
               "name": "limit",
@@ -7711,7 +7711,7 @@
           {
             "name": "lock",
             "qualified_name": "voice lock",
-            "usage": "`.voice lock`",
+            "usage": ".voice lock",
             "usage_parts": {
               "prefix": ".",
               "name": "lock",
@@ -7769,7 +7769,7 @@
           {
             "name": "off",
             "qualified_name": "voice off",
-            "usage": "`.voice off`",
+            "usage": ".voice off",
             "usage_parts": {
               "prefix": ".",
               "name": "off",
@@ -7899,7 +7899,7 @@
           {
             "name": "rename",
             "qualified_name": "voice rename",
-            "usage": "`.voice rename <name>`",
+            "usage": ".voice rename <name>",
             "usage_parts": {
               "prefix": ".",
               "name": "rename",
@@ -8026,7 +8026,7 @@
           {
             "name": "setup",
             "qualified_name": "voice setup",
-            "usage": "`.voice setup [template]`",
+            "usage": ".voice setup [template]",
             "usage_parts": {
               "prefix": ".",
               "name": "setup",
@@ -8135,18 +8135,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "list",
-                "qualified_name": "sticky list",
-                "usage": "`.sticky list`",
-                "description": "lists every anchored channel on this server",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".sticky list"
-                ]
-              },
-              {
                 "name": "unset",
                 "qualified_name": "sticky unset",
                 "usage": "`.sticky unset [#channel]`",
@@ -8163,6 +8151,18 @@
                 ],
                 "examples": [
                   ".sticky unset #rules"
+                ]
+              },
+              {
+                "name": "list",
+                "qualified_name": "sticky list",
+                "usage": "`.sticky list`",
+                "description": "lists every anchored channel on this server",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".sticky list"
                 ]
               },
               {
@@ -8233,7 +8233,7 @@
           {
             "name": "unlock",
             "qualified_name": "voice unlock",
-            "usage": "`.voice unlock`",
+            "usage": ".voice unlock",
             "usage_parts": {
               "prefix": ".",
               "name": "unlock",
@@ -8341,7 +8341,7 @@
           {
             "name": "voice",
             "qualified_name": "voice",
-            "usage": "`.voice config`  ·  `.voice setup`  ·  `.voice off`  ·  `.voice limit n`  ·  `.voice lock/unlock`  ·  `.voice rename`",
+            "usage": ".voice config  ·  .voice setup  ·  .voice off  ·  .voice limit n  ·  .voice lock/unlock  ·  .voice rename",
             "usage_parts": {
               "prefix": ".",
               "name": "voice",
@@ -8372,86 +8372,9 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "unlock",
-                "qualified_name": "voice unlock",
-                "usage": "`.voice unlock`",
-                "description": "reopens your locked room.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".voice unlock"
-                ]
-              },
-              {
-                "name": "off",
-                "qualified_name": "voice off",
-                "usage": "`.voice off`",
-                "description": "deletes the master channel and disables temp voice here.",
-                "perm_tier": "whitelist",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".voice off"
-                ]
-              },
-              {
-                "name": "lock",
-                "qualified_name": "voice lock",
-                "usage": "`.voice lock`",
-                "description": "locks your room so nobody new can connect.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".voice lock"
-                ]
-              },
-              {
-                "name": "setup",
-                "qualified_name": "voice setup",
-                "usage": "`.voice setup [template]`",
-                "description": "creates (or replaces) the master join-to-create channel.",
-                "perm_tier": "whitelist",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "template",
-                    "type": "str",
-                    "required": false,
-                    "desc": "{owner} and {count} supported."
-                  }
-                ],
-                "examples": [
-                  ".voice setup",
-                  ".voice setup {owner}'s room"
-                ]
-              },
-              {
-                "name": "rename",
-                "qualified_name": "voice rename",
-                "usage": "`.voice rename <name>`",
-                "description": "renames your temp room.",
-                "perm_tier": "public",
-                "aliases": [
-                  "name"
-                ],
-                "params": [
-                  {
-                    "name": "name",
-                    "type": "str",
-                    "required": true,
-                    "desc": "New room name."
-                  }
-                ],
-                "examples": [
-                  ".voice rename study hall"
-                ]
-              },
-              {
                 "name": "limit",
                 "qualified_name": "voice limit",
-                "usage": "`.voice limit <0-99>`",
+                "usage": ".voice limit <0-99>",
                 "description": "caps how many people fit your temp room. 0 removes the cap.",
                 "perm_tier": "public",
                 "aliases": [],
@@ -8478,6 +8401,83 @@
                 "params": [],
                 "examples": [
                   ".voice config"
+                ]
+              },
+              {
+                "name": "unlock",
+                "qualified_name": "voice unlock",
+                "usage": ".voice unlock",
+                "description": "reopens your locked room.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".voice unlock"
+                ]
+              },
+              {
+                "name": "off",
+                "qualified_name": "voice off",
+                "usage": ".voice off",
+                "description": "deletes the master channel and disables temp voice here.",
+                "perm_tier": "whitelist",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".voice off"
+                ]
+              },
+              {
+                "name": "lock",
+                "qualified_name": "voice lock",
+                "usage": ".voice lock",
+                "description": "locks your room so nobody new can connect.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".voice lock"
+                ]
+              },
+              {
+                "name": "setup",
+                "qualified_name": "voice setup",
+                "usage": ".voice setup [template]",
+                "description": "creates (or replaces) the master join-to-create channel.",
+                "perm_tier": "whitelist",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "template",
+                    "type": "str",
+                    "required": false,
+                    "desc": "{owner} and {count} supported."
+                  }
+                ],
+                "examples": [
+                  ".voice setup",
+                  ".voice setup {owner}'s room"
+                ]
+              },
+              {
+                "name": "rename",
+                "qualified_name": "voice rename",
+                "usage": ".voice rename <name>",
+                "description": "renames your temp room.",
+                "perm_tier": "public",
+                "aliases": [
+                  "name"
+                ],
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "desc": "New room name."
+                  }
+                ],
+                "examples": [
+                  ".voice rename study hall"
                 ]
               }
             ],
@@ -8602,6 +8602,18 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "list",
+                "qualified_name": "bday list",
+                "usage": "`.bday list`",
+                "description": "lists all your saved birthdays",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".bday list"
+                ]
+              },
+              {
                 "name": "remove",
                 "qualified_name": "bday remove",
                 "usage": "`.bday remove [@user]`",
@@ -8622,18 +8634,6 @@
                 ],
                 "examples": [
                   ".bday remove @user"
-                ]
-              },
-              {
-                "name": "list",
-                "qualified_name": "bday list",
-                "usage": "`.bday list`",
-                "description": "lists all your saved birthdays",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".bday list"
                 ]
               }
             ],
@@ -8811,6 +8811,18 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "list",
+                "qualified_name": "remind list",
+                "usage": "`.remind list`",
+                "description": "lists all your active reminders",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".remind list"
+                ]
+              },
+              {
                 "name": "cancel",
                 "qualified_name": "remind cancel",
                 "usage": "`.remind cancel <id>`",
@@ -8831,18 +8843,6 @@
                 ],
                 "examples": [
                   ".remind cancel 3"
-                ]
-              },
-              {
-                "name": "list",
-                "qualified_name": "remind list",
-                "usage": "`.remind list`",
-                "description": "lists all your active reminders",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".remind list"
                 ]
               },
               {
@@ -9157,6 +9157,38 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "config",
+                "qualified_name": "starboard config",
+                "usage": "`.starboard config`",
+                "description": "opens interactive starboard configuration panel.",
+                "perm_tier": "whitelist",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".starboard config"
+                ]
+              },
+              {
+                "name": "emoji",
+                "qualified_name": "starboard emoji",
+                "usage": "`.starboard emoji <emoji>`",
+                "description": "changes the reaction emoji the starboard watches for.",
+                "perm_tier": "whitelist",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "emoji",
+                    "type": "str",
+                    "required": true,
+                    "desc": "The emoji to track for starboard entries."
+                  }
+                ],
+                "examples": [
+                  ".starboard emoji :skull:",
+                  ".starboard emoji ✦"
+                ]
+              },
+              {
                 "name": "protect",
                 "qualified_name": "starboard protect",
                 "usage": "`.starboard protect on|off`",
@@ -9194,38 +9226,6 @@
                 "examples": [
                   ".starboard threshold 3",
                   ".starboard threshold 5"
-                ]
-              },
-              {
-                "name": "config",
-                "qualified_name": "starboard config",
-                "usage": "`.starboard config`",
-                "description": "opens interactive starboard configuration panel.",
-                "perm_tier": "whitelist",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".starboard config"
-                ]
-              },
-              {
-                "name": "emoji",
-                "qualified_name": "starboard emoji",
-                "usage": "`.starboard emoji <emoji>`",
-                "description": "changes the reaction emoji the starboard watches for.",
-                "perm_tier": "whitelist",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "emoji",
-                    "type": "str",
-                    "required": true,
-                    "desc": "The emoji to track for starboard entries."
-                  }
-                ],
-                "examples": [
-                  ".starboard emoji :skull:",
-                  ".starboard emoji ✦"
                 ]
               }
             ],
@@ -9368,6 +9368,37 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "birthdays",
+                "qualified_name": "leaderboard birthdays",
+                "usage": "`.lb birthdays`",
+                "description": "shows birthdays coming up this month in the server.",
+                "perm_tier": "public",
+                "aliases": [
+                  "bdays",
+                  "bdaylb"
+                ],
+                "params": [],
+                "examples": [
+                  ".lb birthdays"
+                ]
+              },
+              {
+                "name": "messages",
+                "qualified_name": "leaderboard messages",
+                "usage": "`.lb messages`",
+                "description": "shows the top 200 message senders in the server.",
+                "perm_tier": "public",
+                "aliases": [
+                  "msgs",
+                  "msg",
+                  "lbm"
+                ],
+                "params": [],
+                "examples": [
+                  ".lb messages"
+                ]
+              },
+              {
                 "name": "emojis",
                 "qualified_name": "leaderboard emojis",
                 "usage": "`.lb emojis`",
@@ -9397,37 +9428,6 @@
                 "params": [],
                 "examples": [
                   ".lb vctime"
-                ]
-              },
-              {
-                "name": "birthdays",
-                "qualified_name": "leaderboard birthdays",
-                "usage": "`.lb birthdays`",
-                "description": "shows birthdays coming up this month in the server.",
-                "perm_tier": "public",
-                "aliases": [
-                  "bdays",
-                  "bdaylb"
-                ],
-                "params": [],
-                "examples": [
-                  ".lb birthdays"
-                ]
-              },
-              {
-                "name": "messages",
-                "qualified_name": "leaderboard messages",
-                "usage": "`.lb messages`",
-                "description": "shows the top 200 message senders in the server.",
-                "perm_tier": "public",
-                "aliases": [
-                  "msgs",
-                  "msg",
-                  "lbm"
-                ],
-                "params": [],
-                "examples": [
-                  ".lb messages"
                 ]
               }
             ],
@@ -10363,7 +10363,7 @@
           {
             "name": "cid",
             "qualified_name": "cid",
-            "usage": "`.cid latest | number | user <id>`",
+            "usage": ".cid latest | number | user <id>",
             "usage_parts": {
               "prefix": ".",
               "name": "cid",
@@ -10407,7 +10407,7 @@
           {
             "name": "confess_setup",
             "qualified_name": "confess_setup",
-            "usage": "`.confess_setup [#channel]`",
+            "usage": ".confess_setup [#channel]",
             "usage_parts": {
               "prefix": ".",
               "name": "confess_setup",
@@ -10560,6 +10560,25 @@
                 ]
               },
               {
+                "name": "raw",
+                "qualified_name": "embed raw",
+                "usage": "`.embed raw <message_id_or_link>`",
+                "description": "extracts the raw json payload of an existing embed in the channel",
+                "perm_tier": "staff",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "message",
+                    "type": "message",
+                    "required": true,
+                    "desc": "Message ID or URL containing the embed."
+                  }
+                ],
+                "examples": [
+                  ".embed raw 123456789012345678"
+                ]
+              },
+              {
                 "name": "edit",
                 "qualified_name": "embed edit",
                 "usage": "`.embed edit <message_id> <title> | <description> [flags]`",
@@ -10583,25 +10602,6 @@
                 "examples": [
                   ".embed edit 1234567890 Updated Title | New description",
                   ".embed edit 1234567890 #general 1234567890 Updated Title | New description"
-                ]
-              },
-              {
-                "name": "raw",
-                "qualified_name": "embed raw",
-                "usage": "`.embed raw <message_id_or_link>`",
-                "description": "extracts the raw json payload of an existing embed in the channel",
-                "perm_tier": "staff",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "message",
-                    "type": "message",
-                    "required": true,
-                    "desc": "Message ID or URL containing the embed."
-                  }
-                ],
-                "examples": [
-                  ".embed raw 123456789012345678"
                 ]
               }
             ],
@@ -14213,18 +14213,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "disable",
-                "qualified_name": "levelnotify disable",
-                "usage": "`.levelnotify disable`",
-                "description": "disables your personal level-up notifications in this server.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".levelnotify disable"
-                ]
-              },
-              {
                 "name": "server",
                 "qualified_name": "levelnotify server",
                 "usage": "`.levelnotify server [enable|disable]`",
@@ -14255,6 +14243,18 @@
                 "params": [],
                 "examples": [
                   ".levelnotify enable"
+                ]
+              },
+              {
+                "name": "disable",
+                "qualified_name": "levelnotify disable",
+                "usage": "`.levelnotify disable`",
+                "description": "disables your personal level-up notifications in this server.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".levelnotify disable"
                 ]
               }
             ],
@@ -15551,18 +15551,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "dedupe",
-                "qualified_name": "queue dedupe",
-                "usage": "`.queue dedupe`",
-                "description": "removes duplicate tracks from the queue.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".queue dedupe"
-                ]
-              },
-              {
                 "name": "shuffle",
                 "qualified_name": "queue shuffle",
                 "usage": "`.queue shuffle`",
@@ -15655,6 +15643,18 @@
                 "params": [],
                 "examples": [
                   ".queue empty"
+                ]
+              },
+              {
+                "name": "dedupe",
+                "qualified_name": "queue dedupe",
+                "usage": "`.queue dedupe`",
+                "description": "removes duplicate tracks from the queue.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".queue dedupe"
                 ]
               }
             ],
@@ -16570,27 +16570,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "delete",
-                "qualified_name": "playlist delete",
-                "usage": "`.playlist delete <name>`",
-                "description": "deletes a saved playlist",
-                "perm_tier": "public",
-                "aliases": [
-                  "del"
-                ],
-                "params": [
-                  {
-                    "name": "name",
-                    "type": "str",
-                    "required": true,
-                    "desc": "name of the playlist to delete"
-                  }
-                ],
-                "examples": [
-                  ".playlist delete chill"
-                ]
-              },
-              {
                 "name": "info",
                 "qualified_name": "playlist info",
                 "usage": "`.playlist info <name>`",
@@ -16660,6 +16639,27 @@
                 "examples": [
                   ".playlist save chill",
                   ".playlist save workout"
+                ]
+              },
+              {
+                "name": "delete",
+                "qualified_name": "playlist delete",
+                "usage": "`.playlist delete <name>`",
+                "description": "deletes a saved playlist",
+                "perm_tier": "public",
+                "aliases": [
+                  "del"
+                ],
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "desc": "name of the playlist to delete"
+                  }
+                ],
+                "examples": [
+                  ".playlist delete chill"
                 ]
               }
             ],
@@ -17350,23 +17350,15 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "interval",
-                "qualified_name": "rpc interval",
-                "usage": "`.rpc interval [seconds]`",
-                "description": "sets or checks the interval for status rotation cycling.",
+                "name": "clear",
+                "qualified_name": "rpc clear",
+                "usage": "`.rpc clear`",
+                "description": "removes all rpc entries and stops rotation.",
                 "perm_tier": "creator",
                 "aliases": [],
-                "params": [
-                  {
-                    "name": "seconds",
-                    "type": "int",
-                    "required": false,
-                    "desc": "Interval in seconds (min 5). Omit to check current interval."
-                  }
-                ],
+                "params": [],
                 "examples": [
-                  ".rpc interval 30",
-                  ".rpc interval 120"
+                  ".rpc clear"
                 ]
               },
               {
@@ -17393,15 +17385,23 @@
                 ]
               },
               {
-                "name": "clear",
-                "qualified_name": "rpc clear",
-                "usage": "`.rpc clear`",
-                "description": "removes all rpc entries and stops rotation.",
+                "name": "interval",
+                "qualified_name": "rpc interval",
+                "usage": "`.rpc interval [seconds]`",
+                "description": "sets or checks the interval for status rotation cycling.",
                 "perm_tier": "creator",
                 "aliases": [],
-                "params": [],
+                "params": [
+                  {
+                    "name": "seconds",
+                    "type": "int",
+                    "required": false,
+                    "desc": "Interval in seconds (min 5). Omit to check current interval."
+                  }
+                ],
                 "examples": [
-                  ".rpc clear"
+                  ".rpc interval 30",
+                  ".rpc interval 120"
                 ]
               },
               {
@@ -17798,168 +17798,6 @@
         ]
       }
     },
-    "developer": {
-      "label": "Developer",
-      "desc": "Automated in-server smoke test runner and command sandbox testing.",
-      "admin": true,
-      "owner": true,
-      "staff": true,
-      "icon": "▪",
-      "sections": {
-        "Developer": [
-          {
-            "name": "dry",
-            "qualified_name": "testrun dry",
-            "usage": "`.testrun dry`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "dry",
-              "args": "testrun dry"
-            },
-            "description": "previews the test runner execution plan without acquiring the run lock",
-            "aliases": [],
-            "owner": true,
-            "admin": true,
-            "staff": true,
-            "perm_tier": "creator",
-            "discord_perms": [],
-            "examples": [
-              ".testrun dry"
-            ],
-            "params": [],
-            "note": "strictly restricted to creator in test server 1555444819671908362",
-            "category_id": "developer",
-            "section": "Developer",
-            "group": "testrun",
-            "is_subcommand": true,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "testrunner.py"
-          },
-          {
-            "name": "testrun",
-            "qualified_name": "testrun",
-            "usage": "`.testrun [cmd|dry|all]`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "testrun",
-              "args": "[cmd|dry|all]"
-            },
-            "description": "runs automated smoke tests on safe bot commands in the test server",
-            "aliases": [],
-            "owner": true,
-            "admin": true,
-            "staff": true,
-            "perm_tier": "creator",
-            "discord_perms": [],
-            "examples": [
-              ".testrun",
-              ".testrun ping",
-              ".testrun dry",
-              ".testrun all"
-            ],
-            "params": [
-              {
-                "name": "cmd",
-                "type": "str",
-                "required": false,
-                "desc": "command name, 'dry' for preview, or 'all'"
-              }
-            ],
-            "note": "strictly restricted to creator in test server 1555444819671908362",
-            "category_id": "developer",
-            "section": "Developer",
-            "group": null,
-            "is_subcommand": false,
-            "has_subcommands": true,
-            "subcommands": [
-              {
-                "name": "dry",
-                "qualified_name": "testrun dry",
-                "usage": "`.testrun dry`",
-                "description": "previews the test runner execution plan without acquiring the run lock",
-                "perm_tier": "creator",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".testrun dry"
-                ]
-              }
-            ],
-            "cog_file": "testrunner.py"
-          },
-          {
-            "name": "testserversetup",
-            "qualified_name": "testserversetup",
-            "usage": "`.testserversetup`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "testserversetup",
-              "args": ""
-            },
-            "description": "provisions or repairs categories, channels, and roles in the test server",
-            "aliases": [
-              "testserverrepair"
-            ],
-            "owner": true,
-            "admin": true,
-            "staff": true,
-            "perm_tier": "creator",
-            "discord_perms": [],
-            "examples": [
-              ".testserversetup",
-              ".testserverrepair"
-            ],
-            "params": [],
-            "note": "strictly restricted to creator in test server 1555444819671908362",
-            "category_id": "developer",
-            "section": "Developer",
-            "group": null,
-            "is_subcommand": false,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "testserver.py"
-          },
-          {
-            "name": "testserversyncemojis",
-            "qualified_name": "testserversyncemojis",
-            "usage": "`.testserversyncemojis [confirm]`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "testserversyncemojis",
-              "args": "[confirm]"
-            },
-            "description": "dry-run preview or live migration of emojis to the test server",
-            "aliases": [],
-            "owner": true,
-            "admin": true,
-            "staff": true,
-            "perm_tier": "creator",
-            "discord_perms": [],
-            "examples": [
-              ".testserversyncemojis",
-              ".testserversyncemojis confirm"
-            ],
-            "params": [
-              {
-                "name": "mode",
-                "type": "str",
-                "required": false,
-                "desc": "'dry' (default) or 'confirm' to execute"
-              }
-            ],
-            "note": "strictly restricted to creator in test server 1555444819671908362",
-            "category_id": "developer",
-            "section": "Developer",
-            "group": null,
-            "is_subcommand": false,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "testserver.py"
-          }
-        ]
-      }
-    },
     "vanity": {
       "label": "Vanity",
       "desc": "Automated vanity URL status tracker, announcements, and supporter roles.",
@@ -18218,15 +18056,34 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "reset",
-                "qualified_name": "vanity reset",
-                "usage": "`.vanity reset`",
-                "description": "completely resets all vanity tracker settings for this server",
+                "name": "config",
+                "qualified_name": "vanity config",
+                "usage": "`.vanity config`",
+                "description": "opens the interactive vanity tracker configuration panel for this server",
                 "perm_tier": "admin",
                 "aliases": [],
                 "params": [],
                 "examples": [
-                  ".vanity reset"
+                  ".vanity config"
+                ]
+              },
+              {
+                "name": "message",
+                "qualified_name": "vanity message",
+                "usage": "`.vanity message <text>`",
+                "description": "sets the vanity announcement message template with user/server placeholders",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "text",
+                    "type": "str",
+                    "required": true,
+                    "desc": "Message template supporting `{{user}}`, `{{username}}`, and `{{server}}` placeholders."
+                  }
+                ],
+                "examples": [
+                  ".vanity message {{user}} is now repping {{server}}!"
                 ]
               },
               {
@@ -18250,26 +18107,6 @@
                 ]
               },
               {
-                "name": "role",
-                "qualified_name": "vanity role",
-                "usage": "`.vanity role <@role>`",
-                "description": "sets the reward role auto-assigned when a member reps the vanity status",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "role",
-                    "type": "role",
-                    "required": true,
-                    "desc": "The role to automatically grant."
-                  }
-                ],
-                "examples": [
-                  ".vanity role @Vanity Rep",
-                  ".vanity role @Supporter"
-                ]
-              },
-              {
                 "name": "substring",
                 "qualified_name": "vanity substring",
                 "usage": "`.vanity substring <text>`",
@@ -18290,34 +18127,35 @@
                 ]
               },
               {
-                "name": "message",
-                "qualified_name": "vanity message",
-                "usage": "`.vanity message <text>`",
-                "description": "sets the vanity announcement message template with user/server placeholders",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "text",
-                    "type": "str",
-                    "required": true,
-                    "desc": "Message template supporting `{{user}}`, `{{username}}`, and `{{server}}` placeholders."
-                  }
-                ],
-                "examples": [
-                  ".vanity message {{user}} is now repping {{server}}!"
-                ]
-              },
-              {
-                "name": "config",
-                "qualified_name": "vanity config",
-                "usage": "`.vanity config`",
-                "description": "opens the interactive vanity tracker configuration panel for this server",
+                "name": "reset",
+                "qualified_name": "vanity reset",
+                "usage": "`.vanity reset`",
+                "description": "completely resets all vanity tracker settings for this server",
                 "perm_tier": "admin",
                 "aliases": [],
                 "params": [],
                 "examples": [
-                  ".vanity config"
+                  ".vanity reset"
+                ]
+              },
+              {
+                "name": "role",
+                "qualified_name": "vanity role",
+                "usage": "`.vanity role <@role>`",
+                "description": "sets the reward role auto-assigned when a member reps the vanity status",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "role",
+                    "type": "role",
+                    "required": true,
+                    "desc": "The role to automatically grant."
+                  }
+                ],
+                "examples": [
+                  ".vanity role @Vanity Rep",
+                  ".vanity role @Supporter"
                 ]
               }
             ],
@@ -18779,6 +18617,25 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "clear",
+                "qualified_name": "warn clear",
+                "usage": "`.warn clear <@user>`",
+                "description": "clears all active warnings and resets the penalty counter for a member",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "user",
+                    "type": "user",
+                    "required": true,
+                    "desc": "Member whose warnings should be cleared."
+                  }
+                ],
+                "examples": [
+                  ".warn clear @someone"
+                ]
+              },
+              {
                 "name": "log",
                 "qualified_name": "warn log",
                 "usage": "`.warn log [#channel]`",
@@ -18796,25 +18653,6 @@
                 "examples": [
                   ".warn log",
                   ".warn log #mod-logs"
-                ]
-              },
-              {
-                "name": "clear",
-                "qualified_name": "warn clear",
-                "usage": "`.warn clear <@user>`",
-                "description": "clears all active warnings and resets the penalty counter for a member",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "user",
-                    "type": "user",
-                    "required": true,
-                    "desc": "Member whose warnings should be cleared."
-                  }
-                ],
-                "examples": [
-                  ".warn clear @someone"
                 ]
               }
             ],
@@ -18858,6 +18696,168 @@
             "has_subcommands": false,
             "subcommands": [],
             "cog_file": "warns.py"
+          }
+        ]
+      }
+    },
+    "developer": {
+      "label": "Developer",
+      "desc": "Automated in-server smoke test runner and command sandbox testing.",
+      "admin": true,
+      "owner": true,
+      "staff": true,
+      "icon": "▪",
+      "sections": {
+        "Developer": [
+          {
+            "name": "dry",
+            "qualified_name": "testrun dry",
+            "usage": "`.testrun dry`",
+            "usage_parts": {
+              "prefix": ".",
+              "name": "dry",
+              "args": "testrun dry"
+            },
+            "description": "previews the test runner execution plan without acquiring the run lock",
+            "aliases": [],
+            "owner": true,
+            "admin": true,
+            "staff": true,
+            "perm_tier": "creator",
+            "discord_perms": [],
+            "examples": [
+              ".testrun dry"
+            ],
+            "params": [],
+            "note": "strictly restricted to creator in test server 1555444819671908362",
+            "category_id": "developer",
+            "section": "Developer",
+            "group": "testrun",
+            "is_subcommand": true,
+            "has_subcommands": false,
+            "subcommands": [],
+            "cog_file": "testrunner.py"
+          },
+          {
+            "name": "testrun",
+            "qualified_name": "testrun",
+            "usage": "`.testrun [cmd|dry|all]`",
+            "usage_parts": {
+              "prefix": ".",
+              "name": "testrun",
+              "args": "[cmd|dry|all]"
+            },
+            "description": "runs automated smoke tests on safe bot commands in the test server",
+            "aliases": [],
+            "owner": true,
+            "admin": true,
+            "staff": true,
+            "perm_tier": "creator",
+            "discord_perms": [],
+            "examples": [
+              ".testrun",
+              ".testrun ping",
+              ".testrun dry",
+              ".testrun all"
+            ],
+            "params": [
+              {
+                "name": "cmd",
+                "type": "str",
+                "required": false,
+                "desc": "command name, 'dry' for preview, or 'all'"
+              }
+            ],
+            "note": "strictly restricted to creator in test server 1555444819671908362",
+            "category_id": "developer",
+            "section": "Developer",
+            "group": null,
+            "is_subcommand": false,
+            "has_subcommands": true,
+            "subcommands": [
+              {
+                "name": "dry",
+                "qualified_name": "testrun dry",
+                "usage": "`.testrun dry`",
+                "description": "previews the test runner execution plan without acquiring the run lock",
+                "perm_tier": "creator",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".testrun dry"
+                ]
+              }
+            ],
+            "cog_file": "testrunner.py"
+          },
+          {
+            "name": "testserversetup",
+            "qualified_name": "testserversetup",
+            "usage": "`.testserversetup`",
+            "usage_parts": {
+              "prefix": ".",
+              "name": "testserversetup",
+              "args": ""
+            },
+            "description": "provisions or repairs categories, channels, and roles in the test server",
+            "aliases": [
+              "testserverrepair"
+            ],
+            "owner": true,
+            "admin": true,
+            "staff": true,
+            "perm_tier": "creator",
+            "discord_perms": [],
+            "examples": [
+              ".testserversetup",
+              ".testserverrepair"
+            ],
+            "params": [],
+            "note": "strictly restricted to creator in test server 1555444819671908362",
+            "category_id": "developer",
+            "section": "Developer",
+            "group": null,
+            "is_subcommand": false,
+            "has_subcommands": false,
+            "subcommands": [],
+            "cog_file": "testserver.py"
+          },
+          {
+            "name": "testserversyncemojis",
+            "qualified_name": "testserversyncemojis",
+            "usage": "`.testserversyncemojis [confirm]`",
+            "usage_parts": {
+              "prefix": ".",
+              "name": "testserversyncemojis",
+              "args": "[confirm]"
+            },
+            "description": "dry-run preview or live migration of emojis to the test server",
+            "aliases": [],
+            "owner": true,
+            "admin": true,
+            "staff": true,
+            "perm_tier": "creator",
+            "discord_perms": [],
+            "examples": [
+              ".testserversyncemojis",
+              ".testserversyncemojis confirm"
+            ],
+            "params": [
+              {
+                "name": "mode",
+                "type": "str",
+                "required": false,
+                "desc": "'dry' (default) or 'confirm' to execute"
+              }
+            ],
+            "note": "strictly restricted to creator in test server 1555444819671908362",
+            "category_id": "developer",
+            "section": "Developer",
+            "group": null,
+            "is_subcommand": false,
+            "has_subcommands": false,
+            "subcommands": [],
+            "cog_file": "testserver.py"
           }
         ]
       }

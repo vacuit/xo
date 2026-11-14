@@ -1,12 +1,12 @@
 /* ══════════════════════════════════════════════════════════════════
    CONFIG & METADATA CONSTANTS
    ══════════════════════════════════════════════════════════════════ */
-export const DATA_VERSION = '2026.11.13.1';
+export const DATA_VERSION = '2026.11.14.1';
 export const ASSET_VERSION = '3';
 export const DATA_URL = `commands.json?v=${DATA_VERSION}`;
 
 export const SITE_META = {
-  totalCommands: 431,
+  totalCommands: 441,
   totalCategories: 16,
 };
 
