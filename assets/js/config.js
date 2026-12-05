@@ -2,7 +2,7 @@
    CONFIG & METADATA CONSTANTS
    ══════════════════════════════════════════════════════════════════ */
 export const DATA_VERSION = '2026.12.06.1';
-export const ASSET_VERSION = '4';
+export const ASSET_VERSION = '5';
 export const DATA_URL = `commands.json?v=${DATA_VERSION}`;
 
 export const SITE_META = {

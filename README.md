@@ -1,6 +1,8 @@
-# xo
-
-Static showcase, command explorer, and embed builder for the [Neixo](https://github.com/vacuit/neixo) Discord bot — hosted on GitHub Pages at **[vacuit.github.io/xo](https://vacuit.github.io/xo/)**.
+<div align="center">
+  <img src="icon.png" alt="xo" width="80" height="80">
+  <h1>xo</h1>
+  <p>Static showcase, command explorer, and embed builder for the <a href="https://github.com/vacuit/neixo">Neixo</a> Discord bot — hosted on GitHub Pages at <a href="https://vacuit.github.io/xo/"><strong>vacuit.github.io/xo</strong></a>.</p>
+</div>
 
 ---
 
