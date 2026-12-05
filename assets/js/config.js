@@ -1,20 +1,20 @@
 /* ══════════════════════════════════════════════════════════════════
    CONFIG & METADATA CONSTANTS
    ══════════════════════════════════════════════════════════════════ */
-export const DATA_VERSION = '2026.11.14.1';
-export const ASSET_VERSION = '3';
+export const DATA_VERSION = '2026.12.06.1';
+export const ASSET_VERSION = '4';
 export const DATA_URL = `commands.json?v=${DATA_VERSION}`;
 
 export const SITE_META = {
-  totalCommands: 441,
-  totalCategories: 16,
+  totalCommands: 433,
+  totalCategories: 15,
 };
 
-export const DISCORD_INVITE_URL = 'https://discord.gg/seoulities';
+export const DISCORD_INVITE_URL = 'https://discord.com/users/887382911924441139';
 
 /**
  * Optional Discord OAuth2 application client ID.
- * When empty, primary CTAs invite users to join the Discord server to request access
+ * When empty, primary CTAs link to the creator's Discord profile to request access
  * because the bot enforces is_guild_approved().
  */
 export const OAUTH_CLIENT_ID = '';
@@ -33,7 +33,7 @@ export function getPrimaryCtaConfig() {
   return {
     href: DISCORD_INVITE_URL,
     navLabel: 'Request Access',
-    heroLabel: 'Join Discord',
+    heroLabel: 'Contact Creator',
     ctaLabel: 'Request Access',
     isOAuthInvite: false,
   };

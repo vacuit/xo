@@ -1,5 +1,5 @@
 {
-  "total_commands": 441,
+  "total_commands": 433,
   "prefix": ".",
   "categories": {
     "minigames": {
@@ -124,6 +124,33 @@
           }
         ],
         "Mini-Games": [
+          {
+            "name": "bannedword",
+            "qualified_name": "bannedword",
+            "usage": ".bannedword",
+            "usage_parts": {
+              "prefix": ".",
+              "name": "bannedword",
+              "args": ""
+            },
+            "description": "no description.",
+            "aliases": [],
+            "owner": false,
+            "admin": false,
+            "staff": false,
+            "perm_tier": "public",
+            "discord_perms": [],
+            "examples": [],
+            "params": [],
+            "note": null,
+            "category_id": "minigames",
+            "section": "Mini-Games",
+            "group": null,
+            "is_subcommand": false,
+            "has_subcommands": false,
+            "subcommands": [],
+            "cog_file": "bannedword.py"
+          },
           {
             "name": "bj",
             "qualified_name": "bj",
@@ -348,18 +375,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "config",
-                "qualified_name": "counting config",
-                "usage": "`.counting config`",
-                "description": "opens the interactive components v2 configuration panel for the counting game.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".counting config"
-                ]
-              },
-              {
                 "name": "off",
                 "qualified_name": "counting off",
                 "usage": "`.counting off`",
@@ -369,6 +384,18 @@
                 "params": [],
                 "examples": [
                   ".counting off"
+                ]
+              },
+              {
+                "name": "config",
+                "qualified_name": "counting config",
+                "usage": "`.counting config`",
+                "description": "opens the interactive components v2 configuration panel for the counting game.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".counting config"
                 ]
               },
               {
@@ -4175,7 +4202,7 @@
             "discord_perms": [],
             "examples": [
               ".approve",
-              ".approve 1252213834370777171"
+              ".approve 123456789012345678"
             ],
             "params": [
               {
@@ -4243,6 +4270,37 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "remove",
+                "qualified_name": "auto remove",
+                "usage": "`.auto remove <trigger>`",
+                "description": "removes a configured auto-response trigger",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "trigger",
+                    "type": "str",
+                    "required": true,
+                    "desc": "The trigger keyword to delete."
+                  }
+                ],
+                "examples": [
+                  ".auto remove hello"
+                ]
+              },
+              {
+                "name": "list",
+                "qualified_name": "auto list",
+                "usage": "`.auto list`",
+                "description": "lists all active auto-responses configured in this server",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".auto list"
+                ]
+              },
+              {
                 "name": "config",
                 "qualified_name": "auto config",
                 "usage": "`.auto config`",
@@ -4264,37 +4322,6 @@
                 "params": [],
                 "examples": [
                   ".auto clear"
-                ]
-              },
-              {
-                "name": "list",
-                "qualified_name": "auto list",
-                "usage": "`.auto list`",
-                "description": "lists all active auto-responses configured in this server",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".auto list"
-                ]
-              },
-              {
-                "name": "remove",
-                "qualified_name": "auto remove",
-                "usage": "`.auto remove <trigger>`",
-                "description": "removes a configured auto-response trigger",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "trigger",
-                    "type": "str",
-                    "required": true,
-                    "desc": "The trigger keyword to delete."
-                  }
-                ],
-                "examples": [
-                  ".auto remove hello"
                 ]
               }
             ],
@@ -4594,24 +4621,17 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "now",
-                "qualified_name": "digest now",
-                "usage": "`.digest now [daily|weekly|monthly]`",
-                "description": "generates and sends an on-demand preview of the server digest card.",
+                "name": "monthly",
+                "qualified_name": "digest monthly",
+                "usage": "`.digest monthly`",
+                "description": "generates and previews this month's 30-day server digest card.",
                 "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "timeframe",
-                    "type": "str",
-                    "required": false,
-                    "desc": "daily, weekly (default), or monthly."
-                  }
+                "aliases": [
+                  "month"
                 ],
+                "params": [],
                 "examples": [
-                  ".digest now",
-                  ".digest now daily",
-                  ".digest now monthly"
+                  ".digest monthly"
                 ]
               },
               {
@@ -4731,6 +4751,27 @@
                 ]
               },
               {
+                "name": "now",
+                "qualified_name": "digest now",
+                "usage": "`.digest now [daily|weekly|monthly]`",
+                "description": "generates and sends an on-demand preview of the server digest card.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "timeframe",
+                    "type": "str",
+                    "required": false,
+                    "desc": "daily, weekly (default), or monthly."
+                  }
+                ],
+                "examples": [
+                  ".digest now",
+                  ".digest now daily",
+                  ".digest now monthly"
+                ]
+              },
+              {
                 "name": "config",
                 "qualified_name": "digest config",
                 "usage": "`.digest config`",
@@ -4740,20 +4781,6 @@
                 "params": [],
                 "examples": [
                   ".digest config"
-                ]
-              },
-              {
-                "name": "monthly",
-                "qualified_name": "digest monthly",
-                "usage": "`.digest monthly`",
-                "description": "generates and previews this month's 30-day server digest card.",
-                "perm_tier": "admin",
-                "aliases": [
-                  "month"
-                ],
-                "params": [],
-                "examples": [
-                  ".digest monthly"
                 ]
               }
             ],
@@ -4915,7 +4942,7 @@
             "discord_perms": [],
             "examples": [
               ".leaveserver",
-              ".leaveserver 1252213834370777171"
+              ".leaveserver 123456789012345678"
             ],
             "params": [
               {
@@ -5005,6 +5032,30 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "off",
+                "qualified_name": "milestone off",
+                "usage": "`.milestone off`",
+                "description": "disables milestone celebration cards in the server.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".milestone off"
+                ]
+              },
+              {
+                "name": "status",
+                "qualified_name": "milestone status",
+                "usage": "`.milestone status`",
+                "description": "shows whether milestone celebration cards are enabled and which channel they post to.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".milestone status"
+                ]
+              },
+              {
                 "name": "config",
                 "qualified_name": "milestone config",
                 "usage": "`.milestone config`",
@@ -5036,30 +5087,6 @@
                 "examples": [
                   ".milestone set #announcements",
                   ".milestone on #general"
-                ]
-              },
-              {
-                "name": "status",
-                "qualified_name": "milestone status",
-                "usage": "`.milestone status`",
-                "description": "shows whether milestone celebration cards are enabled and which channel they post to.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".milestone status"
-                ]
-              },
-              {
-                "name": "off",
-                "qualified_name": "milestone off",
-                "usage": "`.milestone off`",
-                "description": "disables milestone celebration cards in the server.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".milestone off"
                 ]
               }
             ],
@@ -5632,26 +5659,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "set",
-                "qualified_name": "supreme set",
-                "usage": ".supreme set <@role>",
-                "description": "configures the supreme operator role for this server",
-                "perm_tier": "creator",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "role",
-                    "type": "discord.Role",
-                    "required": true,
-                    "desc": "the role to designate as supreme"
-                  }
-                ],
-                "examples": [
-                  ".supreme set @Staff",
-                  ".supreme set 123456789"
-                ]
-              },
-              {
                 "name": "clear",
                 "qualified_name": "supreme clear",
                 "usage": ".supreme clear",
@@ -5673,6 +5680,26 @@
                 "params": [],
                 "examples": [
                   ".supreme show"
+                ]
+              },
+              {
+                "name": "set",
+                "qualified_name": "supreme set",
+                "usage": ".supreme set <@role>",
+                "description": "configures the supreme operator role for this server",
+                "perm_tier": "creator",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "role",
+                    "type": "discord.Role",
+                    "required": true,
+                    "desc": "the role to designate as supreme"
+                  }
+                ],
+                "examples": [
+                  ".supreme set @Staff",
+                  ".supreme set 123456789"
                 ]
               }
             ],
@@ -5725,7 +5752,7 @@
             "discord_perms": [],
             "examples": [
               ".unapprove",
-              ".unapprove 1252213834370777171"
+              ".unapprove 123456789012345678"
             ],
             "params": [
               {
@@ -5809,6 +5836,42 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "status",
+                "qualified_name": "welcome status",
+                "usage": "`.welcome status`",
+                "description": "shows whether welcome cards are enabled and which channel is configured",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".welcome status"
+                ]
+              },
+              {
+                "name": "config",
+                "qualified_name": "welcome config",
+                "usage": "`.welcome config`",
+                "description": "opens the interactive components v2 configuration panel for server welcome cards",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".welcome config"
+                ]
+              },
+              {
+                "name": "off",
+                "qualified_name": "welcome off",
+                "usage": "`.welcome off`",
+                "description": "disables welcome cards in the server",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".welcome off"
+                ]
+              },
+              {
                 "name": "test",
                 "qualified_name": "welcome test",
                 "usage": "`.welcome test`",
@@ -5843,42 +5906,6 @@
                 ],
                 "examples": [
                   ".welcome setup #welcome Welcome {user} to the server!"
-                ]
-              },
-              {
-                "name": "status",
-                "qualified_name": "welcome status",
-                "usage": "`.welcome status`",
-                "description": "shows whether welcome cards are enabled and which channel is configured",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".welcome status"
-                ]
-              },
-              {
-                "name": "config",
-                "qualified_name": "welcome config",
-                "usage": "`.welcome config`",
-                "description": "opens the interactive components v2 configuration panel for server welcome cards",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".welcome config"
-                ]
-              },
-              {
-                "name": "off",
-                "qualified_name": "welcome off",
-                "usage": "`.welcome off`",
-                "description": "disables welcome cards in the server",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".welcome off"
                 ]
               }
             ],
@@ -5982,6 +6009,44 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "off",
+                "qualified_name": "bait off",
+                "usage": ".bait off",
+                "description": "disables bait and cancels all pending bait bans.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".bait off"
+                ]
+              },
+              {
+                "name": "forgive",
+                "qualified_name": "bait forgive",
+                "usage": ".bait forgive @user|user_id [reason]",
+                "description": "cancels a pending bait ban or unbans a user already banned by bait.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "user",
+                    "type": "discord.Member|int",
+                    "required": true,
+                    "desc": "Pending or banned bait user."
+                  },
+                  {
+                    "name": "reason",
+                    "type": "str",
+                    "required": false,
+                    "desc": "Appeal/forgive reason."
+                  }
+                ],
+                "examples": [
+                  ".bait forgive @user appealed",
+                  ".bait forgive 123456789012345678 verified human"
+                ]
+              },
+              {
                 "name": "unexempt",
                 "qualified_name": "bait unexempt",
                 "usage": ".bait unexempt @role",
@@ -6065,32 +6130,6 @@
                 ]
               },
               {
-                "name": "forgive",
-                "qualified_name": "bait forgive",
-                "usage": ".bait forgive @user|user_id [reason]",
-                "description": "cancels a pending bait ban or unbans a user already banned by bait.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "user",
-                    "type": "discord.Member|int",
-                    "required": true,
-                    "desc": "Pending or banned bait user."
-                  },
-                  {
-                    "name": "reason",
-                    "type": "str",
-                    "required": false,
-                    "desc": "Appeal/forgive reason."
-                  }
-                ],
-                "examples": [
-                  ".bait forgive @user appealed",
-                  ".bait forgive 123456789012345678 verified human"
-                ]
-              },
-              {
                 "name": "exempt",
                 "qualified_name": "bait exempt",
                 "usage": ".bait exempt @role",
@@ -6107,6 +6146,18 @@
                 ],
                 "examples": [
                   ".bait exempt @staff"
+                ]
+              },
+              {
+                "name": "pending",
+                "qualified_name": "bait pending",
+                "usage": ".bait pending",
+                "description": "lists users waiting for delayed bait bans.",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".bait pending"
                 ]
               },
               {
@@ -6134,18 +6185,6 @@
                 ]
               },
               {
-                "name": "pending",
-                "qualified_name": "bait pending",
-                "usage": ".bait pending",
-                "description": "lists users waiting for delayed bait bans.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".bait pending"
-                ]
-              },
-              {
                 "name": "jailrole",
                 "qualified_name": "bait jailrole",
                 "usage": ".bait jailrole @role",
@@ -6162,18 +6201,6 @@
                 ],
                 "examples": [
                   ".bait jailrole @jailed"
-                ]
-              },
-              {
-                "name": "off",
-                "qualified_name": "bait off",
-                "usage": ".bait off",
-                "description": "disables bait and cancels all pending bait bans.",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".bait off"
                 ]
               }
             ],
@@ -6761,52 +6788,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "deny",
-                "qualified_name": "cmd deny",
-                "usage": ".cmd deny <#channel>... <category|command>",
-                "description": "blocks a category or command in the specified channels.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "channels",
-                    "type": "discord.TextChannel",
-                    "required": true,
-                    "desc": "One or more channel mentions."
-                  },
-                  {
-                    "name": "target",
-                    "type": "str",
-                    "required": true,
-                    "desc": "A command name (e.g. `.play`) or category name."
-                  }
-                ],
-                "examples": [
-                  ".cmd deny #general .play",
-                  ".cmd deny #chat music"
-                ]
-              },
-              {
-                "name": "show",
-                "qualified_name": "cmd show",
-                "usage": ".cmd show [category|command]",
-                "description": "shows active channel rules for this server, or for a specific target.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "target",
-                    "type": "str",
-                    "required": false,
-                    "desc": "Optional command or category to check."
-                  }
-                ],
-                "examples": [
-                  ".cmd show",
-                  ".cmd show .ping"
-                ]
-              },
-              {
                 "name": "allow",
                 "qualified_name": "cmd allow",
                 "usage": ".cmd allow <#channel>... <category|command>",
@@ -6850,6 +6831,52 @@
                 "examples": [
                   ".cmd clear .ping",
                   ".cmd clear music"
+                ]
+              },
+              {
+                "name": "deny",
+                "qualified_name": "cmd deny",
+                "usage": ".cmd deny <#channel>... <category|command>",
+                "description": "blocks a category or command in the specified channels.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "channels",
+                    "type": "discord.TextChannel",
+                    "required": true,
+                    "desc": "One or more channel mentions."
+                  },
+                  {
+                    "name": "target",
+                    "type": "str",
+                    "required": true,
+                    "desc": "A command name (e.g. `.play`) or category name."
+                  }
+                ],
+                "examples": [
+                  ".cmd deny #general .play",
+                  ".cmd deny #chat music"
+                ]
+              },
+              {
+                "name": "show",
+                "qualified_name": "cmd show",
+                "usage": ".cmd show [category|command]",
+                "description": "shows active channel rules for this server, or for a specific target.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "target",
+                    "type": "str",
+                    "required": false,
+                    "desc": "Optional command or category to check."
+                  }
+                ],
+                "examples": [
+                  ".cmd show",
+                  ".cmd show .ping"
                 ]
               }
             ],
@@ -7104,7 +7131,7 @@
               "name": "anime",
               "args": "<query>"
             },
-            "description": "searches for an anime and returns its official seoulities streaming link",
+            "description": "searches for an anime via jikan and returns its link",
             "aliases": [],
             "owner": false,
             "admin": false,
@@ -7124,7 +7151,7 @@
                 "desc": "Anime title or keywords to search for."
               }
             ],
-            "note": "uses the jikan api connected with seoulities.com.",
+            "note": "uses the jikan api.",
             "category_id": "utility",
             "section": "Utility",
             "group": null,
@@ -7163,18 +7190,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "off",
-                "qualified_name": "bumpreminder off",
-                "usage": "`.bumpreminder off`",
-                "description": "disables disboard bump reminders and cancels active reminders",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".bumpreminder off"
-                ]
-              },
-              {
                 "name": "config",
                 "qualified_name": "bumpreminder config",
                 "usage": "`.bumpreminder config`",
@@ -7184,6 +7199,18 @@
                 "params": [],
                 "examples": [
                   ".bumpreminder config"
+                ]
+              },
+              {
+                "name": "off",
+                "qualified_name": "bumpreminder off",
+                "usage": "`.bumpreminder off`",
+                "description": "disables disboard bump reminders and cancels active reminders",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".bumpreminder off"
                 ]
               },
               {
@@ -7657,7 +7684,7 @@
               "name": "link",
               "args": ""
             },
-            "description": "displays official seoulities platform links and streaming portal info",
+            "description": "displays configured project and invite links",
             "aliases": [],
             "owner": false,
             "admin": false,
@@ -7668,7 +7695,7 @@
               ".link"
             ],
             "params": [],
-            "note": "permanent direct link to seoulities.com.",
+            "note": "configured via PORTAL_URL and DISCORD_INVITE_URL.",
             "category_id": "utility",
             "section": "Utility",
             "group": null,
@@ -8135,6 +8162,26 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "config",
+                "qualified_name": "sticky config",
+                "usage": "`.sticky config [#channel]`",
+                "description": "opens the interactive components v2 sticky message configuration panel",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "channel",
+                    "type": "channel",
+                    "required": false,
+                    "desc": "Channel to inspect; defaults to current."
+                  }
+                ],
+                "examples": [
+                  ".sticky config",
+                  ".sticky config #rules"
+                ]
+              },
+              {
                 "name": "unset",
                 "qualified_name": "sticky unset",
                 "usage": "`.sticky unset [#channel]`",
@@ -8163,26 +8210,6 @@
                 "params": [],
                 "examples": [
                   ".sticky list"
-                ]
-              },
-              {
-                "name": "config",
-                "qualified_name": "sticky config",
-                "usage": "`.sticky config [#channel]`",
-                "description": "opens the interactive components v2 sticky message configuration panel",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "channel",
-                    "type": "channel",
-                    "required": false,
-                    "desc": "Channel to inspect; defaults to current."
-                  }
-                ],
-                "examples": [
-                  ".sticky config",
-                  ".sticky config #rules"
                 ]
               }
             ],
@@ -8372,50 +8399,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "limit",
-                "qualified_name": "voice limit",
-                "usage": ".voice limit <0-99>",
-                "description": "caps how many people fit your temp room. 0 removes the cap.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "limit",
-                    "type": "int",
-                    "required": true,
-                    "desc": "User cap (0 = unlimited)."
-                  }
-                ],
-                "examples": [
-                  ".voice limit 4",
-                  ".voice limit 0"
-                ]
-              },
-              {
-                "name": "config",
-                "qualified_name": "voice config",
-                "usage": "`.voice config`",
-                "description": "opens the interactive components v2 configuration panel for join-to-create voice rooms.",
-                "perm_tier": "whitelist",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".voice config"
-                ]
-              },
-              {
-                "name": "unlock",
-                "qualified_name": "voice unlock",
-                "usage": ".voice unlock",
-                "description": "reopens your locked room.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".voice unlock"
-                ]
-              },
-              {
                 "name": "off",
                 "qualified_name": "voice off",
                 "usage": ".voice off",
@@ -8478,6 +8461,50 @@
                 ],
                 "examples": [
                   ".voice rename study hall"
+                ]
+              },
+              {
+                "name": "limit",
+                "qualified_name": "voice limit",
+                "usage": ".voice limit <0-99>",
+                "description": "caps how many people fit your temp room. 0 removes the cap.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "limit",
+                    "type": "int",
+                    "required": true,
+                    "desc": "User cap (0 = unlimited)."
+                  }
+                ],
+                "examples": [
+                  ".voice limit 4",
+                  ".voice limit 0"
+                ]
+              },
+              {
+                "name": "config",
+                "qualified_name": "voice config",
+                "usage": "`.voice config`",
+                "description": "opens the interactive components v2 configuration panel for join-to-create voice rooms.",
+                "perm_tier": "whitelist",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".voice config"
+                ]
+              },
+              {
+                "name": "unlock",
+                "qualified_name": "voice unlock",
+                "usage": ".voice unlock",
+                "description": "reopens your locked room.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".voice unlock"
                 ]
               }
             ],
@@ -8602,18 +8629,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "list",
-                "qualified_name": "bday list",
-                "usage": "`.bday list`",
-                "description": "lists all your saved birthdays",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".bday list"
-                ]
-              },
-              {
                 "name": "remove",
                 "qualified_name": "bday remove",
                 "usage": "`.bday remove [@user]`",
@@ -8634,6 +8649,18 @@
                 ],
                 "examples": [
                   ".bday remove @user"
+                ]
+              },
+              {
+                "name": "list",
+                "qualified_name": "bday list",
+                "usage": "`.bday list`",
+                "description": "lists all your saved birthdays",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".bday list"
                 ]
               }
             ],
@@ -8811,18 +8838,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "list",
-                "qualified_name": "remind list",
-                "usage": "`.remind list`",
-                "description": "lists all your active reminders",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".remind list"
-                ]
-              },
-              {
                 "name": "cancel",
                 "qualified_name": "remind cancel",
                 "usage": "`.remind cancel <id>`",
@@ -8855,6 +8870,18 @@
                 "params": [],
                 "examples": [
                   ".remind clear"
+                ]
+              },
+              {
+                "name": "list",
+                "qualified_name": "remind list",
+                "usage": "`.remind list`",
+                "description": "lists all your active reminders",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".remind list"
                 ]
               }
             ],
@@ -9085,8 +9112,7 @@
             "aliases": [
               "server",
               "si",
-              "guildinfo",
-              "seoulities"
+              "guildinfo"
             ],
             "owner": false,
             "admin": false,
@@ -9157,38 +9183,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "config",
-                "qualified_name": "starboard config",
-                "usage": "`.starboard config`",
-                "description": "opens interactive starboard configuration panel.",
-                "perm_tier": "whitelist",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".starboard config"
-                ]
-              },
-              {
-                "name": "emoji",
-                "qualified_name": "starboard emoji",
-                "usage": "`.starboard emoji <emoji>`",
-                "description": "changes the reaction emoji the starboard watches for.",
-                "perm_tier": "whitelist",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "emoji",
-                    "type": "str",
-                    "required": true,
-                    "desc": "The emoji to track for starboard entries."
-                  }
-                ],
-                "examples": [
-                  ".starboard emoji :skull:",
-                  ".starboard emoji ✦"
-                ]
-              },
-              {
                 "name": "protect",
                 "qualified_name": "starboard protect",
                 "usage": "`.starboard protect on|off`",
@@ -9226,6 +9220,38 @@
                 "examples": [
                   ".starboard threshold 3",
                   ".starboard threshold 5"
+                ]
+              },
+              {
+                "name": "emoji",
+                "qualified_name": "starboard emoji",
+                "usage": "`.starboard emoji <emoji>`",
+                "description": "changes the reaction emoji the starboard watches for.",
+                "perm_tier": "whitelist",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "emoji",
+                    "type": "str",
+                    "required": true,
+                    "desc": "The emoji to track for starboard entries."
+                  }
+                ],
+                "examples": [
+                  ".starboard emoji :skull:",
+                  ".starboard emoji ✦"
+                ]
+              },
+              {
+                "name": "config",
+                "qualified_name": "starboard config",
+                "usage": "`.starboard config`",
+                "description": "opens interactive starboard configuration panel.",
+                "perm_tier": "whitelist",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".starboard config"
                 ]
               }
             ],
@@ -9368,37 +9394,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "birthdays",
-                "qualified_name": "leaderboard birthdays",
-                "usage": "`.lb birthdays`",
-                "description": "shows birthdays coming up this month in the server.",
-                "perm_tier": "public",
-                "aliases": [
-                  "bdays",
-                  "bdaylb"
-                ],
-                "params": [],
-                "examples": [
-                  ".lb birthdays"
-                ]
-              },
-              {
-                "name": "messages",
-                "qualified_name": "leaderboard messages",
-                "usage": "`.lb messages`",
-                "description": "shows the top 200 message senders in the server.",
-                "perm_tier": "public",
-                "aliases": [
-                  "msgs",
-                  "msg",
-                  "lbm"
-                ],
-                "params": [],
-                "examples": [
-                  ".lb messages"
-                ]
-              },
-              {
                 "name": "emojis",
                 "qualified_name": "leaderboard emojis",
                 "usage": "`.lb emojis`",
@@ -9428,6 +9423,37 @@
                 "params": [],
                 "examples": [
                   ".lb vctime"
+                ]
+              },
+              {
+                "name": "birthdays",
+                "qualified_name": "leaderboard birthdays",
+                "usage": "`.lb birthdays`",
+                "description": "shows birthdays coming up this month in the server.",
+                "perm_tier": "public",
+                "aliases": [
+                  "bdays",
+                  "bdaylb"
+                ],
+                "params": [],
+                "examples": [
+                  ".lb birthdays"
+                ]
+              },
+              {
+                "name": "messages",
+                "qualified_name": "leaderboard messages",
+                "usage": "`.lb messages`",
+                "description": "shows the top 200 message senders in the server.",
+                "perm_tier": "public",
+                "aliases": [
+                  "msgs",
+                  "msg",
+                  "lbm"
+                ],
+                "params": [],
+                "examples": [
+                  ".lb messages"
                 ]
               }
             ],
@@ -9541,203 +9567,12 @@
             "subcommands": [],
             "cog_file": "translate.py"
           }
-        ],
-        "Voice TTS": [
-          {
-            "name": "stop",
-            "qualified_name": "tts stop",
-            "usage": "`.tts stop`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "stop",
-              "args": "tts stop"
-            },
-            "description": "stops current tts playback and disconnects the bot from voice channel.",
-            "aliases": [
-              "leave",
-              "disconnect"
-            ],
-            "owner": false,
-            "admin": false,
-            "staff": false,
-            "perm_tier": "public",
-            "discord_perms": [],
-            "examples": [
-              ".tts stop"
-            ],
-            "params": [],
-            "note": null,
-            "category_id": "utility",
-            "section": "Voice TTS",
-            "group": "tts",
-            "is_subcommand": true,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "voice_tts.py"
-          },
-          {
-            "name": "tts",
-            "qualified_name": "tts",
-            "usage": "`.tts <text>`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "tts",
-              "args": "<text>"
-            },
-            "description": "speaks your message in voice channel using high-fidelity natural female neural tts.",
-            "aliases": [],
-            "owner": false,
-            "admin": false,
-            "staff": false,
-            "perm_tier": "public",
-            "discord_perms": [],
-            "examples": [
-              ".tts Hello everyone in the voice channel!",
-              ".tts voice jenny",
-              ".tts voices",
-              ".tts stop"
-            ],
-            "params": [
-              {
-                "name": "text",
-                "type": "str",
-                "required": true,
-                "desc": "Message text for the bot to speak aloud in voice channel (max 400 chars)."
-              }
-            ],
-            "note": "Requires you to be in a voice channel (5s cooldown per user, max 10 queued).",
-            "category_id": "utility",
-            "section": "Voice TTS",
-            "group": null,
-            "is_subcommand": false,
-            "has_subcommands": true,
-            "subcommands": [
-              {
-                "name": "voices",
-                "qualified_name": "tts voices",
-                "usage": "`.tts voices`",
-                "description": "lists all available female neural voice models.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".tts voices"
-                ]
-              },
-              {
-                "name": "stop",
-                "qualified_name": "tts stop",
-                "usage": "`.tts stop`",
-                "description": "stops current tts playback and disconnects the bot from voice channel.",
-                "perm_tier": "public",
-                "aliases": [
-                  "leave",
-                  "disconnect"
-                ],
-                "params": [],
-                "examples": [
-                  ".tts stop"
-                ]
-              },
-              {
-                "name": "voice",
-                "qualified_name": "tts voice",
-                "usage": "`.tts voice [voice_name]`",
-                "description": "switches the active female tts voice for this server.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "voice_name",
-                    "type": "str",
-                    "required": false,
-                    "desc": "Voice identifier (e.g., `ava`, `jenny`, `emma`, `sonia`, `nanami`)."
-                  }
-                ],
-                "examples": [
-                  ".tts voice ava",
-                  ".tts voice jenny",
-                  ".tts voice sonia",
-                  ".tts voice nanami"
-                ]
-              }
-            ],
-            "cog_file": "voice_tts.py"
-          },
-          {
-            "name": "voice",
-            "qualified_name": "tts voice",
-            "usage": "`.tts voice [voice_name]`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "voice",
-              "args": "tts voice [voice_name]"
-            },
-            "description": "switches the active female tts voice for this server.",
-            "aliases": [],
-            "owner": false,
-            "admin": false,
-            "staff": false,
-            "perm_tier": "public",
-            "discord_perms": [],
-            "examples": [
-              ".tts voice ava",
-              ".tts voice jenny",
-              ".tts voice sonia",
-              ".tts voice nanami"
-            ],
-            "params": [
-              {
-                "name": "voice_name",
-                "type": "str",
-                "required": false,
-                "desc": "Voice identifier (e.g., `ava`, `jenny`, `emma`, `sonia`, `nanami`)."
-              }
-            ],
-            "note": null,
-            "category_id": "utility",
-            "section": "Voice TTS",
-            "group": "tts",
-            "is_subcommand": true,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "voice_tts.py"
-          },
-          {
-            "name": "voices",
-            "qualified_name": "tts voices",
-            "usage": "`.tts voices`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "voices",
-              "args": "tts voices"
-            },
-            "description": "lists all available female neural voice models.",
-            "aliases": [],
-            "owner": false,
-            "admin": false,
-            "staff": false,
-            "perm_tier": "public",
-            "discord_perms": [],
-            "examples": [
-              ".tts voices"
-            ],
-            "params": [],
-            "note": null,
-            "category_id": "utility",
-            "section": "Voice TTS",
-            "group": "tts",
-            "is_subcommand": true,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "voice_tts.py"
-          }
         ]
       }
     },
     "ai": {
       "label": "AI",
-      "desc": "AI-assisted conversations, text generation, and direct messaging.",
+      "desc": "AI assisted conversations, text generation, and direct messaging.",
       "admin": false,
       "owner": false,
       "staff": false,
@@ -10305,49 +10140,6 @@
             "subcommands": [],
             "cog_file": "ai.py"
           }
-        ],
-        "Image Gen": [
-          {
-            "name": "imagine",
-            "qualified_name": "imagine",
-            "usage": "`.imagine <prompt>`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "imagine",
-              "args": "<prompt>"
-            },
-            "description": "generate high-definition artwork using the nvidia flux image model",
-            "aliases": [
-              "draw",
-              "gen"
-            ],
-            "owner": false,
-            "admin": false,
-            "staff": false,
-            "perm_tier": "public",
-            "discord_perms": [],
-            "examples": [
-              ".imagine cyberpunk city in the rain at midnight",
-              ".imagine aesthetic anime bedroom with warm sunset lighting",
-              ".draw futuristic mechanical butterfly glowing neon blue"
-            ],
-            "params": [
-              {
-                "name": "prompt",
-                "type": "str",
-                "required": true,
-                "desc": "detailed text description of the image to generate"
-              }
-            ],
-            "note": "uses nvidia flux.2 klein model with multi-key failover and high-res fallbacks",
-            "category_id": "ai",
-            "section": "Image Gen",
-            "group": null,
-            "is_subcommand": false,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "imagine.py"
-          }
         ]
       }
     },
@@ -10541,25 +10333,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "json",
-                "qualified_name": "embed json",
-                "usage": "`.embed json <json_payload>`",
-                "description": "parses and posts a raw discord embed json payload",
-                "perm_tier": "staff",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "payload",
-                    "type": "str",
-                    "required": true,
-                    "desc": "Valid Discord embed JSON string or attached .json file."
-                  }
-                ],
-                "examples": [
-                  ".embed json {\"title\": \"Announcement\", \"description\": \"Hello world\", \"color\": 1184278}"
-                ]
-              },
-              {
                 "name": "raw",
                 "qualified_name": "embed raw",
                 "usage": "`.embed raw <message_id_or_link>`",
@@ -10602,6 +10375,25 @@
                 "examples": [
                   ".embed edit 1234567890 Updated Title | New description",
                   ".embed edit 1234567890 #general 1234567890 Updated Title | New description"
+                ]
+              },
+              {
+                "name": "json",
+                "qualified_name": "embed json",
+                "usage": "`.embed json <json_payload>`",
+                "description": "parses and posts a raw discord embed json payload",
+                "perm_tier": "staff",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "payload",
+                    "type": "str",
+                    "required": true,
+                    "desc": "Valid Discord embed JSON string or attached .json file."
+                  }
+                ],
+                "examples": [
+                  ".embed json {\"title\": \"Announcement\", \"description\": \"Hello world\", \"color\": 1184278}"
                 ]
               }
             ],
@@ -10713,6 +10505,66 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "font",
+                "qualified_name": "theme font",
+                "usage": "`.theme font [font_name|list|set|reset]`",
+                "description": "manages channel fonts — list, set, reset.",
+                "perm_tier": "guild_owner",
+                "aliases": [
+                  "f"
+                ],
+                "params": [],
+                "examples": [
+                  ".theme font list",
+                  ".theme font bold all",
+                  ".tfont bold all"
+                ]
+              },
+              {
+                "name": "reset",
+                "qualified_name": "theme reset",
+                "usage": "`.theme reset`",
+                "description": "undoes the last `.theme apply` — restores roles and channels from the snapshot.",
+                "perm_tier": "guild_owner",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".theme reset"
+                ]
+              },
+              {
+                "name": "save",
+                "qualified_name": "theme save",
+                "usage": "`.theme save <name>`",
+                "description": "saves the current server role and channel state as a named preset.",
+                "perm_tier": "guild_owner",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "desc": "Name for the preset."
+                  }
+                ],
+                "examples": [
+                  ".theme save mytheme",
+                  ".theme save backup1"
+                ]
+              },
+              {
+                "name": "undo",
+                "qualified_name": "theme undo",
+                "usage": "`.theme undo`",
+                "description": "alias for `.theme reset` — pops a single snapshot to undo the last change.",
+                "perm_tier": "guild_owner",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".theme undo"
+                ]
+              },
+              {
                 "name": "prefix",
                 "qualified_name": "theme prefix",
                 "usage": "`.theme prefix [add|scan|remove|list]`",
@@ -10726,18 +10578,6 @@
                   ".theme prefix add ✦ #general",
                   ".theme prefix scan all",
                   ".tprefix ✦ #general"
-                ]
-              },
-              {
-                "name": "undo",
-                "qualified_name": "theme undo",
-                "usage": "`.theme undo`",
-                "description": "alias for `.theme reset` — pops a single snapshot to undo the last change.",
-                "perm_tier": "guild_owner",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".theme undo"
                 ]
               },
               {
@@ -11003,54 +10843,6 @@
                 "examples": [
                   ".theme setbanner https://i.imgur.com/banner.png",
                   ".theme setbanner"
-                ]
-              },
-              {
-                "name": "font",
-                "qualified_name": "theme font",
-                "usage": "`.theme font [font_name|list|set|reset]`",
-                "description": "manages channel fonts — list, set, reset.",
-                "perm_tier": "guild_owner",
-                "aliases": [
-                  "f"
-                ],
-                "params": [],
-                "examples": [
-                  ".theme font list",
-                  ".theme font bold all",
-                  ".tfont bold all"
-                ]
-              },
-              {
-                "name": "reset",
-                "qualified_name": "theme reset",
-                "usage": "`.theme reset`",
-                "description": "undoes the last `.theme apply` — restores roles and channels from the snapshot.",
-                "perm_tier": "guild_owner",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".theme reset"
-                ]
-              },
-              {
-                "name": "save",
-                "qualified_name": "theme save",
-                "usage": "`.theme save <name>`",
-                "description": "saves the current server role and channel state as a named preset.",
-                "perm_tier": "guild_owner",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "name",
-                    "type": "str",
-                    "required": true,
-                    "desc": "Name for the preset."
-                  }
-                ],
-                "examples": [
-                  ".theme save mytheme",
-                  ".theme save backup1"
                 ]
               }
             ],
@@ -11348,29 +11140,15 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "set",
-                "qualified_name": "theme font set",
-                "usage": "`.theme font set <font> [all|<#cat> ...]`",
-                "description": "applies a unicode font to channel names.",
+                "name": "list",
+                "qualified_name": "theme font list",
+                "usage": "`.theme font list`",
+                "description": "shows all available unicode font styles with live examples.",
                 "perm_tier": "guild_owner",
                 "aliases": [],
-                "params": [
-                  {
-                    "name": "font",
-                    "type": "str",
-                    "required": true,
-                    "desc": "Font style name (from `.theme font list`)."
-                  },
-                  {
-                    "name": "target",
-                    "type": "str",
-                    "required": false,
-                    "desc": "`all` for server-wide, or one or more category mentions."
-                  }
-                ],
+                "params": [],
                 "examples": [
-                  ".theme font set cursive #general",
-                  ".theme font set bold all"
+                  ".theme font list"
                 ]
               },
               {
@@ -11394,15 +11172,29 @@
                 ]
               },
               {
-                "name": "list",
-                "qualified_name": "theme font list",
-                "usage": "`.theme font list`",
-                "description": "shows all available unicode font styles with live examples.",
+                "name": "set",
+                "qualified_name": "theme font set",
+                "usage": "`.theme font set <font> [all|<#cat> ...]`",
+                "description": "applies a unicode font to channel names.",
                 "perm_tier": "guild_owner",
                 "aliases": [],
-                "params": [],
+                "params": [
+                  {
+                    "name": "font",
+                    "type": "str",
+                    "required": true,
+                    "desc": "Font style name (from `.theme font list`)."
+                  },
+                  {
+                    "name": "target",
+                    "type": "str",
+                    "required": false,
+                    "desc": "`all` for server-wide, or one or more category mentions."
+                  }
+                ],
                 "examples": [
-                  ".theme font list"
+                  ".theme font set cursive #general",
+                  ".theme font set bold all"
                 ]
               }
             ],
@@ -11437,88 +11229,6 @@
             "is_subcommand": true,
             "has_subcommands": true,
             "subcommands": [
-              {
-                "name": "delete",
-                "qualified_name": "theme group delete",
-                "usage": "`.theme group delete <name>`",
-                "description": "deletes a prefix group record. does not rename any channels.",
-                "perm_tier": "guild_owner",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "name",
-                    "type": "str",
-                    "required": true,
-                    "desc": "Name of the group to delete."
-                  }
-                ],
-                "examples": [
-                  ".theme group delete gaming"
-                ]
-              },
-              {
-                "name": "apply",
-                "qualified_name": "theme group apply",
-                "usage": "`.theme group apply <name> #channel`",
-                "description": "stamps a group's prefix onto one specific channel without adding it to the group.",
-                "perm_tier": "guild_owner",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "name",
-                    "type": "str",
-                    "required": true,
-                    "desc": "Name of the group whose prefix to use."
-                  },
-                  {
-                    "name": "channel",
-                    "type": "discord.TextChannel",
-                    "required": true,
-                    "desc": "The channel to stamp the prefix on."
-                  }
-                ],
-                "examples": [
-                  ".theme group apply gaming #random"
-                ]
-              },
-              {
-                "name": "setup",
-                "qualified_name": "theme group setup",
-                "usage": "`.theme group setup`",
-                "description": "scans the entire server for prefixes and interactively creates named prefix groups.",
-                "perm_tier": "guild_owner",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".theme group setup"
-                ]
-              },
-              {
-                "name": "add",
-                "qualified_name": "theme group add",
-                "usage": "`.theme group add <name> #category`",
-                "description": "adds a category to a group and applies the group's prefix to all its channels.",
-                "perm_tier": "guild_owner",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "name",
-                    "type": "str",
-                    "required": true,
-                    "desc": "Name of the target group."
-                  },
-                  {
-                    "name": "category",
-                    "type": "discord.CategoryChannel",
-                    "required": true,
-                    "desc": "The category to add to the group."
-                  }
-                ],
-                "examples": [
-                  ".theme group add gaming #game-chat",
-                  ".theme group add info #information"
-                ]
-              },
               {
                 "name": "remove",
                 "qualified_name": "theme group remove",
@@ -11571,6 +11281,32 @@
                 ]
               },
               {
+                "name": "add",
+                "qualified_name": "theme group add",
+                "usage": "`.theme group add <name> #category`",
+                "description": "adds a category to a group and applies the group's prefix to all its channels.",
+                "perm_tier": "guild_owner",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "desc": "Name of the target group."
+                  },
+                  {
+                    "name": "category",
+                    "type": "discord.CategoryChannel",
+                    "required": true,
+                    "desc": "The category to add to the group."
+                  }
+                ],
+                "examples": [
+                  ".theme group add gaming #game-chat",
+                  ".theme group add info #information"
+                ]
+              },
+              {
                 "name": "set",
                 "qualified_name": "theme group set",
                 "usage": "`.theme group set <name> <new prefix>`",
@@ -11607,8 +11343,93 @@
                 "examples": [
                   ".theme group list"
                 ]
+              },
+              {
+                "name": "delete",
+                "qualified_name": "theme group delete",
+                "usage": "`.theme group delete <name>`",
+                "description": "deletes a prefix group record. does not rename any channels.",
+                "perm_tier": "guild_owner",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "desc": "Name of the group to delete."
+                  }
+                ],
+                "examples": [
+                  ".theme group delete gaming"
+                ]
+              },
+              {
+                "name": "setup",
+                "qualified_name": "theme group setup",
+                "usage": "`.theme group setup`",
+                "description": "scans the entire server for prefixes and interactively creates named prefix groups.",
+                "perm_tier": "guild_owner",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".theme group setup"
+                ]
+              },
+              {
+                "name": "apply",
+                "qualified_name": "theme group apply",
+                "usage": "`.theme group apply <name> #channel`",
+                "description": "stamps a group's prefix onto one specific channel without adding it to the group.",
+                "perm_tier": "guild_owner",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "desc": "Name of the group whose prefix to use."
+                  },
+                  {
+                    "name": "channel",
+                    "type": "discord.TextChannel",
+                    "required": true,
+                    "desc": "The channel to stamp the prefix on."
+                  }
+                ],
+                "examples": [
+                  ".theme group apply gaming #random"
+                ]
               }
             ],
+            "cog_file": "theme.py"
+          },
+          {
+            "name": "list",
+            "qualified_name": "theme font list",
+            "usage": "`.theme font list`",
+            "usage_parts": {
+              "prefix": ".",
+              "name": "list",
+              "args": "theme font list"
+            },
+            "description": "shows all available unicode font styles with live examples.",
+            "aliases": [],
+            "owner": true,
+            "admin": true,
+            "staff": true,
+            "perm_tier": "guild_owner",
+            "discord_perms": [],
+            "examples": [
+              ".theme font list"
+            ],
+            "params": [],
+            "note": "Each font style is displayed with a sample of how it transforms text.",
+            "category_id": "theme",
+            "section": "Channels",
+            "group": "font",
+            "is_subcommand": true,
+            "has_subcommands": false,
+            "subcommands": [],
             "cog_file": "theme.py"
           },
           {
@@ -11670,35 +11491,6 @@
             "cog_file": "theme.py"
           },
           {
-            "name": "list",
-            "qualified_name": "theme font list",
-            "usage": "`.theme font list`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "list",
-              "args": "theme font list"
-            },
-            "description": "shows all available unicode font styles with live examples.",
-            "aliases": [],
-            "owner": true,
-            "admin": true,
-            "staff": true,
-            "perm_tier": "guild_owner",
-            "discord_perms": [],
-            "examples": [
-              ".theme font list"
-            ],
-            "params": [],
-            "note": "Each font style is displayed with a sample of how it transforms text.",
-            "category_id": "theme",
-            "section": "Channels",
-            "group": "font",
-            "is_subcommand": true,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "theme.py"
-          },
-          {
             "name": "prefix",
             "qualified_name": "theme prefix",
             "usage": "`.theme prefix [add|scan|remove|list]`",
@@ -11729,58 +11521,6 @@
             "is_subcommand": true,
             "has_subcommands": true,
             "subcommands": [
-              {
-                "name": "server",
-                "qualified_name": "theme prefix server",
-                "usage": "`.theme prefix server <emoji>`",
-                "description": "applies a prefix to every channel in the server, or removes all prefixes server-wide.",
-                "perm_tier": "guild_owner",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "emoji",
-                    "type": "str",
-                    "required": false,
-                    "desc": "Emoji to apply server-wide. Omit to remove all prefixes."
-                  }
-                ],
-                "examples": [
-                  ".theme prefix server ★",
-                  ".theme prefix server"
-                ]
-              },
-              {
-                "name": "scan",
-                "qualified_name": "theme prefix scan",
-                "usage": "`.theme prefix scan <#cat|all>`",
-                "description": "detects existing emoji/symbol prefixes in a category or server-wide.",
-                "perm_tier": "guild_owner",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "target",
-                    "type": "str",
-                    "required": false,
-                    "desc": "Category mention to scan, or `all` to scan every channel."
-                  }
-                ],
-                "examples": [
-                  ".theme prefix scan #general-category",
-                  ".theme prefix scan all"
-                ]
-              },
-              {
-                "name": "undo",
-                "qualified_name": "theme prefix undo",
-                "usage": "`.theme prefix undo`",
-                "description": "undoes the last prefix operation (add, remove, or all).",
-                "perm_tier": "guild_owner",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".theme prefix undo"
-                ]
-              },
               {
                 "name": "remove",
                 "qualified_name": "theme prefix remove",
@@ -11863,6 +11603,58 @@
                 "params": [],
                 "examples": [
                   ".theme prefix list"
+                ]
+              },
+              {
+                "name": "server",
+                "qualified_name": "theme prefix server",
+                "usage": "`.theme prefix server <emoji>`",
+                "description": "applies a prefix to every channel in the server, or removes all prefixes server-wide.",
+                "perm_tier": "guild_owner",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "emoji",
+                    "type": "str",
+                    "required": false,
+                    "desc": "Emoji to apply server-wide. Omit to remove all prefixes."
+                  }
+                ],
+                "examples": [
+                  ".theme prefix server ★",
+                  ".theme prefix server"
+                ]
+              },
+              {
+                "name": "scan",
+                "qualified_name": "theme prefix scan",
+                "usage": "`.theme prefix scan <#cat|all>`",
+                "description": "detects existing emoji/symbol prefixes in a category or server-wide.",
+                "perm_tier": "guild_owner",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "target",
+                    "type": "str",
+                    "required": false,
+                    "desc": "Category mention to scan, or `all` to scan every channel."
+                  }
+                ],
+                "examples": [
+                  ".theme prefix scan #general-category",
+                  ".theme prefix scan all"
+                ]
+              },
+              {
+                "name": "undo",
+                "qualified_name": "theme prefix undo",
+                "usage": "`.theme prefix undo`",
+                "description": "undoes the last prefix operation (add, remove, or all).",
+                "perm_tier": "guild_owner",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".theme prefix undo"
                 ]
               }
             ],
@@ -12103,49 +11895,6 @@
           },
           {
             "name": "set",
-            "qualified_name": "theme group set",
-            "usage": "`.theme group set <name> <new prefix>`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "set",
-              "args": "theme group set <name> <new prefix>"
-            },
-            "description": "changes a group's prefix and renames all channels in that group.",
-            "aliases": [],
-            "owner": true,
-            "admin": true,
-            "staff": true,
-            "perm_tier": "guild_owner",
-            "discord_perms": [],
-            "examples": [
-              ".theme group set gaming 🕹️",
-              ".theme group set info 📋"
-            ],
-            "params": [
-              {
-                "name": "name",
-                "type": "str",
-                "required": true,
-                "desc": "Name of the group to update."
-              },
-              {
-                "name": "new prefix",
-                "type": "str",
-                "required": true,
-                "desc": "The new prefix emoji or symbol."
-              }
-            ],
-            "note": "All channels in the group are immediately renamed with the new prefix.",
-            "category_id": "theme",
-            "section": "Channels",
-            "group": "group",
-            "is_subcommand": true,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "theme.py"
-          },
-          {
-            "name": "set",
             "qualified_name": "theme font set",
             "usage": "`.theme font set <font> [all|<#cat> ...]`",
             "usage_parts": {
@@ -12182,6 +11931,49 @@
             "category_id": "theme",
             "section": "Channels",
             "group": "font",
+            "is_subcommand": true,
+            "has_subcommands": false,
+            "subcommands": [],
+            "cog_file": "theme.py"
+          },
+          {
+            "name": "set",
+            "qualified_name": "theme group set",
+            "usage": "`.theme group set <name> <new prefix>`",
+            "usage_parts": {
+              "prefix": ".",
+              "name": "set",
+              "args": "theme group set <name> <new prefix>"
+            },
+            "description": "changes a group's prefix and renames all channels in that group.",
+            "aliases": [],
+            "owner": true,
+            "admin": true,
+            "staff": true,
+            "perm_tier": "guild_owner",
+            "discord_perms": [],
+            "examples": [
+              ".theme group set gaming 🕹️",
+              ".theme group set info 📋"
+            ],
+            "params": [
+              {
+                "name": "name",
+                "type": "str",
+                "required": true,
+                "desc": "Name of the group to update."
+              },
+              {
+                "name": "new prefix",
+                "type": "str",
+                "required": true,
+                "desc": "The new prefix emoji or symbol."
+              }
+            ],
+            "note": "All channels in the group are immediately renamed with the new prefix.",
+            "category_id": "theme",
+            "section": "Channels",
+            "group": "group",
             "is_subcommand": true,
             "has_subcommands": false,
             "subcommands": [],
@@ -12743,18 +12535,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "clear",
-                "qualified_name": "theme roles clear",
-                "usage": "`.theme roles clear`",
-                "description": "wipes all slot mappings. discord role names are unchanged; remap with `.theme roles setup`.",
-                "perm_tier": "guild_owner",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".theme roles clear"
-                ]
-              },
-              {
                 "name": "setup",
                 "qualified_name": "theme roles setup",
                 "usage": "`.theme roles setup`",
@@ -12764,6 +12544,18 @@
                 "params": [],
                 "examples": [
                   ".theme roles setup"
+                ]
+              },
+              {
+                "name": "clear",
+                "qualified_name": "theme roles clear",
+                "usage": "`.theme roles clear`",
+                "description": "wipes all slot mappings. discord role names are unchanged; remap with `.theme roles setup`.",
+                "perm_tier": "guild_owner",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".theme roles clear"
                 ]
               }
             ],
@@ -14213,6 +14005,30 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "disable",
+                "qualified_name": "levelnotify disable",
+                "usage": "`.levelnotify disable`",
+                "description": "disables your personal level-up notifications in this server.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".levelnotify disable"
+                ]
+              },
+              {
+                "name": "enable",
+                "qualified_name": "levelnotify enable",
+                "usage": "`.levelnotify enable`",
+                "description": "enables your personal level-up notifications in this server.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".levelnotify enable"
+                ]
+              },
+              {
                 "name": "server",
                 "qualified_name": "levelnotify server",
                 "usage": "`.levelnotify server [enable|disable]`",
@@ -14231,30 +14047,6 @@
                   ".levelnotify server",
                   ".levelnotify server disable",
                   ".levelnotify server enable"
-                ]
-              },
-              {
-                "name": "enable",
-                "qualified_name": "levelnotify enable",
-                "usage": "`.levelnotify enable`",
-                "description": "enables your personal level-up notifications in this server.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".levelnotify enable"
-                ]
-              },
-              {
-                "name": "disable",
-                "qualified_name": "levelnotify disable",
-                "usage": "`.levelnotify disable`",
-                "description": "disables your personal level-up notifications in this server.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".levelnotify disable"
                 ]
               }
             ],
@@ -15551,39 +15343,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "shuffle",
-                "qualified_name": "queue shuffle",
-                "usage": "`.queue shuffle`",
-                "description": "shuffles the queue in place.",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".queue shuffle"
-                ]
-              },
-              {
-                "name": "skipto",
-                "qualified_name": "queue skipto",
-                "usage": "`.queue skipto <pos>`",
-                "description": "skips directly to a specific position in the queue.",
-                "perm_tier": "public",
-                "aliases": [
-                  "st"
-                ],
-                "params": [
-                  {
-                    "name": "pos",
-                    "type": "int",
-                    "required": true,
-                    "desc": "Queue position to skip to."
-                  }
-                ],
-                "examples": [
-                  ".queue skipto 5"
-                ]
-              },
-              {
                 "name": "remove",
                 "qualified_name": "queue remove",
                 "usage": "`.queue remove <position>`",
@@ -15655,6 +15414,39 @@
                 "params": [],
                 "examples": [
                   ".queue dedupe"
+                ]
+              },
+              {
+                "name": "shuffle",
+                "qualified_name": "queue shuffle",
+                "usage": "`.queue shuffle`",
+                "description": "shuffles the queue in place.",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".queue shuffle"
+                ]
+              },
+              {
+                "name": "skipto",
+                "qualified_name": "queue skipto",
+                "usage": "`.queue skipto <pos>`",
+                "description": "skips directly to a specific position in the queue.",
+                "perm_tier": "public",
+                "aliases": [
+                  "st"
+                ],
+                "params": [
+                  {
+                    "name": "pos",
+                    "type": "int",
+                    "required": true,
+                    "desc": "Queue position to skip to."
+                  }
+                ],
+                "examples": [
+                  ".queue skipto 5"
                 ]
               }
             ],
@@ -16570,44 +16362,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "info",
-                "qualified_name": "playlist info",
-                "usage": "`.playlist info <name>`",
-                "description": "shows tracks in a saved playlist",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "name",
-                    "type": "str",
-                    "required": true,
-                    "desc": "name of the playlist to inspect"
-                  }
-                ],
-                "examples": [
-                  ".playlist info chill"
-                ]
-              },
-              {
-                "name": "load",
-                "qualified_name": "playlist load",
-                "usage": "`.playlist load <name>`",
-                "description": "loads a saved playlist into the queue",
-                "perm_tier": "public",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "name",
-                    "type": "str",
-                    "required": true,
-                    "desc": "name of the playlist to load"
-                  }
-                ],
-                "examples": [
-                  ".playlist load chill"
-                ]
-              },
-              {
                 "name": "list",
                 "qualified_name": "playlist list",
                 "usage": "`.playlist list`",
@@ -16660,6 +16414,44 @@
                 ],
                 "examples": [
                   ".playlist delete chill"
+                ]
+              },
+              {
+                "name": "info",
+                "qualified_name": "playlist info",
+                "usage": "`.playlist info <name>`",
+                "description": "shows tracks in a saved playlist",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "desc": "name of the playlist to inspect"
+                  }
+                ],
+                "examples": [
+                  ".playlist info chill"
+                ]
+              },
+              {
+                "name": "load",
+                "qualified_name": "playlist load",
+                "usage": "`.playlist load <name>`",
+                "description": "loads a saved playlist into the queue",
+                "perm_tier": "public",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "name",
+                    "type": "str",
+                    "required": true,
+                    "desc": "name of the playlist to load"
+                  }
+                ],
+                "examples": [
+                  ".playlist load chill"
                 ]
               }
             ],
@@ -17350,6 +17142,32 @@
             "has_subcommands": true,
             "subcommands": [
               {
+                "name": "add",
+                "qualified_name": "rpc add",
+                "usage": "`.rpc add [emoji] <text>`",
+                "description": "adds a custom-status entry for rotation.",
+                "perm_tier": "creator",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "emoji",
+                    "type": "str",
+                    "required": false,
+                    "desc": "Optional emoji prefix."
+                  },
+                  {
+                    "name": "text",
+                    "type": "str",
+                    "required": true,
+                    "desc": "Status text."
+                  }
+                ],
+                "examples": [
+                  ".rpc add ✦ playing with fire",
+                  ".rpc add listening to music"
+                ]
+              },
+              {
                 "name": "clear",
                 "qualified_name": "rpc clear",
                 "usage": "`.rpc clear`",
@@ -17402,32 +17220,6 @@
                 "examples": [
                   ".rpc interval 30",
                   ".rpc interval 120"
-                ]
-              },
-              {
-                "name": "add",
-                "qualified_name": "rpc add",
-                "usage": "`.rpc add [emoji] <text>`",
-                "description": "adds a custom-status entry for rotation.",
-                "perm_tier": "creator",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "emoji",
-                    "type": "str",
-                    "required": false,
-                    "desc": "Optional emoji prefix."
-                  },
-                  {
-                    "name": "text",
-                    "type": "str",
-                    "required": true,
-                    "desc": "Status text."
-                  }
-                ],
-                "examples": [
-                  ".rpc add ✦ playing with fire",
-                  ".rpc add listening to music"
                 ]
               }
             ],
@@ -18004,7 +17796,7 @@
               "administrator"
             ],
             "examples": [
-              ".vanity substring seoulities",
+              ".vanity substring myguild",
               ".vanity substring .gg/myguild"
             ],
             "params": [
@@ -18045,7 +17837,7 @@
             "examples": [
               ".vanity",
               ".vanity config",
-              ".vanity substring .gg/seoulities"
+              ".vanity substring .gg/myguild"
             ],
             "params": [],
             "note": "requires administrator permission. subcommands: `config`, `substring`, `channel`, `message`, `role`, `reset`.",
@@ -18055,6 +17847,46 @@
             "is_subcommand": false,
             "has_subcommands": true,
             "subcommands": [
+              {
+                "name": "role",
+                "qualified_name": "vanity role",
+                "usage": "`.vanity role <@role>`",
+                "description": "sets the reward role auto-assigned when a member reps the vanity status",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "role",
+                    "type": "role",
+                    "required": true,
+                    "desc": "The role to automatically grant."
+                  }
+                ],
+                "examples": [
+                  ".vanity role @Vanity Rep",
+                  ".vanity role @Supporter"
+                ]
+              },
+              {
+                "name": "substring",
+                "qualified_name": "vanity substring",
+                "usage": "`.vanity substring <text>`",
+                "description": "sets the status text substring matched in member custom statuses",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "text",
+                    "type": "str",
+                    "required": true,
+                    "desc": "The text snippet to match inside member statuses."
+                  }
+                ],
+                "examples": [
+                  ".vanity substring myguild",
+                  ".vanity substring .gg/myguild"
+                ]
+              },
               {
                 "name": "config",
                 "qualified_name": "vanity config",
@@ -18087,6 +17919,18 @@
                 ]
               },
               {
+                "name": "reset",
+                "qualified_name": "vanity reset",
+                "usage": "`.vanity reset`",
+                "description": "completely resets all vanity tracker settings for this server",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [],
+                "examples": [
+                  ".vanity reset"
+                ]
+              },
+              {
                 "name": "channel",
                 "qualified_name": "vanity channel",
                 "usage": "`.vanity channel <#channel>`",
@@ -18104,58 +17948,6 @@
                 "examples": [
                   ".vanity channel #announcements",
                   ".vanity channel #reps"
-                ]
-              },
-              {
-                "name": "substring",
-                "qualified_name": "vanity substring",
-                "usage": "`.vanity substring <text>`",
-                "description": "sets the status text substring matched in member custom statuses",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "text",
-                    "type": "str",
-                    "required": true,
-                    "desc": "The text snippet to match inside member statuses."
-                  }
-                ],
-                "examples": [
-                  ".vanity substring seoulities",
-                  ".vanity substring .gg/myguild"
-                ]
-              },
-              {
-                "name": "reset",
-                "qualified_name": "vanity reset",
-                "usage": "`.vanity reset`",
-                "description": "completely resets all vanity tracker settings for this server",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".vanity reset"
-                ]
-              },
-              {
-                "name": "role",
-                "qualified_name": "vanity role",
-                "usage": "`.vanity role <@role>`",
-                "description": "sets the reward role auto-assigned when a member reps the vanity status",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "role",
-                    "type": "role",
-                    "required": true,
-                    "desc": "The role to automatically grant."
-                  }
-                ],
-                "examples": [
-                  ".vanity role @Vanity Rep",
-                  ".vanity role @Supporter"
                 ]
               }
             ],
@@ -18617,25 +18409,6 @@
             "has_subcommands": true,
             "subcommands": [
               {
-                "name": "clear",
-                "qualified_name": "warn clear",
-                "usage": "`.warn clear <@user>`",
-                "description": "clears all active warnings and resets the penalty counter for a member",
-                "perm_tier": "admin",
-                "aliases": [],
-                "params": [
-                  {
-                    "name": "user",
-                    "type": "user",
-                    "required": true,
-                    "desc": "Member whose warnings should be cleared."
-                  }
-                ],
-                "examples": [
-                  ".warn clear @someone"
-                ]
-              },
-              {
                 "name": "log",
                 "qualified_name": "warn log",
                 "usage": "`.warn log [#channel]`",
@@ -18653,6 +18426,25 @@
                 "examples": [
                   ".warn log",
                   ".warn log #mod-logs"
+                ]
+              },
+              {
+                "name": "clear",
+                "qualified_name": "warn clear",
+                "usage": "`.warn clear <@user>`",
+                "description": "clears all active warnings and resets the penalty counter for a member",
+                "perm_tier": "admin",
+                "aliases": [],
+                "params": [
+                  {
+                    "name": "user",
+                    "type": "user",
+                    "required": true,
+                    "desc": "Member whose warnings should be cleared."
+                  }
+                ],
+                "examples": [
+                  ".warn clear @someone"
                 ]
               }
             ],
@@ -18696,168 +18488,6 @@
             "has_subcommands": false,
             "subcommands": [],
             "cog_file": "warns.py"
-          }
-        ]
-      }
-    },
-    "developer": {
-      "label": "Developer",
-      "desc": "Automated in-server smoke test runner and command sandbox testing.",
-      "admin": true,
-      "owner": true,
-      "staff": true,
-      "icon": "▪",
-      "sections": {
-        "Developer": [
-          {
-            "name": "dry",
-            "qualified_name": "testrun dry",
-            "usage": "`.testrun dry`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "dry",
-              "args": "testrun dry"
-            },
-            "description": "previews the test runner execution plan without acquiring the run lock",
-            "aliases": [],
-            "owner": true,
-            "admin": true,
-            "staff": true,
-            "perm_tier": "creator",
-            "discord_perms": [],
-            "examples": [
-              ".testrun dry"
-            ],
-            "params": [],
-            "note": "strictly restricted to creator in test server 1555444819671908362",
-            "category_id": "developer",
-            "section": "Developer",
-            "group": "testrun",
-            "is_subcommand": true,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "testrunner.py"
-          },
-          {
-            "name": "testrun",
-            "qualified_name": "testrun",
-            "usage": "`.testrun [cmd|dry|all]`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "testrun",
-              "args": "[cmd|dry|all]"
-            },
-            "description": "runs automated smoke tests on safe bot commands in the test server",
-            "aliases": [],
-            "owner": true,
-            "admin": true,
-            "staff": true,
-            "perm_tier": "creator",
-            "discord_perms": [],
-            "examples": [
-              ".testrun",
-              ".testrun ping",
-              ".testrun dry",
-              ".testrun all"
-            ],
-            "params": [
-              {
-                "name": "cmd",
-                "type": "str",
-                "required": false,
-                "desc": "command name, 'dry' for preview, or 'all'"
-              }
-            ],
-            "note": "strictly restricted to creator in test server 1555444819671908362",
-            "category_id": "developer",
-            "section": "Developer",
-            "group": null,
-            "is_subcommand": false,
-            "has_subcommands": true,
-            "subcommands": [
-              {
-                "name": "dry",
-                "qualified_name": "testrun dry",
-                "usage": "`.testrun dry`",
-                "description": "previews the test runner execution plan without acquiring the run lock",
-                "perm_tier": "creator",
-                "aliases": [],
-                "params": [],
-                "examples": [
-                  ".testrun dry"
-                ]
-              }
-            ],
-            "cog_file": "testrunner.py"
-          },
-          {
-            "name": "testserversetup",
-            "qualified_name": "testserversetup",
-            "usage": "`.testserversetup`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "testserversetup",
-              "args": ""
-            },
-            "description": "provisions or repairs categories, channels, and roles in the test server",
-            "aliases": [
-              "testserverrepair"
-            ],
-            "owner": true,
-            "admin": true,
-            "staff": true,
-            "perm_tier": "creator",
-            "discord_perms": [],
-            "examples": [
-              ".testserversetup",
-              ".testserverrepair"
-            ],
-            "params": [],
-            "note": "strictly restricted to creator in test server 1555444819671908362",
-            "category_id": "developer",
-            "section": "Developer",
-            "group": null,
-            "is_subcommand": false,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "testserver.py"
-          },
-          {
-            "name": "testserversyncemojis",
-            "qualified_name": "testserversyncemojis",
-            "usage": "`.testserversyncemojis [confirm]`",
-            "usage_parts": {
-              "prefix": ".",
-              "name": "testserversyncemojis",
-              "args": "[confirm]"
-            },
-            "description": "dry-run preview or live migration of emojis to the test server",
-            "aliases": [],
-            "owner": true,
-            "admin": true,
-            "staff": true,
-            "perm_tier": "creator",
-            "discord_perms": [],
-            "examples": [
-              ".testserversyncemojis",
-              ".testserversyncemojis confirm"
-            ],
-            "params": [
-              {
-                "name": "mode",
-                "type": "str",
-                "required": false,
-                "desc": "'dry' (default) or 'confirm' to execute"
-              }
-            ],
-            "note": "strictly restricted to creator in test server 1555444819671908362",
-            "category_id": "developer",
-            "section": "Developer",
-            "group": null,
-            "is_subcommand": false,
-            "has_subcommands": false,
-            "subcommands": [],
-            "cog_file": "testserver.py"
           }
         ]
       }
