@@ -20,7 +20,7 @@ import {
   showToast,
   svgUse,
   tokenizeSearch,
-} from './dom.js';
+} from './dom.js?v=6';
 import { hydrateStats } from './home.js';
 import { safeGetJson, safeSetJson } from './storage.js';
 
@@ -269,9 +269,9 @@ function buildNav() {
   if (!scroll || !filterBar) return;
 
   const filters = [
-    { key: 'all', label: 'All Commands' },
+    { key: 'all', label: 'All commands' },
     { key: 'public', label: 'Public' },
-    { key: 'admin', label: 'Admin & Owner' },
+    { key: 'admin', label: 'Admin & owner' },
     { key: 'staff', label: 'Whitelist' },
   ];
 
@@ -292,7 +292,7 @@ function buildNav() {
     type: 'button',
     className: 'nav-pill filter-pill',
     id: 'toggle-collapse-all',
-    textContent: collapsedCats.size >= allIds.length ? 'Expand All' : 'Collapse All',
+    textContent: collapsedCats.size >= allIds.length ? 'Expand all' : 'Collapse all',
   });
   collapseAllBtn.addEventListener('click', () => {
     const shouldCollapse = collapsedCats.size < allIds.length;
@@ -302,7 +302,7 @@ function buildNav() {
       if (st.headerBtn) st.headerBtn.setAttribute('aria-expanded', String(!shouldCollapse));
       if (shouldCollapse) collapsedCats.add(st.catId);
     }
-    collapseAllBtn.textContent = shouldCollapse ? 'Expand All' : 'Collapse All';
+    collapseAllBtn.textContent = shouldCollapse ? 'Expand all' : 'Collapse all';
     safeSetJson(STORAGE_KEYS.collapsed, [...collapsedCats]);
   });
 
@@ -843,10 +843,10 @@ function applyFilterAndSearch() {
 function setCopyButtonState(btn, copied) {
   if (!btn) return;
   if (copied) {
-    btn.replaceChildren(svgUse('icon-check', 15, 15), ' Copied!');
+    btn.replaceChildren(svgUse('icon-check', 15, 15), ' Copied');
     btn.classList.add('done');
   } else {
-    btn.replaceChildren(svgUse('icon-copy', 15, 15), ' Copy Command');
+    btn.replaceChildren(svgUse('icon-copy', 15, 15), ' Copy command');
     btn.classList.remove('done');
   }
 }
@@ -949,7 +949,7 @@ export function openModalForRecord(rec, { pushRoute = false } = {}) {
   if (titleEl) titleEl.textContent = `.${rec.qualifiedName || cmd.name}`;
 
   const descEl = document.getElementById('modal-desc');
-  if (descEl) descEl.textContent = cmd.description || '—';
+  if (descEl) descEl.textContent = cmd.description || '-';
 
   const usageEl = document.getElementById('modal-usage');
   if (usageEl) {
@@ -969,7 +969,7 @@ export function openModalForRecord(rec, { pushRoute = false } = {}) {
       if (typeStr) row.appendChild(el('span', { className: 'param-type', textContent: typeStr }));
       if (p.required === true) row.appendChild(el('span', { className: 'param-req required', textContent: 'required' }));
       else if (p.required === false) row.appendChild(el('span', { className: 'param-req optional', textContent: 'optional' }));
-      row.appendChild(el('span', { className: 'param-desc', textContent: p.desc || '—' }));
+      row.appendChild(el('span', { className: 'param-desc', textContent: p.desc || '-' }));
       return row;
     });
     paramsContainer.replaceChildren(...paramNodes);
@@ -1066,7 +1066,7 @@ export function openModalForRecord(rec, { pushRoute = false } = {}) {
       const subQName = sub.qualified_name || `${rec.qualifiedName || cmd.name} ${sub.name}`;
       const row = el('button', { type: 'button', className: 'modal-sub-row' },
         el('span', { className: 'modal-sub-name', textContent: `.${subQName}` }),
-        el('span', { className: 'modal-sub-desc', textContent: sub.description || '—' })
+        el('span', { className: 'modal-sub-desc', textContent: sub.description || '-' })
       );
       row.addEventListener('click', () => {
         const fullRec = lookupCommandRecord(subQName) || {
@@ -1117,24 +1117,12 @@ export function openCommandByName(name) {
 }
 
 /* ── EVENT DELEGATION & KEYBOARD NAV ── */
-function copyCmd(card, usage, e) {
+function copyCmd(card, usage) {
   const text = String(usage || '').replace(/`/g, '').trim().split(' · ')[0].trim();
   copyToClipboard(text).then(ok => {
     if (!ok) {
       showToast('Unable to copy to clipboard.');
       return;
-    }
-    if (e && e.clientX) {
-      const rect = card.getBoundingClientRect();
-      const ripple = document.createElement('span');
-      ripple.className = 'ripple';
-      const size = Math.max(card.offsetWidth, card.offsetHeight) * 1.5;
-      ripple.style.width = `${size}px`;
-      ripple.style.height = `${size}px`;
-      ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
-      ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
-      card.appendChild(ripple);
-      setTimeout(() => ripple.remove(), 550);
     }
 
     card.classList.add('copied');
@@ -1218,7 +1206,7 @@ function setupContentDelegation() {
         e.preventDefault();
         openModalForRecord(card._record, { pushRoute: true });
       } else {
-        copyCmd(card, card._record.rawUsage, e);
+        copyCmd(card, card._record.rawUsage);
       }
     }
   });
@@ -1354,7 +1342,7 @@ function setupKeyboardNav() {
       if (e.shiftKey) {
         openModalForRecord(card._record, { pushRoute: true });
       } else {
-        copyCmd(card, card._record.rawUsage, null);
+        copyCmd(card, card._record.rawUsage);
       }
     }
   });

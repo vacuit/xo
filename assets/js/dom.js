@@ -129,15 +129,15 @@ export function renderUsageFragment(rawUsage, tokens = []) {
   const frag = document.createDocumentFragment();
   if (!rawUsage) return frag;
 
-  const parts = String(rawUsage).includes(' · ')
-    ? String(rawUsage).split(' · ')
+  const parts = String(rawUsage).includes('·')
+    ? String(rawUsage).split(/\s*·\s*/).filter(Boolean)
     : [String(rawUsage)];
 
   parts.forEach((part, idx) => {
     if (idx > 0) {
       frag.appendChild(el('span', { className: 'u-sep', textContent: ' · ' }));
     }
-    const clean = part.replace(/^`|`$/g, '').trim();
+    const clean = part.replace(/`/g, '').trim();
     if (!clean.startsWith('.')) {
       const plain = document.createElement('span');
       appendHighlightedText(plain, clean, tokens);

@@ -89,6 +89,7 @@ function boot() {
   const builderTriggers = [
     document.getElementById('open-builder-nav'),
     document.getElementById('open-builder-menu'),
+    document.getElementById('open-builder-home'),
     document.getElementById('open-builder-footer'),
   ];
   for (const trigger of builderTriggers) {

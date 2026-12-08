@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════════
    SPA HASH ROUTER & LAZY MODULE LOADER
    ══════════════════════════════════════════════════════════════════ */
-import { DATA_VERSION } from './config.js';
+import { ASSET_VERSION } from './config.js';
 import { setHomeActive } from './home.js';
 
 /**
@@ -45,14 +45,14 @@ let builderModPromise = null;
 
 function loadCommandsModule() {
   if (!commandsModPromise) {
-    commandsModPromise = import(`./commands.js?v=${DATA_VERSION}`);
+    commandsModPromise = import(`./commands.js?v=${ASSET_VERSION}`);
   }
   return commandsModPromise;
 }
 
 function loadBuilderModule() {
   if (!builderModPromise) {
-    builderModPromise = import(`./builder.js?v=${DATA_VERSION}`);
+    builderModPromise = import(`./builder.js?v=${ASSET_VERSION}`);
   }
   return builderModPromise;
 }

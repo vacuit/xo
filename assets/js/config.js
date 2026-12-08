@@ -2,7 +2,7 @@
    CONFIG & METADATA CONSTANTS
    ══════════════════════════════════════════════════════════════════ */
 export const DATA_VERSION = '2026.12.06.1';
-export const ASSET_VERSION = '5';
+export const ASSET_VERSION = '6';
 export const DATA_URL = `commands.json?v=${DATA_VERSION}`;
 
 export const SITE_META = {
@@ -32,9 +32,9 @@ export function getPrimaryCtaConfig() {
   }
   return {
     href: DISCORD_INVITE_URL,
-    navLabel: 'Request Access',
-    heroLabel: 'Contact Creator',
-    ctaLabel: 'Request Access',
+    navLabel: 'Request access',
+    heroLabel: 'Contact creator',
+    ctaLabel: 'Request access',
     isOAuthInvite: false,
   };
 }
@@ -54,25 +54,25 @@ export const SECTION_ORDER = {
   music: ['Playback', 'Controls', 'Music', 'Filters'],
 };
 
-/* Restrained Silver Angelic & Celestial Obsidian category indicators */
+/* Monochrome + Crimson category indicators */
 export const CAT_ACCENTS = {
-  utility:    '#bae6fd',
-  music:      '#fda4af',
-  ai:         '#e2e8f0',
-  profile:    '#cbd5e1',
-  admin:      '#e2e8f0',
-  moderation: '#fda4af',
-  theme:      '#f8fafc',
-  leveling:   '#bae6fd',
-  fun:        '#cbd5e1',
-  minigames:  '#bae6fd',
-  reactions:  '#fda4af',
-  image:      '#cbd5e1',
-  vanity:     '#e2e8f0',
-  staff:      '#94a3b8',
-  developer:  '#94a3b8',
-  help:       '#e2e8f0',
-  misc:       '#94a3b8',
+  utility:    '#ffffff',
+  music:      '#f43f5e',
+  ai:         '#ffffff',
+  profile:    '#d4d4d4',
+  admin:      '#ffffff',
+  moderation: '#f43f5e',
+  theme:      '#ffffff',
+  leveling:   '#d4d4d4',
+  fun:        '#d4d4d4',
+  minigames:  '#d4d4d4',
+  reactions:  '#f43f5e',
+  image:      '#d4d4d4',
+  vanity:     '#ffffff',
+  staff:      '#a3a3a3',
+  developer:  '#a3a3a3',
+  help:       '#ffffff',
+  misc:       '#a3a3a3',
 };
 
 export const CAT_ICON_IDS = {

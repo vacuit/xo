@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════════
    KEYBOARD SHORTCUTS OVERLAY
    ══════════════════════════════════════════════════════════════════ */
-import { createModalController, isAnyModalOpen } from './dom.js';
+import { createModalController, isAnyModalOpen } from './dom.js?v=6';
 
 let modalCtrl = null;
 

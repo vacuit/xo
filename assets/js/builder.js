@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════════
    LAZY-LOADED EMBED BUILDER & PLAYGROUND
    ══════════════════════════════════════════════════════════════════ */
-import { createModalController, copyToClipboard, sanitizeHttpUrl, showToast } from './dom.js';
+import { createModalController, copyToClipboard, sanitizeHttpUrl, showToast } from './dom.js?v=6';
 
 const DEFAULT_COLOR_HEX = '#e2e8f0';
 const DEFAULT_COLOR_INT = 0xe2e8f0;
